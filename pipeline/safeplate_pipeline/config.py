@@ -76,7 +76,7 @@ class Settings:
             service_key=(env("SUPABASE_SERVICE_ROLE_KEY") or "").strip() or None,
             groq_key=(env("GROQ_API_KEY") or "").strip() or None,
             gemini_key=(env("GEMINI_API_KEY") or "").strip() or None,
-            groq_model=(env("GROQ_MODEL") or "").strip() or "llama-3.3-70b-versatile",
+            groq_model=(env("GROQ_MODEL") or "").strip() or "openai/gpt-oss-120b",
             gemini_model=(env("GEMINI_MODEL") or "").strip() or "gemini-2.0-flash",
             queries=_csv(env("PIPELINE_QUERIES")) or DEFAULT_QUERIES,
             official_feeds=feeds,
