@@ -1,0 +1,61 @@
+# Supabase CLI config for the LOCAL stack (`supabase start`, `supabase db reset`, `supabase test db`).
+# The hosted project is configured in the dashboard; mirror the security-relevant settings there (see README).
+project_id = "safeplate-hyderabad"
+
+[api]
+enabled = true
+port = 54321
+# Only `public` is exposed through the Data API. The `private` schema (role helpers, triggers) never is.
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+# Local mail catcher: magic-link emails land here (http://127.0.0.1:54324).
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+# Buckets themselves (private evidence-raw, public evidence-public, 5 MB, MIME allow-list) are created by
+# migrations/0005_storage.sql so local and hosted stay identical.
+file_size_limit = "5MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback", "http://127.0.0.1:3000/auth/callback"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 12
+
+[auth.rate_limit]
+email_sent = 10
+token_refresh = 150
+sign_in_sign_ups = 30
+token_verifications = 30
+
+[auth.email]
+# Passwordless magic links only.
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+otp_length = 6
+otp_expiry = 3600
+max_frequency = "60s"

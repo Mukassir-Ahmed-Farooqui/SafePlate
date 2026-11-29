@@ -1,0 +1,13 @@
+{
+  "id": "chatcmpl-fixture",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"incidents\": [{\"restaurant\": \"Shah Ghouse Hotel\", \"area\": \"Gachibowli\", \"category\": \"pests\", \"severity\": \"high\", \"date\": \"2026-11-26\", \"summary\": \"Food safety officials found cockroaches in the kitchen.\", \"source_url\": \"https://evil.example/not-the-article\", \"trust_tier\": \"verified\"}, {\"restaurant\": \"Unknown Dhaba\", \"area\": \"Uppal\", \"category\": \"expired\", \"severity\": \"low\", \"date\": null, \"summary\": \"Expired spices were found in storage.\", \"source_url\": \"x\"}, {\"restaurant\": \"Bad Category Cafe\", \"area\": null, \"category\": \"terrible\", \"severity\": \"high\", \"date\": null, \"summary\": \"Something bad.\", \"source_url\": \"x\"}]}"
+      },
+      "finish_reason": "stop"
+    }
+  ]
+}

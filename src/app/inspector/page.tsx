@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ClipboardCheck, Siren } from "lucide-react";
+import { requireRole } from "@/lib/auth/guard";
+import { repo } from "@/lib/data";
+import { Button } from "@/components/ui/button";
+import { formatDate } from "@/lib/utils";
+
+export const metadata: Metadata = { title: "Inspector dashboard", robots: { index: false } };
+
+export default async function InspectorPage() {
+  const user = await requireRole(["inspector", "admin"], "/inspector");
+  const [queue, outbreaks, { rows }] = await Promise.all([repo.inspectionQueue(40), repo.listOutbreaks(), repo.listRestaurants({ limit: 500 })]);
+  const nameOf = new Map(rows.map((r) => [r.id, r]));
+  return (
+    <div className="container py-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold">Inspect next</h1>
+          <p className="mt-2 max-w-prose text-muted-foreground">
+            Ranked by hygiene deficit, fresh unverified complaints, illness reports, open clusters, time since the last official record and
+            live suspensions awaiting compliance checks.
+          </p>
+        </div>
+        <Button asChild size="lg"><Link href="/inspector/field"><ClipboardCheck aria-hidden />Log an inspection</Link></Button>
+      </div>
+      {user === "demo" && <p className="mt-4 border-l-4 border-warn pl-4 text-sm">Demo preview computed from sample data.</p>}
+
+      {outbreaks.length > 0 && (
+        <section aria-labelledby="ob-h" className="mt-8 rounded border border-danger/40 bg-danger-soft p-4">
+          <h2 id="ob-h" className="flex items-center gap-2 text-lg font-semibold text-danger"><Siren aria-hidden />Open illness clusters</h2>
+          <ul className="mt-2 space-y-2 text-sm">
+            {outbreaks.map((o) => (
+              <li key={o.id}>
+                <strong>{o.count} sickness reports</strong> between {formatDate(o.window_start)} and {formatDate(o.window_end)}, linked to{" "}
+                {o.restaurant_ids.map((id, i) => (
+                  <span key={id}>{i > 0 && ", "}<Link className="underline" href={`/r/${nameOf.get(id)?.slug ?? ""}`}>{nameOf.get(id)?.name ?? "unknown"}</Link></span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="mt-8 overflow-x-auto rounded border bg-surface">
+        <table className="w-full min-w-[760px] text-sm">
+          <caption className="sr-only">Inspection priority queue</caption>
+          <thead className="border-b bg-muted/60 text-left">
+            <tr>
+              <th scope="col" className="px-3 py-2">#</th>
+              <th scope="col" className="px-3 py-2">Restaurant</th>
+              <th scope="col" className="px-3 py-2 text-right">Risk</th>
+              <th scope="col" className="px-3 py-2 text-right">Score</th>
+              <th scope="col" className="px-3 py-2">Last official record</th>
+              <th scope="col" className="px-3 py-2 text-right">Unverified (30 d)</th>
+              <th scope="col" className="px-3 py-2 text-right">Illness (7 d)</th>
+              <th scope="col" className="px-3 py-2">Flags</th>
+            </tr>
+          </thead>
+          <tbody className="tabular">
+            {queue.map((q, i) => (
+              <tr key={q.restaurant_id} className="border-b last:border-b-0">
+                <td className="px-3 py-2 text-muted-foreground">{i + 1}</td>
+                <td className="px-3 py-2"><Link href={`/r/${q.slug}`} className="font-medium hover:underline">{q.name}</Link><div className="text-xs text-muted-foreground">{q.area}</div></td>
+                <td className="px-3 py-2 text-right font-bold">{q.risk.toFixed(0)}</td>
+                <td className="px-3 py-2 text-right">{Math.round(q.score)}</td>
+                <td className="px-3 py-2">{q.last_inspection_on ? formatDate(q.last_inspection_on) : "Never"}</td>
+                <td className="px-3 py-2 text-right">{q.open_signals_30d}</td>
+                <td className="px-3 py-2 text-right">{q.sickness_7d}</td>
+                <td className="px-3 py-2 text-xs">
+                  {q.in_outbreak && <span className="mr-1 rounded-sm bg-danger px-1.5 py-0.5 font-semibold text-primary-foreground">Cluster</span>}
+                  {q.active_suspension && <span className="rounded-sm border border-danger px-1.5 py-0.5 font-semibold text-danger">Suspended</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

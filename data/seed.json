@@ -1,0 +1,3442 @@
+{
+ "areas": [
+  {
+   "id": "86e0d701-c53c-5957-b697-c13d850d4194",
+   "slug": "lakdikapul",
+   "name": "Lakdikapul",
+   "lat": 17.4036,
+   "lng": 78.4637
+  },
+  {
+   "id": "2a9cddd3-886e-5185-b26c-7a2df0047a1b",
+   "slug": "narayanaguda",
+   "name": "Narayanaguda",
+   "lat": 17.396,
+   "lng": 78.487
+  },
+  {
+   "id": "945742e2-a5e4-57b1-bf5d-ba57e89fa572",
+   "slug": "jubilee-hills",
+   "name": "Jubilee Hills",
+   "lat": 17.431,
+   "lng": 78.407
+  },
+  {
+   "id": "2da95447-4eb3-5cb3-becb-2743c6c0f2fb",
+   "slug": "turkayamjal",
+   "name": "Turkayamjal",
+   "lat": 17.2869,
+   "lng": 78.6081
+  },
+  {
+   "id": "7e5e8b14-9731-524d-9b9d-5c8e54a6d1cc",
+   "slug": "madhapur",
+   "name": "Madhapur",
+   "lat": 17.4483,
+   "lng": 78.3915
+  },
+  {
+   "id": "f0a343bd-efc8-5286-9b90-877ab2bbc7d5",
+   "slug": "kavuri-hills",
+   "name": "Kavuri Hills",
+   "lat": 17.44,
+   "lng": 78.397
+  },
+  {
+   "id": "8047cc04-cf34-5f9b-b66b-1fdb970ca2bd",
+   "slug": "gachibowli",
+   "name": "Gachibowli",
+   "lat": 17.4401,
+   "lng": 78.3489
+  },
+  {
+   "id": "16c3bca7-2bec-50a3-ada4-1bb0ed1d2cac",
+   "slug": "kondapur",
+   "name": "Kondapur",
+   "lat": 17.46,
+   "lng": 78.36
+  },
+  {
+   "id": "d8fe8019-0927-5033-9d1e-c7304b5673c5",
+   "slug": "banjara-hills",
+   "name": "Banjara Hills",
+   "lat": 17.4156,
+   "lng": 78.4347
+  },
+  {
+   "id": "c41ea460-0cea-5a7d-8021-2d5a6c53bf0e",
+   "slug": "medipally",
+   "name": "Medipally",
+   "lat": 17.406,
+   "lng": 78.604
+  },
+  {
+   "id": "9f0f17ad-9cd7-52a6-bfc5-37f02f080f94",
+   "slug": "inorbit",
+   "name": "Inorbit Mall, Madhapur",
+   "lat": 17.4344,
+   "lng": 78.3866
+  },
+  {
+   "id": "3730295d-7285-5c66-9759-4c54c3f8a8fa",
+   "slug": "as-rao-nagar",
+   "name": "A.S. Rao Nagar",
+   "lat": 17.479,
+   "lng": 78.555
+  },
+  {
+   "id": "dcf6b84e-bfaf-5c0f-8a6b-1420eb9fed8b",
+   "slug": "hitec-city",
+   "name": "Hitec City",
+   "lat": 17.4474,
+   "lng": 78.3762
+  },
+  {
+   "id": "e2352b57-3f76-511c-a66d-6afdfdf7f816",
+   "slug": "shahalibanda",
+   "name": "Shahalibanda",
+   "lat": 17.356,
+   "lng": 78.47
+  },
+  {
+   "id": "2cbee88f-7ffe-5874-8725-a3a9ac4eeae1",
+   "slug": "nayapool",
+   "name": "Nayapool",
+   "lat": 17.37,
+   "lng": 78.478
+  },
+  {
+   "id": "c4e3ca72-c919-5e8d-a26b-a46e9e724ce5",
+   "slug": "rethibowli",
+   "name": "Rethibowli",
+   "lat": 17.393,
+   "lng": 78.431
+  },
+  {
+   "id": "c5a0dbb4-56a9-51d6-9098-9a463e93cc1b",
+   "slug": "gudimalkapur",
+   "name": "Gudimalkapur",
+   "lat": 17.379,
+   "lng": 78.437
+  },
+  {
+   "id": "51a802ad-285e-5bad-ad56-2505aa3d9dfc",
+   "slug": "dilsukhnagar",
+   "name": "Dilsukhnagar",
+   "lat": 17.3687,
+   "lng": 78.5247
+  },
+  {
+   "id": "210e594e-64f9-5943-bf58-c562030a540a",
+   "slug": "santosh-nagar",
+   "name": "Santosh Nagar",
+   "lat": 17.347,
+   "lng": 78.51
+  },
+  {
+   "id": "1d1e5430-bf0e-5332-9193-f4d836a5291c",
+   "slug": "tolichowki",
+   "name": "Tolichowki",
+   "lat": 17.399,
+   "lng": 78.413
+  },
+  {
+   "id": "0134b1a8-980e-57f3-9c05-077901a0af74",
+   "slug": "malakpet",
+   "name": "Malakpet",
+   "lat": 17.372,
+   "lng": 78.498
+  },
+  {
+   "id": "1e7974bb-a6b1-5256-a5cd-ef7b18d0d541",
+   "slug": "masab-tank",
+   "name": "Masab Tank",
+   "lat": 17.399,
+   "lng": 78.451
+  },
+  {
+   "id": "2488bd51-d66f-5503-a3e5-44535a6c5f2a",
+   "slug": "falaknuma",
+   "name": "Falaknuma",
+   "lat": 17.3313,
+   "lng": 78.4674
+  },
+  {
+   "id": "5ab4fd13-2609-509c-abba-1983779c1a70",
+   "slug": "ayyappa-society",
+   "name": "Ayyappa Society, Madhapur",
+   "lat": 17.453,
+   "lng": 78.394
+  },
+  {
+   "id": "d1971f63-dc8f-5a2f-9be5-f90917b202e4",
+   "slug": "kukatpally",
+   "name": "Kukatpally",
+   "lat": 17.4948,
+   "lng": 78.3996
+  },
+  {
+   "id": "487ca459-3ba9-58e6-b9d3-ee2302f8c3d1",
+   "slug": "chandanagar",
+   "name": "Chandanagar",
+   "lat": 17.495,
+   "lng": 78.327
+  },
+  {
+   "id": "8b270cc0-7b1e-5ba0-8016-bdc579db5935",
+   "slug": "balkampet",
+   "name": "Balkampet",
+   "lat": 17.444,
+   "lng": 78.447
+  },
+  {
+   "id": "a5b73dfc-4252-5fd7-a077-c5dd2d425dbf",
+   "slug": "shilpakala-vedika",
+   "name": "Shilpakala Vedika, Madhapur",
+   "lat": 17.451,
+   "lng": 78.38
+  },
+  {
+   "id": "833b1780-e637-56b7-a1f8-46875d01aff4",
+   "slug": "financial-district",
+   "name": "Financial District",
+   "lat": 17.414,
+   "lng": 78.342
+  },
+  {
+   "id": "07543e1d-5754-5e14-abaa-8a1b61573a0e",
+   "slug": "khajaguda",
+   "name": "Khajaguda",
+   "lat": 17.417,
+   "lng": 78.377
+  },
+  {
+   "id": "7b8bcf5f-cff8-59e2-ba03-92a88c7f1f99",
+   "slug": "bachupally",
+   "name": "Bachupally",
+   "lat": 17.544,
+   "lng": 78.364
+  },
+  {
+   "id": "9b828172-be23-53de-9f65-43ee4725135b",
+   "slug": "ameerpet",
+   "name": "Ameerpet",
+   "lat": 17.4375,
+   "lng": 78.4482
+  },
+  {
+   "id": "5720bf70-4c81-5cf6-b5cc-c841aaaba351",
+   "slug": "secunderabad",
+   "name": "Secunderabad",
+   "lat": 17.4399,
+   "lng": 78.4983
+  },
+  {
+   "id": "6105138e-5dff-577e-a69d-fc6ce6ac5419",
+   "slug": "charminar",
+   "name": "Charminar",
+   "lat": 17.3616,
+   "lng": 78.4747
+  }
+ ],
+ "sources": [
+  {
+   "id": "d47e9e09-4935-5725-93e6-8c0bd9248bc6",
+   "kind": "news",
+   "publisher": "NDTV Food",
+   "url": "https://www.ndtv.com/food/hyderabad-restaurant-raids-food-safety-violations-found-at-narayanaguda-and-lakdikapul-areas-7630093",
+   "title": "Cockroaches, Expired Food Found In Two Restaurants In Hyderabad",
+   "published_at": "2025-02-04"
+  },
+  {
+   "id": "b75be1d3-d0d1-5420-8bed-13acc86a44d6",
+   "kind": "official",
+   "publisher": "Commissioner of Food Safety, Telangana (@cfs_telangana)",
+   "url": "https://twitter.com/cfs_telangana/status/1886436888258736629",
+   "title": "Task force inspection post, 03.02.2025",
+   "published_at": "2025-02-03"
+  },
+  {
+   "id": "094887eb-926c-5f66-a4f2-2a6692fa9cb8",
+   "kind": "official",
+   "publisher": "Commissioner of Food Safety, Telangana (@cfs_telangana)",
+   "url": "https://twitter.com/cfs_telangana/status/1886437489340297392",
+   "title": "Task force inspection post, Narayanaguda 03.02.2025",
+   "published_at": "2025-02-03"
+  },
+  {
+   "id": "63464fad-41dc-5fe3-a3be-497429b08a0f",
+   "kind": "news",
+   "publisher": "NDTV Food",
+   "url": "https://www.ndtv.com/food/hyderabad-restaurant-raids-food-safety-violations-found-at-kake-di-hatti-and-poshnosh-lounge-in-jubilee-hills-7622008",
+   "title": "Expired Food And Other Violations Found At Kake Di Hatti And PoshNosh Lounge In Hyderabad",
+   "published_at": "2025-02-03"
+  },
+  {
+   "id": "7a0e464a-b069-51b5-abe5-c9ac66cd6dd1",
+   "kind": "official",
+   "publisher": "Commissioner of Food Safety, Telangana (@cfs_telangana)",
+   "url": "https://twitter.com/cfs_telangana/status/1885962128051576899",
+   "title": "Task force inspection post, Jubilee Hills 01.02.2025",
+   "published_at": "2025-02-02"
+  },
+  {
+   "id": "6c228fee-9b95-55eb-922a-dd1eee8146d3",
+   "kind": "official",
+   "publisher": "Commissioner of Food Safety, Telangana (@cfs_telangana)",
+   "url": "https://twitter.com/cfs_telangana/status/1885963432375296042",
+   "title": "Task force inspection post, Kishkinda Kitchen 01.02.2025",
+   "published_at": "2025-02-02"
+  },
+  {
+   "id": "8844f1fa-fd92-521e-a050-2352bb8bd0a1",
+   "kind": "news",
+   "publisher": "NDTV Food",
+   "url": "https://www.ndtv.com/food/food-safety-issues-flagged-at-restaurants-in-madhapur-and-gachibowli-areas-of-hyderabad-7996931",
+   "title": "Serious Unhygienic Conditions, Unsafe Food Flagged At These Hyderabad Restaurants",
+   "published_at": "2025-03-24"
+  },
+  {
+   "id": "73c30510-cbf1-5e42-82d7-66ec9a984b6a",
+   "kind": "official",
+   "publisher": "Commissioner of Food Safety, Telangana (@cfs_telangana)",
+   "url": "https://twitter.com/cfs_telangana/status/1903103452219425059",
+   "title": "Task force inspection post, Kshatriya Foods 21.03.2025",
+   "published_at": "2025-03-21"
+  },
+  {
+   "id": "2f12af92-5e53-58e3-bbc8-3818e27bbb3c",
+   "kind": "official",
+   "publisher": "Commissioner of Food Safety, Telangana (@cfs_telangana)",
+   "url": "https://twitter.com/cfs_telangana/status/1903103915509657663",
+   "title": "Task force inspection post, Varalaxmi Tiffins 21.03.2025",
+   "published_at": "2025-03-21"
+  },
+  {
+   "id": "2b1072f0-55cb-5039-9bb9-90f720bede3a",
+   "kind": "official",
+   "publisher": "Commissioner of Food Safety, Telangana (@cfs_telangana)",
+   "url": "https://twitter.com/cfs_telangana/status/1902937750678147228",
+   "title": "Task force inspection post, Subbayya Gari Hotel 20.03.2025",
+   "published_at": "2025-03-21"
+  },
+  {
+   "id": "ad100e78-7d59-527f-8522-066f6784e5cf",
+   "kind": "news",
+   "publisher": "NDTV Food",
+   "url": "https://www.ndtv.com/food/hyderabad-restaurant-raid-96-kilos-of-spoiled-meat-found-at-hotel-tulips-grand-8022322",
+   "title": "96 Kilos Of Spoiled Meat Found At Hyderabad Restaurant, Unhygienic Conditions Observed",
+   "published_at": "2025-03-27"
+  },
+  {
+   "id": "a546d968-9868-5cf7-bb6d-269d3e7d0cd6",
+   "kind": "official",
+   "publisher": "Commissioner of Food Safety, Telangana (@cfs_telangana)",
+   "url": "https://twitter.com/cfs_telangana/status/1903119303920193639",
+   "title": "State task force inspection post, Hotel Tulips Grand 21.03.2025",
+   "published_at": "2025-03-21"
+  },
+  {
+   "id": "2352029b-8611-54c7-8ba7-49cda16a2c65",
+   "kind": "news",
+   "publisher": "Deccan Chronicle",
+   "url": "https://www.deccanchronicle.com/southern-states/telangana/from-rotten-fruits-to-pest-infestation-absolute-barbeque-outlets-under-food-safety-scanner-1902710",
+   "title": "From Rotten Fruits to Pest Infestation: Absolute Barbeque Outlets Under Food Safety Scanner",
+   "published_at": "2025-09-10"
+  },
+  {
+   "id": "c901956c-2a0d-57a7-8810-cecc848e257e",
+   "kind": "official",
+   "publisher": "Commissioner of Food Safety, Telangana (@cfs_telangana)",
+   "url": "https://twitter.com/cfs_telangana/status/1965441690770297120",
+   "title": "Food Safety Task Force & FSOs inspected 10 Absolute Barbeque outlets on 09.09.25",
+   "published_at": "2025-09-09"
+  },
+  {
+   "id": "d86aee5f-9186-5b68-9624-4300d737069d",
+   "kind": "news",
+   "publisher": "Telangana Today",
+   "url": "https://telanganatoday.com/cockroaches-rat-faeces-found-as-tg-safe-acts-against-11-hyderabad-eateries",
+   "title": "Cockroaches, rat faeces found as TG SAFE acts against 11 Hyderabad eateries",
+   "published_at": "2026-09-26"
+  },
+  {
+   "id": "4dcd7d79-cb35-5b45-ba37-55159b863772",
+   "kind": "news",
+   "publisher": "The South First",
+   "url": "https://thesouthfirst.com/telangana/shah-ghouse-hotel-nayaab-among-14-hyderabad-restaurants-suspended-taj-falaknuma-palace-served-notice-over-food-safety-violations",
+   "title": "Shah Ghouse, Hotel Nayaab among 14 Hyderabad restaurants suspended; Taj Falaknuma Palace served notice",
+   "published_at": "2026-11-01"
+  },
+  {
+   "id": "de4df547-7882-50a8-9415-414e1d05c9f1",
+   "kind": "news",
+   "publisher": "Deccan Chronicle",
+   "url": "https://www.deccanchronicle.com/southern-states/telangana/housefly-cockroach-infestations-found-in-raids-at-9-hyderabad-hotels-2006556",
+   "title": "Housefly, Cockroach Infestations Found in Raids at 9 Hyderabad Hotels",
+   "published_at": "2026-11-21"
+  },
+  {
+   "id": "14aa04dd-f4ab-50b7-b807-7a93b38cd857",
+   "kind": "news",
+   "publisher": "Deccan Chronicle",
+   "url": "https://www.deccanchronicle.com/southern-states/telangana/cmc-and-mmc-conduct-food-safety-drives-on-monday-1968865",
+   "title": "CMC And MMC Conduct Food Safety Drives On Monday",
+   "published_at": "2026-07-06"
+  },
+  {
+   "id": "9948bbdd-b331-5cdb-af36-b0832bd31ec4",
+   "kind": "news",
+   "publisher": "Hyderabad Mail",
+   "url": "https://hyderabadmail.com/cyberabad-food-safety-raids-platform65-zepto-hotel-svm-grand-rameshwaram-cafe",
+   "title": "The Hygiene Violations Detected During Cyberabad's Latest Food Safety Drive",
+   "published_at": "2026-06-24"
+  },
+  {
+   "id": "44aae514-f3f3-5744-8c01-905ca14881ee",
+   "kind": "news",
+   "publisher": "Deccan Chronicle",
+   "url": "https://www.deccanchronicle.com/southern-states/telangana/eatery-in-hi-tech-city-installs-live-kitchen-screen-after-food-safety-inspection-1969246",
+   "title": "Eatery in Hi Tech City Installs Live Kitchen Screen after Food Safety Inspection",
+   "published_at": "2026-07-08"
+  },
+  {
+   "id": "363f3311-9f05-5736-9f0d-00cab5ef4da4",
+   "kind": "review",
+   "publisher": "Example review site (fictional)",
+   "url": "https://example.org/demo/reviews/charminar-spice-house-1",
+   "title": "Demo review: 'found a hair and the kitchen looked dirty'",
+   "published_at": "2026-11-20"
+  },
+  {
+   "id": "46e4f52f-7dfc-5ce5-800e-ebf418eed2a2",
+   "kind": "social",
+   "publisher": "Example social post (fictional)",
+   "url": "https://example.org/demo/social/kondapur-kitchen-post",
+   "title": "Demo social post: cockroach near the counter",
+   "published_at": "2026-11-22"
+  },
+  {
+   "id": "7d87de3d-7f81-5421-8fc4-0ddce9fcc5e9",
+   "kind": "review",
+   "publisher": "Example food blog (fictional)",
+   "url": "https://example.org/demo/blog/shaadi-bites",
+   "title": "Demo blog: guests complained of stale desserts",
+   "published_at": "2026-10-15"
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "83fd5fe7-eddf-5712-8274-8221359e6098",
+   "slug": "hotel-ashoka-lakdikapul",
+   "name": "Hotel Ashoka",
+   "area": "Lakdikapul",
+   "area_slug": "lakdikapul",
+   "address": null,
+   "lat": 17.403274,
+   "lng": 78.462526,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Multi-cuisine",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "b9167d21-4a51-51cd-8904-f9e38fc7f5cd",
+   "slug": "indian-durbar-narayanaguda",
+   "name": "Indian Durbar Restaurant",
+   "area": "Narayanaguda",
+   "area_slug": "narayanaguda",
+   "address": null,
+   "lat": 17.398162,
+   "lng": 78.485809,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "North Indian",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "1cc3d269-7507-57ce-ad09-78b921104f6d",
+   "slug": "poshnosh-lounge-jubilee-hills",
+   "name": "PoshNosh Lounge & Bar",
+   "area": "Jubilee Hills",
+   "area_slug": "jubilee-hills",
+   "address": null,
+   "lat": 17.432474,
+   "lng": 78.406991,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Bar & lounge",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "7c55d0d9-dec3-51fe-afd6-2c11472c7c6e",
+   "slug": "kishkinda-kitchen-kake-di-hatti-jubilee-hills",
+   "name": "Kishkinda Kitchen (Kake Di Hatti)",
+   "area": "Jubilee Hills",
+   "area_slug": "jubilee-hills",
+   "address": null,
+   "lat": 17.432774,
+   "lng": 78.407926,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "North Indian",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "9a33b1a0-8dee-5314-b181-06a5c67d6630",
+   "slug": "hotel-tulips-grand-turkayamjal",
+   "name": "Hotel Tulips Grand",
+   "area": "Turkayamjal",
+   "area_slug": "turkayamjal",
+   "address": null,
+   "lat": 17.286715,
+   "lng": 78.608126,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Multi-cuisine",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "22febdc0-96dc-5e89-a54b-f95125b5d631",
+   "slug": "kshatriya-foods-kavuri-hills",
+   "name": "Kshatriya Foods",
+   "area": "Kavuri Hills",
+   "area_slug": "kavuri-hills",
+   "address": null,
+   "lat": 17.440397,
+   "lng": 78.396003,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Andhra",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "d30690c1-decc-5abb-bec2-abd348ad2e76",
+   "slug": "varalakshmi-tiffins-gachibowli",
+   "name": "Varalakshmi Tiffins",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.441309,
+   "lng": 78.350109,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "South Indian tiffins",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "aadfab2e-c81b-5e62-8ddf-a362a38a7ef1",
+   "slug": "subbayya-gari-hotel-kondapur",
+   "name": "Subbayya Gari Hotel",
+   "area": "Kondapur",
+   "area_slug": "kondapur",
+   "address": null,
+   "lat": 17.459268,
+   "lng": 78.361156,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Andhra meals",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "22700349-70c9-5f29-bc52-f402090a1e1a",
+   "slug": "absolute-barbeque-banjara-hills",
+   "name": "Absolute Barbeque (Banjara Hills)",
+   "area": "Banjara Hills",
+   "area_slug": "banjara-hills",
+   "address": null,
+   "lat": 17.415291,
+   "lng": 78.435556,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Barbecue buffet",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "b1f7445b-c21d-54b1-84ed-d55f51ffbbd2",
+   "slug": "absolute-barbeque-gachibowli",
+   "name": "Absolute Barbeque (Gachibowli)",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.439897,
+   "lng": 78.347268,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Barbecue buffet",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "1563bd3a-9345-5567-9374-8d2372b43a9e",
+   "slug": "absolute-barbeque-medipally",
+   "name": "Absolute Barbeque (Medipally)",
+   "area": "Medipally",
+   "area_slug": "medipally",
+   "address": null,
+   "lat": 17.404279,
+   "lng": 78.604097,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Barbecue buffet",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "bcdaa044-4d18-581a-a22d-98ed92c46347",
+   "slug": "absolute-barbeque-inorbit",
+   "name": "Absolute Barbeque (Inorbit Mall)",
+   "area": "Inorbit Mall, Madhapur",
+   "area_slug": "inorbit",
+   "address": null,
+   "lat": 17.436262,
+   "lng": 78.387191,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Barbecue buffet",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "5a25bd47-8768-5740-a3b2-20103b693bf4",
+   "slug": "absolute-barbeque-as-rao-nagar",
+   "name": "Absolute Barbeque (A.S. Rao Nagar)",
+   "area": "A.S. Rao Nagar",
+   "area_slug": "as-rao-nagar",
+   "address": null,
+   "lat": 17.477474,
+   "lng": 78.553809,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Barbecue buffet",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "790c26bc-1139-5ef7-8c84-215862848bcc",
+   "slug": "monastery-hitec-city",
+   "name": "Monastery",
+   "area": "Hitec City",
+   "area_slug": "hitec-city",
+   "address": null,
+   "lat": 17.446844,
+   "lng": 78.377162,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Bar & kitchen",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "b629d85d-66e5-5974-99c3-4b410b7b142b",
+   "slug": "shivani-restaurant-bar-gachibowli",
+   "name": "Shivani The Restaurant and Bar",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.441256,
+   "lng": 78.346756,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Multi-cuisine",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "871a54e7-23c5-5c5b-9dd8-012f687cd535",
+   "slug": "al-saba-restaurant-gachibowli",
+   "name": "Al Saba Restaurant (Gachibowli)",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.441732,
+   "lng": 78.34965,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Arabian / Mandi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "7b49a0dc-2aeb-5a6e-97f5-99a65ef7ecf8",
+   "slug": "lucky-multicuisine-madhapur",
+   "name": "Lucky Multicuisine Restaurant (Madhapur)",
+   "area": "Madhapur",
+   "area_slug": "madhapur",
+   "address": null,
+   "lat": 17.447815,
+   "lng": 78.390715,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Multi-cuisine",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "cf7291ae-73bf-5aee-a068-2a3c6caabcc9",
+   "slug": "sai-ram-mess-madhapur",
+   "name": "Sai Ram Mess",
+   "area": "Madhapur",
+   "area_slug": "madhapur",
+   "address": null,
+   "lat": 17.446103,
+   "lng": 78.389338,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Andhra meals",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "dfe22c23-7ef8-584a-9746-480c860cc9d0",
+   "slug": "udupis-upahar-gachibowli",
+   "name": "Udupi's Upahar",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.439615,
+   "lng": 78.350091,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "South Indian vegetarian",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "a5f86c87-d245-5f1c-841e-335a77714cb8",
+   "slug": "coal-spark-hitec-city",
+   "name": "Coal Spark Multi Cuisine Restaurant",
+   "area": "Hitec City",
+   "area_slug": "hitec-city",
+   "address": null,
+   "lat": 17.445203,
+   "lng": 78.376826,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Multi-cuisine",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "542bf897-e6b8-5a7a-97e3-121dbf258e35",
+   "slug": "kanchi-cafe-hitec-city",
+   "name": "Kanchi Cafe (Hitec City)",
+   "area": "Hitec City",
+   "area_slug": "hitec-city",
+   "address": null,
+   "lat": 17.445485,
+   "lng": 78.374021,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Cafe",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "be7999e7-19b2-5314-a425-48c58635b17d",
+   "slug": "antera-kitchen-bar-gachibowli",
+   "name": "Antera Kitchen and Bar",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.441979,
+   "lng": 78.347903,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Bar & kitchen",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "bdbb998b-42c0-5d4e-b3c4-2544f248015e",
+   "slug": "am-aha-telugu-kitchen-inorbit",
+   "name": "Am Aha Telugu Kitchen and Bar",
+   "area": "Inorbit Mall, Madhapur",
+   "area_slug": "inorbit",
+   "address": null,
+   "lat": 17.434779,
+   "lng": 78.388515,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Telugu",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "03b98898-cb32-5e78-bd16-29c66ea8d28b",
+   "slug": "fusion-9-amnesia-sky-bar-inorbit",
+   "name": "Fusion 9 / Amnesia Sky Bar",
+   "area": "Inorbit Mall, Madhapur",
+   "area_slug": "inorbit",
+   "address": null,
+   "lat": 17.432768,
+   "lng": 78.388744,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Bar & kitchen",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "dea3da6f-5957-5868-b573-60f4902e4594",
+   "slug": "rameshwaram-cafe-madhapur",
+   "name": "Rameshwaram Cafe (Madhapur)",
+   "area": "Madhapur",
+   "area_slug": "madhapur",
+   "address": null,
+   "lat": 17.44605,
+   "lng": 78.391403,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "South Indian vegetarian",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "729a3853-47d3-5ee4-b617-cd4ebe3433ea",
+   "slug": "hotel-shadab-gachibowli",
+   "name": "Hotel Shadab (Gachibowli)",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.441679,
+   "lng": 78.34755,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "8c517091-7c0b-5549-ac1a-c7a6d563e590",
+   "slug": "shah-ghouse-gachibowli",
+   "name": "Shah Ghouse Hotel and Restaurant (Gachibowli)",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.440126,
+   "lng": 78.350215,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "b6fb5450-3b6d-54d3-87a8-6e3e4bacacf2",
+   "slug": "hotel-avasa-hitec-city",
+   "name": "Hotel Avasa",
+   "area": "Hitec City",
+   "area_slug": "hitec-city",
+   "address": null,
+   "lat": 17.449262,
+   "lng": 78.378256,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hotel",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "b2993441-0bf6-5421-a856-c5b8dd7ef3cf",
+   "slug": "shah-ghouse-cafe-shahalibanda",
+   "name": "Shah Ghouse Cafe (Shahalibanda)",
+   "area": "Shahalibanda",
+   "area_slug": "shahalibanda",
+   "address": null,
+   "lat": 17.357756,
+   "lng": 78.468474,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "0312b601-708c-5223-b8cb-885319ea44ab",
+   "slug": "hotel-nayaab-nayapool",
+   "name": "Hotel Nayaab",
+   "area": "Nayapool",
+   "area_slug": "nayapool",
+   "address": null,
+   "lat": 17.37225,
+   "lng": 78.479209,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "199d0ce9-865c-55be-9b32-25928e224d54",
+   "slug": "aeezebo-royal-arabian-rethibowli",
+   "name": "Aeezebo The Royal Arabian Restaurant",
+   "area": "Rethibowli",
+   "area_slug": "rethibowli",
+   "address": null,
+   "lat": 17.394915,
+   "lng": 78.430532,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Arabian / Mandi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "2a9e8f8e-efb9-5599-bbbd-222a5c1f9f0d",
+   "slug": "siddique-kabab-central-kitchen-gudimalkapur",
+   "name": "Siddique Kabab Central Kitchen",
+   "area": "Gudimalkapur",
+   "area_slug": "gudimalkapur",
+   "address": null,
+   "lat": 17.380879,
+   "lng": 78.43505,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Kababs",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "80a021b2-4c5d-5206-be78-ea3f471fca1d",
+   "slug": "mehfil-dilsukhnagar",
+   "name": "Mehfil Restaurant (Dilsukhnagar)",
+   "area": "Dilsukhnagar",
+   "area_slug": "dilsukhnagar",
+   "address": null,
+   "lat": 17.370209,
+   "lng": 78.523862,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "28986890-41ec-57d2-8595-3b5024931a61",
+   "slug": "lucky-restaurant-santosh-nagar",
+   "name": "Lucky Restaurant (Santosh Nagar)",
+   "area": "Santosh Nagar",
+   "area_slug": "santosh-nagar",
+   "address": null,
+   "lat": 17.346691,
+   "lng": 78.509991,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "a73624d2-7dab-505c-be21-077bb5c10f09",
+   "slug": "sri-raghavendra-udupi-tolichowki",
+   "name": "Hotel Sri Raghavendra Udupi Veg (Tolichowki)",
+   "area": "Tolichowki",
+   "area_slug": "tolichowki",
+   "address": null,
+   "lat": 17.398656,
+   "lng": 78.412303,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "South Indian vegetarian",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "987f3bed-2ec9-5713-a5bc-d4712d1ffdcf",
+   "slug": "sri-raghavendra-udupi-santosh-nagar",
+   "name": "Hotel Sri Raghavendra Udupi Veg (Santosh Nagar)",
+   "area": "Santosh Nagar",
+   "area_slug": "santosh-nagar",
+   "address": null,
+   "lat": 17.345668,
+   "lng": 78.507997,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "South Indian vegetarian",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "a2089eb2-de17-57f8-967c-3f852fbc26ec",
+   "slug": "hotel-akshaya-tiffins-malakpet",
+   "name": "Hotel Akshaya Tiffins",
+   "area": "Malakpet",
+   "area_slug": "malakpet",
+   "address": null,
+   "lat": 17.374074,
+   "lng": 78.498891,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "South Indian tiffins",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "95341d6d-dcad-5cdf-8732-624aa051999b",
+   "slug": "al-saba-restaurant-tolichowki",
+   "name": "Al Saba Restaurant (Tolichowki)",
+   "area": "Tolichowki",
+   "area_slug": "tolichowki",
+   "address": null,
+   "lat": 17.398391,
+   "lng": 78.411985,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Arabian / Mandi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "5c0f1760-df90-5181-ab3f-8794c0dbada9",
+   "slug": "dine-hill-restaurant-masab-tank",
+   "name": "Dine Hill Restaurant",
+   "area": "Masab Tank",
+   "area_slug": "masab-tank",
+   "address": null,
+   "lat": 17.398462,
+   "lng": 78.45235,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Multi-cuisine",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "812070f0-2062-5ca3-8d64-dff2b8be8a39",
+   "slug": "sohail-restaurant-malakpet",
+   "name": "Sohail Restaurant",
+   "area": "Malakpet",
+   "area_slug": "malakpet",
+   "address": null,
+   "lat": 17.374179,
+   "lng": 78.497974,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "74b1ae39-959c-502a-ae73-615ba4e53ca0",
+   "slug": "sri-balaji-family-dhaba-gudimalkapur",
+   "name": "Sri Balaji Family Dhaba",
+   "area": "Gudimalkapur",
+   "area_slug": "gudimalkapur",
+   "address": null,
+   "lat": 17.380244,
+   "lng": 78.436056,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Dhaba",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "de3826e7-f689-53b9-bcd0-275d38637ceb",
+   "slug": "taj-falaknuma-palace",
+   "name": "Taj Falaknuma Palace",
+   "area": "Falaknuma",
+   "area_slug": "falaknuma",
+   "address": null,
+   "lat": 17.332632,
+   "lng": 78.467532,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Luxury hotel",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "2fcb8e79-cc0b-5c7a-b035-a9da8f86dc9c",
+   "slug": "madhapur-bawarchi-ayyappa-society",
+   "name": "Madhapur Bawarchi",
+   "area": "Ayyappa Society, Madhapur",
+   "area_slug": "ayyappa-society",
+   "address": null,
+   "lat": 17.455003,
+   "lng": 78.394785,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Biryani",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "efe7a16c-83a2-5e60-80aa-5e8f768f3be3",
+   "slug": "the-spice-kitchen-kukatpally",
+   "name": "The Spice Kitchen",
+   "area": "Kukatpally",
+   "area_slug": "kukatpally",
+   "address": null,
+   "lat": 17.496432,
+   "lng": 78.398162,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Multi-cuisine",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "d83f41cf-b2cb-57b0-a430-a1f8534c6ca6",
+   "slug": "mataam-al-yamani-tolichowki",
+   "name": "Mataam Al Yamani Arabian Restaurant",
+   "area": "Tolichowki",
+   "area_slug": "tolichowki",
+   "address": null,
+   "lat": 17.397985,
+   "lng": 78.414597,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Arabian / Mandi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "0024a320-ec43-5711-b507-61ad8ce5499a",
+   "slug": "annapurna-caterers-chandanagar",
+   "name": "Annapurna Caterers",
+   "area": "Chandanagar",
+   "area_slug": "chandanagar",
+   "address": null,
+   "lat": 17.492785,
+   "lng": 78.326903,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Catering",
+   "is_caterer": true,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "4c28fab4-f777-59a4-af0d-c764e7240fe5",
+   "slug": "al-kareem-bakers-tolichowki",
+   "name": "Al Kareem Bakers",
+   "area": "Tolichowki",
+   "area_slug": "tolichowki",
+   "address": null,
+   "lat": 17.399291,
+   "lng": 78.41225,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Bakery",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "9417b258-5851-521d-993d-b8be15c84aea",
+   "slug": "mehfil-balkampet",
+   "name": "Mehfil Restaurant (Balkampet)",
+   "area": "Balkampet",
+   "area_slug": "balkampet",
+   "address": null,
+   "lat": 17.442456,
+   "lng": 78.448368,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "736459d8-54b0-59bb-8500-b7e384c9e111",
+   "slug": "kfc-shilpakala-vedika",
+   "name": "KFC (Shilpakala Vedika)",
+   "area": "Shilpakala Vedika, Madhapur",
+   "area_slug": "shilpakala-vedika",
+   "address": null,
+   "lat": 17.450779,
+   "lng": 78.380309,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Fast food",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "5c667fdb-8f8e-5b0d-913e-0ab63e256561",
+   "slug": "roast-24x7-gachibowli",
+   "name": "Roast 24x7",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.440638,
+   "lng": 78.348838,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Cafe",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "35277483-87f9-543a-9f69-f2fe22701a91",
+   "slug": "pista-house-fine-dining-preston",
+   "name": "Pista House Fine Dining (Preston Mall)",
+   "area": "Gachibowli",
+   "area_slug": "gachibowli",
+   "address": null,
+   "lat": 17.439421,
+   "lng": 78.350921,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "86d82ae8-64e9-5139-bd55-437248fd0151",
+   "slug": "itlu-veg-diner-financial-district",
+   "name": "ITLU - A Veg Diner",
+   "area": "Financial District",
+   "area_slug": "financial-district",
+   "address": null,
+   "lat": 17.414926,
+   "lng": 78.343703,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "South Indian vegetarian",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "3fa17146-e652-5a6f-be6a-59b44f426c2d",
+   "slug": "iguru-restaurant-khajaguda",
+   "name": "Iguru Restaurant",
+   "area": "Khajaguda",
+   "area_slug": "khajaguda",
+   "address": null,
+   "lat": 17.414803,
+   "lng": 78.378015,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Telugu",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "16479ebe-cd9f-5508-81ae-616f8627197e",
+   "slug": "hotel-svm-grand-bachupally",
+   "name": "Hotel SVM Grand",
+   "area": "Bachupally",
+   "area_slug": "bachupally",
+   "address": null,
+   "lat": 17.542438,
+   "lng": 78.363426,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Multi-cuisine",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "488c166f-576e-5750-af39-acae109d4491",
+   "slug": "mehfil-hitec-city",
+   "name": "Mehfil Restaurant (Hitec City)",
+   "area": "Hitec City",
+   "area_slug": "hitec-city",
+   "address": null,
+   "lat": 17.449632,
+   "lng": 78.376209,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": false,
+   "claimed": false
+  },
+  {
+   "id": "73cf40f9-2930-5722-ac82-0de03b2e3c38",
+   "slug": "demo-charminar-spice-house",
+   "name": "[Demo] Charminar Spice House",
+   "area": "Charminar",
+   "area_slug": "charminar",
+   "address": null,
+   "lat": 17.360126,
+   "lng": 78.475838,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Hyderabadi",
+   "is_caterer": false,
+   "is_demo": true,
+   "claimed": false
+  },
+  {
+   "id": "d621b855-d089-5974-b1ec-d477287301b1",
+   "slug": "demo-kondapur-kitchen-co",
+   "name": "[Demo] Kondapur Kitchen Co.",
+   "area": "Kondapur",
+   "area_slug": "kondapur",
+   "address": null,
+   "lat": 17.459391,
+   "lng": 78.36105,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Multi-cuisine",
+   "is_caterer": false,
+   "is_demo": true,
+   "claimed": false
+  },
+  {
+   "id": "00be37a1-6159-5d8b-9ca3-8679c61b05be",
+   "slug": "demo-ameerpet-tiffin-point",
+   "name": "[Demo] Ameerpet Tiffin Point",
+   "area": "Ameerpet",
+   "area_slug": "ameerpet",
+   "address": null,
+   "lat": 17.436891,
+   "lng": 78.446144,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "South Indian tiffins",
+   "is_caterer": false,
+   "is_demo": true,
+   "claimed": false
+  },
+  {
+   "id": "9f695f49-539f-5235-a10a-8eadd4b954d6",
+   "slug": "demo-ameerpet-biryani-corner",
+   "name": "[Demo] Ameerpet Biryani Corner",
+   "area": "Ameerpet",
+   "area_slug": "ameerpet",
+   "address": null,
+   "lat": 17.438321,
+   "lng": 78.448685,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Biryani",
+   "is_caterer": false,
+   "is_demo": true,
+   "claimed": false
+  },
+  {
+   "id": "fcfeeeac-af05-5f93-b1e9-8fb938f1bab9",
+   "slug": "demo-royal-feast-caterers",
+   "name": "[Demo] Royal Feast Caterers",
+   "area": "Secunderabad",
+   "area_slug": "secunderabad",
+   "address": null,
+   "lat": 17.438815,
+   "lng": 78.49725,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Catering",
+   "is_caterer": true,
+   "is_demo": true,
+   "claimed": false
+  },
+  {
+   "id": "a84f21fe-adae-5945-bfe0-0785f990aef2",
+   "slug": "demo-shaadi-bites-catering",
+   "name": "[Demo] Shaadi Bites Catering",
+   "area": "Banjara Hills",
+   "area_slug": "banjara-hills",
+   "address": null,
+   "lat": 17.414674,
+   "lng": 78.433332,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Catering",
+   "is_caterer": true,
+   "is_demo": true,
+   "claimed": false
+  },
+  {
+   "id": "a4f2a267-7d65-578c-8c1c-ca3ff62aa14b",
+   "slug": "demo-green-leaf-caterers",
+   "name": "[Demo] Green Leaf Pure Veg Caterers",
+   "area": "Kukatpally",
+   "area_slug": "kukatpally",
+   "address": null,
+   "lat": 17.495762,
+   "lng": 78.400985,
+   "location_precision": "locality",
+   "fssai_licence": null,
+   "cuisine": "Catering (vegetarian)",
+   "is_caterer": true,
+   "is_demo": true,
+   "claimed": false
+  }
+ ],
+ "signals": [
+  {
+   "id": "d39b1fcc-3554-58e3-99d8-01707a3c2362",
+   "restaurant_id": "83fd5fe7-eddf-5712-8274-8221359e6098",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-03",
+   "summary": "Cockroach infestation observed in the kitchen.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "b75be1d3-d0d1-5420-8bed-13acc86a44d6",
+    "d47e9e09-4935-5725-93e6-8c0bd9248bc6"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "9fa35337-bfe9-545d-a639-82ca8098aa23",
+   "restaurant_id": "83fd5fe7-eddf-5712-8274-8221359e6098",
+   "category": "expired",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-03",
+   "summary": "Expired food discarded, including rosemary (expired Sep 2023) and kilos of cut chicken (expired Jan 2025).",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "b75be1d3-d0d1-5420-8bed-13acc86a44d6",
+    "d47e9e09-4935-5725-93e6-8c0bd9248bc6"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "03fd7405-6e3b-5913-9273-4d7cd4c881f5",
+   "restaurant_id": "83fd5fe7-eddf-5712-8274-8221359e6098",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-03",
+   "summary": "Rotten brinjal and cauliflower discarded.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "b75be1d3-d0d1-5420-8bed-13acc86a44d6",
+    "d47e9e09-4935-5725-93e6-8c0bd9248bc6"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "90922239-bdfd-541e-8f04-d6bfe203b7bd",
+   "restaurant_id": "83fd5fe7-eddf-5712-8274-8221359e6098",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-03",
+   "summary": "Untidy kitchen walls and floor, foul smell, rusty vessels; synthetic food colours in use.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "b75be1d3-d0d1-5420-8bed-13acc86a44d6",
+    "d47e9e09-4935-5725-93e6-8c0bd9248bc6"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "d1868eee-16bf-5349-85cf-20760d70dfdd",
+   "restaurant_id": "b9167d21-4a51-51cd-8904-f9e38fc7f5cd",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-03",
+   "summary": "Severe cockroach infestation in the kitchen.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "094887eb-926c-5f66-a4f2-2a6692fa9cb8",
+    "d47e9e09-4935-5725-93e6-8c0bd9248bc6"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "fe084bd7-2487-56c6-ac47-f35d60ba968a",
+   "restaurant_id": "b9167d21-4a51-51cd-8904-f9e38fc7f5cd",
+   "category": "expired",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-03",
+   "summary": "Expired masala powder, cumin powder, flavoured syrups and chilli flakes discarded.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "094887eb-926c-5f66-a4f2-2a6692fa9cb8",
+    "d47e9e09-4935-5725-93e6-8c0bd9248bc6"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "9746fce3-47f5-5a20-a842-9cf8234ebe51",
+   "restaurant_id": "b9167d21-4a51-51cd-8904-f9e38fc7f5cd",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-03",
+   "summary": "Rotten tomatoes, green chillies and carrots with fungal infestation discarded.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "094887eb-926c-5f66-a4f2-2a6692fa9cb8",
+    "d47e9e09-4935-5725-93e6-8c0bd9248bc6"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "ba424696-5498-5a79-8091-0e9f7433adbb",
+   "restaurant_id": "b9167d21-4a51-51cd-8904-f9e38fc7f5cd",
+   "category": "records",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-03",
+   "summary": "Pest control records and medical fitness certificates unavailable.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "094887eb-926c-5f66-a4f2-2a6692fa9cb8",
+    "d47e9e09-4935-5725-93e6-8c0bd9248bc6"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "13b4d321-cd89-547e-a077-2445c5a5cea3",
+   "restaurant_id": "1cc3d269-7507-57ce-ad09-78b921104f6d",
+   "category": "no_licence",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-01",
+   "summary": "Operating with an FSSAI licence that expired on 20.12.2024.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "7a0e464a-b069-51b5-abe5-c9ac66cd6dd1",
+    "63464fad-41dc-5fe3-a3be-497429b08a0f"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "5504924e-04ef-5d89-a7ef-b5b7d5f2cd65",
+   "restaurant_id": "1cc3d269-7507-57ce-ad09-78b921104f6d",
+   "category": "expired",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-01",
+   "summary": "Expired articles discarded incl. soy sauce, papad, rasam powder, mushrooms; expired/misbranded Sichuan pepper seized.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "7a0e464a-b069-51b5-abe5-c9ac66cd6dd1",
+    "63464fad-41dc-5fe3-a3be-497429b08a0f"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "55cdcf03-a164-5284-9fd0-193c9f8972a4",
+   "restaurant_id": "1cc3d269-7507-57ce-ad09-78b921104f6d",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-01",
+   "summary": "Loose split cashew nuts found infested with insects.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "7a0e464a-b069-51b5-abe5-c9ac66cd6dd1",
+    "63464fad-41dc-5fe3-a3be-497429b08a0f"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "7ce255bd-0acb-556a-9ecc-2f82c66498d7",
+   "restaurant_id": "1cc3d269-7507-57ce-ad09-78b921104f6d",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-01",
+   "summary": "Veg/non-veg and food/non-food stored together; food on the ground; fridges not defrosted or cleaned.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "7a0e464a-b069-51b5-abe5-c9ac66cd6dd1",
+    "63464fad-41dc-5fe3-a3be-497429b08a0f"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "152db9fd-81ad-5935-9c81-b4f7ecd96971",
+   "restaurant_id": "7c55d0d9-dec3-51fe-afd6-2c11472c7c6e",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-01",
+   "summary": "Rat faeces at several places in storage and live cockroach infestation in the kitchen.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "6c228fee-9b95-55eb-922a-dd1eee8146d3",
+    "63464fad-41dc-5fe3-a3be-497429b08a0f"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "c7bc7bbc-ae0e-5716-adb4-3eaaf26f32ec",
+   "restaurant_id": "7c55d0d9-dec3-51fe-afd6-2c11472c7c6e",
+   "category": "expired",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-01",
+   "summary": "Expired orange juice, button mushrooms, sunflower and mustard seeds discarded.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "6c228fee-9b95-55eb-922a-dd1eee8146d3",
+    "63464fad-41dc-5fe3-a3be-497429b08a0f"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "cfacd586-064a-5309-8c67-46d6f256a048",
+   "restaurant_id": "7c55d0d9-dec3-51fe-afd6-2c11472c7c6e",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-01",
+   "summary": "Spoiled vegetables such as lemons and potatoes found.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "6c228fee-9b95-55eb-922a-dd1eee8146d3",
+    "63464fad-41dc-5fe3-a3be-497429b08a0f"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "010d0daa-75c8-55ac-9d2b-cefd4301caba",
+   "restaurant_id": "7c55d0d9-dec3-51fe-afd6-2c11472c7c6e",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2025-02-01",
+   "summary": "Food waste in refrigerators; drains blocked by food waste.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "6c228fee-9b95-55eb-922a-dd1eee8146d3",
+    "63464fad-41dc-5fe3-a3be-497429b08a0f"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "851302ba-f878-5888-be8b-8e9fe2a951c6",
+   "restaurant_id": "9a33b1a0-8dee-5314-b181-06a5c67d6630",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-21",
+   "summary": "96 kg of spoiled meat discarded; 'completely rotten' meat in the cold room.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "a546d968-9868-5cf7-bb6d-269d3e7d0cd6",
+    "ad100e78-7d59-527f-8522-066f6784e5cf"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "43176fcc-d575-59e7-acfe-eeb13a23b3cf",
+   "restaurant_id": "9a33b1a0-8dee-5314-b181-06a5c67d6630",
+   "category": "expired",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-21",
+   "summary": "Expired mushrooms found in the store room.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "a546d968-9868-5cf7-bb6d-269d3e7d0cd6",
+    "ad100e78-7d59-527f-8522-066f6784e5cf"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "d9c190e3-f70f-5f23-8c00-1d7c910d14e9",
+   "restaurant_id": "9a33b1a0-8dee-5314-b181-06a5c67d6630",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-21",
+   "summary": "Insect-infested ice creams and poppy seeds in the store room.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "a546d968-9868-5cf7-bb6d-269d3e7d0cd6",
+    "ad100e78-7d59-527f-8522-066f6784e5cf"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "a89619f6-0da9-510d-8969-7c2b9c47ac8a",
+   "restaurant_id": "9a33b1a0-8dee-5314-b181-06a5c67d6630",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-21",
+   "summary": "Unhygienic cooking and storage areas; no proper drainage; open dustbins; oil used repeatedly.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "a546d968-9868-5cf7-bb6d-269d3e7d0cd6",
+    "ad100e78-7d59-527f-8522-066f6784e5cf"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "1b660e0f-5f1e-5dd5-9e30-24d729d305c0",
+   "restaurant_id": "22febdc0-96dc-5e89-a54b-f95125b5d631",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-21",
+   "summary": "Many houseflies in the vegetable-cutting area.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "73c30510-cbf1-5e42-82d7-66ec9a984b6a",
+    "8844f1fa-fd92-521e-a050-2352bb8bd0a1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "1b392734-08b6-5790-aa42-eb18c144999f",
+   "restaurant_id": "22febdc0-96dc-5e89-a54b-f95125b5d631",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-21",
+   "summary": "Unhygienic fridges, veg/non-veg stored together, unlabelled meat; greasy chimneys, clogged drains; synthetic colours used.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "73c30510-cbf1-5e42-82d7-66ec9a984b6a",
+    "8844f1fa-fd92-521e-a050-2352bb8bd0a1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "8c9c8f6c-5284-5ac6-844e-3873469490bd",
+   "restaurant_id": "d30690c1-decc-5abb-bec2-abd348ad2e76",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-21",
+   "summary": "Rats seen outside the kitchen area with no rodent traps.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "2f12af92-5e53-58e3-bbc8-3818e27bbb3c",
+    "8844f1fa-fd92-521e-a050-2352bb8bd0a1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "a4c553ea-20eb-54f1-b79e-f8f96039c5ad",
+   "restaurant_id": "d30690c1-decc-5abb-bec2-abd348ad2e76",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-21",
+   "summary": "Raw ingredients on the floor, clogged drains, open dustbins, greasy exhaust, unhygienic grinding area.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "2f12af92-5e53-58e3-bbc8-3818e27bbb3c",
+    "8844f1fa-fd92-521e-a050-2352bb8bd0a1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "660a479b-a4a0-5bfa-8ba3-f13c2a4061a4",
+   "restaurant_id": "aadfab2e-c81b-5e62-8ddf-a362a38a7ef1",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-20",
+   "summary": "Kitchen 'very unhygienic': broken flooring, oil-dripping exhaust, clogged drains; store room poorly maintained.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "2b1072f0-55cb-5039-9bb9-90f720bede3a",
+    "8844f1fa-fd92-521e-a050-2352bb8bd0a1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "bd76eb2a-09ea-5b2a-9de0-6dfa288d3a3d",
+   "restaurant_id": "aadfab2e-c81b-5e62-8ddf-a362a38a7ef1",
+   "category": "records",
+   "trust_tier": "verified",
+   "observed_on": "2025-03-20",
+   "summary": "FSSAI licence not displayed; water analysis, pest control and medical records unavailable; used oil sampled for TPC testing.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "2b1072f0-55cb-5039-9bb9-90f720bede3a",
+    "8844f1fa-fd92-521e-a050-2352bb8bd0a1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "aa4477a5-219f-5c5c-bf9f-061c94275f39",
+   "restaurant_id": "22700349-70c9-5f29-bc52-f402090a1e1a",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-09-09",
+   "summary": "Cockroaches and houseflies detected (one of 10 outlets inspected after a complaint).",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "c901956c-2a0d-57a7-8810-cecc848e257e",
+    "2352029b-8611-54c7-8ba7-49cda16a2c65"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "97359c9a-3307-52cc-bed5-e36a3f14b6e9",
+   "restaurant_id": "b1f7445b-c21d-54b1-84ed-d55f51ffbbd2",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-09-09",
+   "summary": "Cockroaches and houseflies detected (one of 10 outlets inspected after a complaint).",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "c901956c-2a0d-57a7-8810-cecc848e257e",
+    "2352029b-8611-54c7-8ba7-49cda16a2c65"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "9d97fec5-dc02-522b-badc-4415e8d44a77",
+   "restaurant_id": "1563bd3a-9345-5567-9374-8d2372b43a9e",
+   "category": "expired",
+   "trust_tier": "verified",
+   "observed_on": "2025-09-09",
+   "summary": "Expired food items found.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "c901956c-2a0d-57a7-8810-cecc848e257e",
+    "2352029b-8611-54c7-8ba7-49cda16a2c65"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "41f58743-f82d-5066-a352-af4b16cced21",
+   "restaurant_id": "bcdaa044-4d18-581a-a22d-98ed92c46347",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2025-09-09",
+   "summary": "Rotten fruits with fungal growth stored.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "c901956c-2a0d-57a7-8810-cecc848e257e",
+    "2352029b-8611-54c7-8ba7-49cda16a2c65"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "469be049-9661-53ba-86a7-2e5d70f16cff",
+   "restaurant_id": "5a25bd47-8768-5740-a3b2-20103b693bf4",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2025-09-09",
+   "summary": "Beetle-infested flour seized.",
+   "status": "active",
+   "authority": "Commissioner of Food Safety, Telangana (Task Force)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "c901956c-2a0d-57a7-8810-cecc848e257e",
+    "2352029b-8611-54c7-8ba7-49cda16a2c65"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "1d4301e1-53a6-5e35-9a7e-1107a2a1634f",
+   "restaurant_id": "790c26bc-1139-5ef7-8c84-215862848bcc",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "5584df99-c4c6-568b-a99f-2d3c1950fc38",
+   "restaurant_id": "b629d85d-66e5-5974-99c3-4b410b7b142b",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "6be78e3b-0390-558f-839b-4aee0063ad23",
+   "restaurant_id": "871a54e7-23c5-5c5b-9dd8-012f687cd535",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "445add1a-3f7b-5e11-be08-a6555bad6b9d",
+   "restaurant_id": "7b49a0dc-2aeb-5a6e-97f5-99a65ef7ecf8",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "e79ffd59-3e03-504f-abe5-abebe66a37a3",
+   "restaurant_id": "cf7291ae-73bf-5aee-a068-2a3c6caabcc9",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "44387274-a9d1-56ea-8023-f7cb4c255f1b",
+   "restaurant_id": "dfe22c23-7ef8-584a-9746-480c860cc9d0",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "08197536-1e4c-5310-bb09-24c6bd5edb09",
+   "restaurant_id": "a5f86c87-d245-5f1c-841e-335a77714cb8",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "3fdb7283-a739-538e-9a22-bb10e63e341c",
+   "restaurant_id": "542bf897-e6b8-5a7a-97e3-121dbf258e35",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "897002dd-5136-5933-95fe-e568431a1868",
+   "restaurant_id": "be7999e7-19b2-5314-a425-48c58635b17d",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "598d09e6-4851-53a1-88d6-909f93249d37",
+   "restaurant_id": "bdbb998b-42c0-5d4e-b3c4-2544f248015e",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "485d3980-b919-52a7-a675-3366141011b0",
+   "restaurant_id": "03b98898-cb32-5e78-bd16-29c66ea8d28b",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "FSSAI licence suspended and operations stopped by TG SAFE after the 26 Sep 2026 special drive. The report lists violations across the 11 outlets collectively (pest/rodent infestation, expired/spoiled food, unhygienic kitchens) without itemising this outlet's findings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "bfa7f682-13b6-56bc-bc9c-a63044fc2ed0",
+   "restaurant_id": "dea3da6f-5957-5868-b573-60f4902e4594",
+   "category": "inspection_pass",
+   "trust_tier": "verified",
+   "observed_on": "2026-06-24",
+   "summary": "CMC hygiene score 95/102 (93%), highest in that drive. Minor issues: butter thawed near a drain, some uncovered dustbins.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": 93,
+   "source_ids": [
+    "9948bbdd-b331-5cdb-af36-b0832bd31ec4"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "d4a5fece-4dbc-56a4-a2a9-6e20eedcbce9",
+   "restaurant_id": "dea3da6f-5957-5868-b573-60f4902e4594",
+   "category": "notice",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "Improvement notice to be issued after the 26 Sep 2026 TG SAFE drive (outlet named as 'Rameshwaram Cafe at Madhapur'; findings not itemised; matched to this outlet by locality).",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "552542c7-8fad-5c0f-9a27-c4ba51173e4e",
+   "restaurant_id": "729a3853-47d3-5ee4-b617-cd4ebe3433ea",
+   "category": "notice",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "Improvement notice to be issued after the 26 Sep 2026 TG SAFE drive; outlet-level findings not itemised.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "1b606326-75b0-5bdc-8c16-95084faef149",
+   "restaurant_id": "8c517091-7c0b-5549-ac1a-c7a6d563e590",
+   "category": "notice",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "Improvement notice to be issued after the 26 Sep 2026 TG SAFE drive; outlet-level findings not itemised.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "68ffc212-c981-5ae4-9320-bc47b4af1b8f",
+   "restaurant_id": "b6fb5450-3b6d-54d3-87a8-6e3e4bacacf2",
+   "category": "notice",
+   "trust_tier": "verified",
+   "observed_on": "2026-09-26",
+   "summary": "Show-cause notice to be served after the 26 Sep 2026 TG SAFE drive, with further action including penalties to follow; findings not itemised.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "d86aee5f-9186-5b68-9624-4300d737069d"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "c31a80a7-9965-5c9d-9a62-ba7aa0fa1758",
+   "restaurant_id": "b2993441-0bf6-5421-a856-c5b8dd7ef3cf",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "0a0cd9e4-78df-5084-864f-caccc407615d",
+   "restaurant_id": "b2993441-0bf6-5421-a856-c5b8dd7ef3cf",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Rotten fruits and lemons found.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "7bc140c2-6e96-5222-99e7-76b290b29e89",
+   "restaurant_id": "b2993441-0bf6-5421-a856-c5b8dd7ef3cf",
+   "category": "expired",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Expired food articles found.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "124751ce-0f07-5d4b-b757-eb4db6fe2ab5",
+   "restaurant_id": "b2993441-0bf6-5421-a856-c5b8dd7ef3cf",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Houseflies; food articles with pest infestation and fungal contamination.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "6d3f14ea-3a60-56d0-b5ec-da9d3af883c3",
+   "restaurant_id": "0312b601-708c-5223-b8cb-885319ea44ab",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "6bcdaca9-6c81-5369-a8e2-211b06b41ffb",
+   "restaurant_id": "0312b601-708c-5223-b8cb-885319ea44ab",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Unhygienic fridges, rusty containers, stagnant water in biryani prep area; gravies and raw meat stored together; newspapers used to cover food.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "14f18141-3dd4-50a8-a5e3-31e527852b2b",
+   "restaurant_id": "199d0ce9-865c-55be-9b32-25928e224d54",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "47af8e80-9d0c-5056-94f9-484dc1721a30",
+   "restaurant_id": "199d0ce9-865c-55be-9b32-25928e224d54",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Live cockroaches in the kitchen, on freezer doors and inside the drinking-water storage tank.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "9eca6b32-d6d0-5453-9136-9587e5f2e053",
+   "restaurant_id": "199d0ce9-865c-55be-9b32-25928e224d54",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Fungal contamination of vegetables; mayonnaise made from raw eggs (banned in Telangana).",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "f3f0be45-688f-5a19-bc24-cc8622dbc52b",
+   "restaurant_id": "2a9e8f8e-efb9-5599-bbbd-222a5c1f9f0d",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "c4c4c023-7ce9-53e3-9cf2-512f8399f038",
+   "restaurant_id": "2a9e8f8e-efb9-5599-bbbd-222a5c1f9f0d",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Heavy housefly infestation, rat droppings, live cats inside the kitchen.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "70d38ddf-0909-50a4-8ad6-7a6a0b33ce20",
+   "restaurant_id": "2a9e8f8e-efb9-5599-bbbd-222a5c1f9f0d",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Gravies stored in buckets next to broomsticks and slippers; open drainage inside kitchen.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "a9579578-6981-5625-b869-fe46a308b1bb",
+   "restaurant_id": "80a021b2-4c5d-5206-be78-ea3f471fca1d",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; 10 kg of used cooking oil discarded on suspicion of repeated reuse.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "805a6f09-c037-54b1-8133-3c328b425a6f",
+   "restaurant_id": "80a021b2-4c5d-5206-be78-ea3f471fca1d",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Housefly infestation; open garbage bags, damaged drainage lines.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "18bfa5bc-834f-580c-bac7-d07bf53bb954",
+   "restaurant_id": "28986890-41ec-57d2-8595-3b5024931a61",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "484e52e6-6f13-5ad8-a98e-f334316449f8",
+   "restaurant_id": "28986890-41ec-57d2-8595-3b5024931a61",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Spoiled vegetables found.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "d21d2e8c-168c-5bf6-a3b5-6f2da61fe03a",
+   "restaurant_id": "28986890-41ec-57d2-8595-3b5024931a61",
+   "category": "expired",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Expired food items found.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "c2fc6bea-4a6b-510b-89ee-93c2c0604301",
+   "restaurant_id": "a73624d2-7dab-505c-be21-077bb5c10f09",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "9647d950-94a2-5de9-9678-42fbe48c2300",
+   "restaurant_id": "a73624d2-7dab-505c-be21-077bb5c10f09",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Rat droppings, houseflies and cockroaches; open drains clogged with food waste.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "7d64e800-e520-50b5-968e-4d87739651a7",
+   "restaurant_id": "987f3bed-2ec9-5713-a5bc-d4712d1ffdcf",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "58f2f403-fc36-5f4f-aba4-aec9a8ed8a00",
+   "restaurant_id": "987f3bed-2ec9-5713-a5bc-d4712d1ffdcf",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Heavy cockroach infestation.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "f8da9310-8263-5700-b9ea-56709d51d56b",
+   "restaurant_id": "987f3bed-2ec9-5713-a5bc-d4712d1ffdcf",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Rotten fruits; overflowing dustbins with foul odour.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "8d45be70-7ebb-5720-a234-d46fdff06b7e",
+   "restaurant_id": "a2089eb2-de17-57f8-967c-3f852fbc26ec",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "0f0e1874-b066-51ca-bc7d-ef58654093c6",
+   "restaurant_id": "a2089eb2-de17-57f8-967c-3f852fbc26ec",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Rotten potatoes and fungus-infested ginger; waterlogging in kitchen.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "fbe20879-a829-5852-9920-696421a999f0",
+   "restaurant_id": "95341d6d-dcad-5cdf-8732-624aa051999b",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; industrial-grade citric acid in use.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "d208e3e2-d88f-5a36-83ab-7a83cf085f6c",
+   "restaurant_id": "95341d6d-dcad-5cdf-8732-624aa051999b",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Housefly infestation; greasy chimneys, rusty refrigerators.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "4b1ae6b8-63cf-5446-a0e7-bafb66509717",
+   "restaurant_id": "5c0f1760-df90-5181-ab3f-8794c0dbada9",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "8d7c7045-9861-5f7b-9d13-da47232914b2",
+   "restaurant_id": "5c0f1760-df90-5181-ab3f-8794c0dbada9",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Live cockroaches and pest-infested food items.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "5ea3c370-f800-5725-82d0-2fdb0e6f3f69",
+   "restaurant_id": "5c0f1760-df90-5181-ab3f-8794c0dbada9",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Unhygienic fridges, unlabelled containers, veg/non-veg not segregated.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "ceb714e8-c663-5fa8-9141-9c631cf9632e",
+   "restaurant_id": "812070f0-2062-5ca3-8d64-dff2b8be8a39",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "FSSAI licence suspended; ordered to stop operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "66590457-c3fc-5886-bebc-724435614b63",
+   "restaurant_id": "812070f0-2062-5ca3-8d64-dff2b8be8a39",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Cockroach infestation; highly unhygienic kitchen.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "141a7cef-b958-505c-8852-0ef82c69f9a2",
+   "restaurant_id": "74b1ae39-959c-502a-ae73-615ba4e53ca0",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Ordered to suspend operations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "13048c6f-2bbc-5adc-ab16-6b05564d7c82",
+   "restaurant_id": "74b1ae39-959c-502a-ae73-615ba4e53ca0",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Live cockroaches and rat droppings.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "657c791e-ac70-5de2-b52c-59cec9d20941",
+   "restaurant_id": "74b1ae39-959c-502a-ae73-615ba4e53ca0",
+   "category": "expired",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Expired soft drinks; spoiled vegetables.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "a6291883-8391-5f06-9071-c5bfe4bc0eb4",
+   "restaurant_id": "de3826e7-f689-53b9-bcd0-275d38637ceb",
+   "category": "notice",
+   "trust_tier": "verified",
+   "observed_on": "2026-10-31",
+   "summary": "Served a show-cause notice after the 31 Oct 2026 drive. The press note did not specify the individual violations.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "4dcd7d79-cb35-5b45-ba37-55159b863772"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "141bbcde-2e5b-557a-babe-46ae2767e17c",
+   "restaurant_id": "2fcb8e79-cc0b-5c7a-b035-a9da8f86dc9c",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "FSSAI licence suspended (reported 21 Nov 2026); details shared with Swiggy/Zomato for delisting.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "4a3f8a2a-1f3e-5586-863c-3501846a2a5b",
+   "restaurant_id": "2fcb8e79-cc0b-5c7a-b035-a9da8f86dc9c",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "Cockroach infestation.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "4e168fa1-fdf1-578b-b7f2-58e50504fa66",
+   "restaurant_id": "2fcb8e79-cc0b-5c7a-b035-a9da8f86dc9c",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "Greasy floor, walls and chimney, gutka stains, unhygienic refrigerator.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "83af4a76-433c-5abd-b717-1504734c880e",
+   "restaurant_id": "efe7a16c-83a2-5e60-80aa-5e8f768f3be3",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "FSSAI licence suspended (reported 21 Nov 2026).",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "26775bda-13c3-5e5f-a558-60dfbe1425ff",
+   "restaurant_id": "efe7a16c-83a2-5e60-80aa-5e8f768f3be3",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "Rat faeces in the store room; cockroach infestation.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "463c176b-fcac-5f69-a152-1216fa410db3",
+   "restaurant_id": "efe7a16c-83a2-5e60-80aa-5e8f768f3be3",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "Degraded cashew in use.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "f3678cdd-83c0-50d4-9f1a-1e726b04e38f",
+   "restaurant_id": "d83f41cf-b2cb-57b0-a430-a1f8534c6ca6",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "FSSAI licence suspended (reported 21 Nov 2026); synthetic colours in prepared food.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "21236526-ce96-53be-a846-f0b72f753518",
+   "restaurant_id": "d83f41cf-b2cb-57b0-a430-a1f8534c6ca6",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "Heavy cockroach infestation; pest infestation in food articles.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "a57a344d-7e9b-527d-b4a4-b0a83cca21b1",
+   "restaurant_id": "0024a320-ec43-5711-b507-61ad8ce5499a",
+   "category": "licence_suspended",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "FSSAI licence suspended (reported 21 Nov 2026).",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "d5ea139e-d7af-5ae1-9895-14d017e33dcc",
+   "restaurant_id": "0024a320-ec43-5711-b507-61ad8ce5499a",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "Pest activity and cobwebs; unhygienic ice-cream boxes.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "7a170334-3d7e-5148-abf7-019cd409999b",
+   "restaurant_id": "0024a320-ec43-5711-b507-61ad8ce5499a",
+   "category": "records",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "No medical, food-testing, water-testing or pest-control records.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "f0bc7dd3-0028-5dc9-9b92-8ad7e01374e7",
+   "restaurant_id": "4c28fab4-f777-59a4-af0d-c764e7240fe5",
+   "category": "no_licence",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "Closed for operating without an FSSAI licence in unhygienic conditions (reported 21 Nov 2026).",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "f5688e5e-39c4-5c5d-803d-777e0a5b3acd",
+   "restaurant_id": "9417b258-5851-521d-993d-b8be15c84aea",
+   "category": "notice",
+   "trust_tier": "verified",
+   "observed_on": "2026-11-21",
+   "summary": "Improvement notice to be issued; outlet will be re-inspected to verify compliance.",
+   "status": "active",
+   "authority": "TG SAFE (Telangana Standards Authority for Food and Essential Drugs)",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "de4df547-7882-50a8-9415-414e1d05c9f1"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "8aff0838-500e-5f20-b5d4-6faea7cbd68e",
+   "restaurant_id": "736459d8-54b0-59bb-8500-b7e384c9e111",
+   "category": "inspection_pass",
+   "trust_tier": "verified",
+   "observed_on": "2026-07-06",
+   "summary": "CMC hygiene score 96% — top of the day's ratings; minor maintenance issues only.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": 96,
+   "source_ids": [
+    "14aa04dd-f4ab-50b7-b807-7a93b38cd857"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "1946e462-2de0-54de-9ad0-603bb81aca08",
+   "restaurant_id": "5c667fdb-8f8e-5b0d-913e-0ab63e256561",
+   "category": "inspection_pass",
+   "trust_tier": "verified",
+   "observed_on": "2026-07-06",
+   "summary": "CMC hygiene score 95%; minor maintenance issues only.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": 95,
+   "source_ids": [
+    "14aa04dd-f4ab-50b7-b807-7a93b38cd857"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "1839c9b7-f5a6-5737-afda-443741533970",
+   "restaurant_id": "35277483-87f9-543a-9f69-f2fe22701a91",
+   "category": "inspection_pass",
+   "trust_tier": "verified",
+   "observed_on": "2026-07-06",
+   "summary": "CMC hygiene score 90%.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": 90,
+   "source_ids": [
+    "14aa04dd-f4ab-50b7-b807-7a93b38cd857"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "893f21c7-24e6-5a65-9a15-8e604e798d86",
+   "restaurant_id": "35277483-87f9-543a-9f69-f2fe22701a91",
+   "category": "records",
+   "trust_tier": "verified",
+   "observed_on": "2026-07-06",
+   "summary": "Asked to provide water testing reports and improve storage arrangements.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "14aa04dd-f4ab-50b7-b807-7a93b38cd857"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "63a38b82-e078-57a7-a944-91cdb8907586",
+   "restaurant_id": "86d82ae8-64e9-5139-bd55-437248fd0151",
+   "category": "inspection_pass",
+   "trust_tier": "verified",
+   "observed_on": "2026-07-06",
+   "summary": "CMC hygiene score 82%.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": 82,
+   "source_ids": [
+    "14aa04dd-f4ab-50b7-b807-7a93b38cd857"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "ba3b2fd4-98b1-5fa9-a14b-bfa5f38a20e9",
+   "restaurant_id": "86d82ae8-64e9-5139-bd55-437248fd0151",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2026-07-06",
+   "summary": "Unlabelled food discarded; water stagnation and dust in store room; improvement notice to be issued.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "14aa04dd-f4ab-50b7-b807-7a93b38cd857"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "a6791c62-a8a0-5e2b-9dd7-9f6e73f8b8c1",
+   "restaurant_id": "3fa17146-e652-5a6f-be6a-59b44f426c2d",
+   "category": "inspection_pass",
+   "trust_tier": "verified",
+   "observed_on": "2026-06-24",
+   "summary": "CMC hygiene score 63/104 (61%); improvement notice served.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": 61,
+   "source_ids": [
+    "9948bbdd-b331-5cdb-af36-b0832bd31ec4"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "ae04b5d7-98fa-5aa1-b436-d2e5f162d17d",
+   "restaurant_id": "3fa17146-e652-5a6f-be6a-59b44f426c2d",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-06-24",
+   "summary": "Houseflies observed.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "9948bbdd-b331-5cdb-af36-b0832bd31ec4"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "776f0bcc-1556-5e00-9450-59fff176d682",
+   "restaurant_id": "3fa17146-e652-5a6f-be6a-59b44f426c2d",
+   "category": "rotten",
+   "trust_tier": "verified",
+   "observed_on": "2026-06-24",
+   "summary": "Mouldy vegetables found; clogged drains; no pest-control records.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "9948bbdd-b331-5cdb-af36-b0832bd31ec4"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "454b8f17-6808-5f41-8dfc-4249e64211b7",
+   "restaurant_id": "16479ebe-cd9f-5508-81ae-616f8627197e",
+   "category": "inspection_pass",
+   "trust_tier": "verified",
+   "observed_on": "2026-06-24",
+   "summary": "CMC hygiene score 83/116 (72%); improvement notice issued.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": 72,
+   "source_ids": [
+    "9948bbdd-b331-5cdb-af36-b0832bd31ec4"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "6c5f6b77-6dea-53d4-b725-e5c2650b1782",
+   "restaurant_id": "16479ebe-cd9f-5508-81ae-616f8627197e",
+   "category": "pests",
+   "trust_tier": "verified",
+   "observed_on": "2026-06-24",
+   "summary": "Cockroaches; broken floor tiles and slippery surfaces.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "9948bbdd-b331-5cdb-af36-b0832bd31ec4"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "417f2d62-b26f-5bc0-af21-701e6a4ee4cc",
+   "restaurant_id": "488c166f-576e-5750-af39-acae109d4491",
+   "category": "inspection_pass",
+   "trust_tier": "verified",
+   "observed_on": "2026-06-27",
+   "summary": "CMC hygiene assessment 68/102; improvement notice initiated.",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": 67,
+   "source_ids": [
+    "44aae514-f3f3-5744-8c01-905ca14881ee"
+   ],
+   "is_demo": false,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "c7a27a7d-5ff0-59ee-9085-d58d7eb9cf54",
+   "restaurant_id": "488c166f-576e-5750-af39-acae109d4491",
+   "category": "dirty_storage",
+   "trust_tier": "verified",
+   "observed_on": "2026-06-27",
+   "summary": "Inadequate kitchen space, wet floors, food accumulation; roomali rotis prepared in a construction area (stopped).",
+   "status": "active",
+   "authority": "Cyberabad Municipal Corporation food safety team",
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "44aae514-f3f3-5744-8c01-905ca14881ee"
+   ],
+   "is_demo": false,
+   "corrective": {
+    "id": "74b76993-95a3-5e4c-8e91-07a210f0738d",
+    "signal_id": "c7a27a7d-5ff0-59ee-9085-d58d7eb9cf54",
+    "description": "Installed live kitchen display screens so diners can watch food preparation (reported by Deccan Chronicle, 8 Jul 2026).",
+    "status": "approved",
+    "proof_url": null,
+    "source_url": "https://www.deccanchronicle.com/southern-states/telangana/eatery-in-hi-tech-city-installs-live-kitchen-screen-after-food-safety-inspection-1969246",
+    "created_at": "2026-07-08"
+   },
+   "responses": []
+  },
+  {
+   "id": "ca2a1a12-fa6e-5f97-9677-7d03b3e0eee9",
+   "restaurant_id": "73cf40f9-2930-5722-ac82-0de03b2e3c38",
+   "category": "dirty_storage",
+   "trust_tier": "alleged",
+   "observed_on": "2026-11-20",
+   "summary": "DEMO allegation from a single online review: dirty kitchen visible from counter. Unverified.",
+   "status": "active",
+   "authority": null,
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "363f3311-9f05-5736-9f0d-00cab5ef4da4"
+   ],
+   "is_demo": true,
+   "corrective": {
+    "id": "febdf4c1-7058-55bc-8817-f32a67e7bceb",
+    "signal_id": "ca2a1a12-fa6e-5f97-9677-7d03b3e0eee9",
+    "description": "DEMO: Deep clean + new stainless-steel storage racks; pest-control certificate uploaded.",
+    "status": "submitted",
+    "proof_url": null,
+    "source_url": null,
+    "created_at": "2026-11-23"
+   },
+   "responses": [
+    {
+     "id": "692c7d8b-97a5-53c0-b91d-098f442e383b",
+     "signal_id": "ca2a1a12-fa6e-5f97-9677-7d03b3e0eee9",
+     "body": "DEMO response from owner: We deep-cleaned the kitchen on 22 Nov and have booked a third-party pest-control audit. Photos attached.",
+     "created_at": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "id": "2ecac54c-c4cc-58c5-aeb7-34107ba1593d",
+   "restaurant_id": "d621b855-d089-5974-b1ec-d477287301b1",
+   "category": "pests",
+   "trust_tier": "corroborated",
+   "observed_on": "2026-11-22",
+   "summary": "DEMO: social post alleged a cockroach near the counter; a citizen photo report with matching GPS (EXIF within 200 m) corroborates it.",
+   "status": "active",
+   "authority": null,
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "46e4f52f-7dfc-5ce5-800e-ebf418eed2a2"
+   ],
+   "is_demo": true,
+   "corrective": null,
+   "responses": []
+  },
+  {
+   "id": "31f673d6-be37-529b-b449-3c7dd59de204",
+   "restaurant_id": "a84f21fe-adae-5945-bfe0-0785f990aef2",
+   "category": "rotten",
+   "trust_tier": "alleged",
+   "observed_on": "2026-10-15",
+   "summary": "DEMO allegation from a single blog post: stale desserts served at a function. Unverified.",
+   "status": "active",
+   "authority": null,
+   "hygiene_score_pct": null,
+   "source_ids": [
+    "7d87de3d-7f81-5421-8fc4-0ddce9fcc5e9"
+   ],
+   "is_demo": true,
+   "corrective": null,
+   "responses": []
+  }
+ ],
+ "reports": [
+  {
+   "id": "2bb4b009-dd2d-55ef-8156-20e35448c538",
+   "restaurant_id": "d621b855-d089-5974-b1ec-d477287301b1",
+   "category": "pests",
+   "description": "DEMO: Saw a cockroach on the billing counter around 8pm.",
+   "hours_ago": 140,
+   "geo_check": "pass",
+   "is_sickness": false,
+   "reporter_display": "Anonymous",
+   "lat": 17.459791,
+   "lng": 78.36135,
+   "status": "approved",
+   "is_demo": true,
+   "signal_id": "2ecac54c-c4cc-58c5-aeb7-34107ba1593d"
+  },
+  {
+   "id": "d86bcf2f-2982-53c0-8b3e-1c3a63468e7e",
+   "restaurant_id": "00be37a1-6159-5d8b-9ca3-8679c61b05be",
+   "category": "sickness",
+   "description": "DEMO: Stomach upset and vomiting a few hours after breakfast here.",
+   "hours_ago": 30,
+   "geo_check": "pass",
+   "is_sickness": true,
+   "reporter_display": "Anonymous",
+   "lat": 17.437191,
+   "lng": 78.445944,
+   "status": "approved",
+   "is_demo": true,
+   "signal_id": null
+  },
+  {
+   "id": "fb62a5ca-e887-5d90-bd43-30c337ebbdbe",
+   "restaurant_id": "00be37a1-6159-5d8b-9ca3-8679c61b05be",
+   "category": "sickness",
+   "description": "DEMO: Two of us had food poisoning symptoms after idli and chutney.",
+   "hours_ago": 20,
+   "geo_check": "no_exif",
+   "is_sickness": true,
+   "reporter_display": "Ravi K. (demo)",
+   "lat": 17.436891,
+   "lng": 78.446144,
+   "status": "approved",
+   "is_demo": true,
+   "signal_id": null
+  },
+  {
+   "id": "c65e9f82-740f-5ab7-ab27-9786dd8cbcd3",
+   "restaurant_id": "9f695f49-539f-5235-a10a-8eadd4b954d6",
+   "category": "sickness",
+   "description": "DEMO: Diarrhoea after eating chicken biryani for lunch.",
+   "hours_ago": 9,
+   "geo_check": "pass",
+   "is_sickness": true,
+   "reporter_display": "Anonymous",
+   "lat": 17.438821,
+   "lng": 78.449085,
+   "status": "approved",
+   "is_demo": true,
+   "signal_id": null
+  },
+  {
+   "id": "3ab29323-ac86-55bf-bdc9-af4f38cbe578",
+   "restaurant_id": "73cf40f9-2930-5722-ac82-0de03b2e3c38",
+   "category": "dirty_storage",
+   "description": "DEMO: Raw meat left uncovered on the floor near the back entrance.",
+   "hours_ago": 50,
+   "geo_check": "fail",
+   "is_sickness": false,
+   "reporter_display": "Anonymous",
+   "lat": 17.380126,
+   "lng": 78.495838,
+   "status": "pending",
+   "is_demo": true,
+   "signal_id": null
+  }
+ ]
+}

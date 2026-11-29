@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  SafePlate visual identity — "inspection register".
+  Ink: the deep blue-green of an official rubber stamp. Paper: a cool off-white, like a printed form.
+  Score bands carry the only saturated colours (safe / caution / danger). All pairs checked ≥ 4.5:1.
+*/
+@layer base {
+  :root {
+    --background: 150 10% 96.5%;      /* #F5F7F6 paper */
+    --surface: 0 0% 100%;
+    --foreground: 205 37% 12%;        /* #14212B */
+    --primary: 204 67% 22%;           /* #123E5C stamp ink */
+    --primary-foreground: 0 0% 100%;
+    --muted: 180 8% 92%;
+    --muted-foreground: 203 15% 35%;  /* #4B5B66 */
+    --accent: 204 40% 92%;
+    --accent-foreground: 204 67% 22%;
+    --border: 200 12% 84%;
+    --input: 200 12% 74%;
+    --ring: 204 67% 32%;
+    --success: 145 62% 28%;           /* #1B7340 */
+    --success-soft: 145 45% 92%;
+    --warn: 32 100% 30%;              /* #9A5200 */
+    --warn-soft: 36 90% 92%;
+    --danger: 4 71% 41%;              /* #B3261E */
+    --danger-soft: 4 80% 95%;
+  }
+  .dark {
+    --background: 203 35% 9%;         /* #0F1A20 */
+    --surface: 203 37% 14%;           /* #162530 */
+    --foreground: 203 30% 93%;
+    --primary: 205 67% 73%;           /* #8CC4EA */
+    --primary-foreground: 203 35% 9%;
+    --muted: 203 25% 18%;
+    --muted-foreground: 203 14% 69%;
+    --accent: 204 35% 22%;
+    --accent-foreground: 205 67% 85%;
+    --border: 203 20% 24%;
+    --input: 203 18% 34%;
+    --ring: 205 67% 73%;
+    --success: 145 55% 59%;
+    --success-soft: 145 35% 16%;
+    --warn: 35 85% 65%;
+    --warn-soft: 35 50% 16%;
+    --danger: 4 100% 75%;
+    --danger-soft: 4 45% 18%;
+  }
+
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background text-foreground antialiased; font-feature-settings: "ss01", "cv11"; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.015em; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+/* Leaflet: keep controls legible in both themes */
+.leaflet-container { font: inherit; background: hsl(var(--muted)); }
+.dark .leaflet-tile-pane { filter: brightness(0.78) contrast(1.1) saturate(0.7); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: hsl(var(--surface)); color: hsl(var(--foreground)); }
+.sp-pin { background: transparent; border: 0; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}

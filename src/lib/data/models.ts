@@ -1,0 +1,51 @@
+import type { ScoreResult } from "@/lib/scoring/score";
+import type { CitizenReportPublic, OutbreakCluster, Restaurant, Signal } from "@/lib/types";
+
+export interface RestaurantSummary extends Restaurant {
+  area_slug: string | null;
+  score: number;
+  band: ScoreResult["band"];
+  signal_count: number;
+  last_official_on: string | null;
+  active_suspension: boolean;
+}
+
+export interface RestaurantDetail extends RestaurantSummary {
+  signals: Signal[];
+  breakdown: ScoreResult;
+  reports: CitizenReportPublic[];
+}
+
+export interface QueueRow {
+  restaurant_id: string;
+  slug: string;
+  name: string;
+  area: string;
+  score: number;
+  last_inspection_on: string | null;
+  open_signals_30d: number;
+  sickness_7d: number;
+  in_outbreak: boolean;
+  active_suspension: boolean;
+  risk: number;
+}
+
+export interface Area {
+  id: string;
+  slug: string;
+  name: string;
+  lat: number;
+  lng: number;
+}
+
+export type { OutbreakCluster };
+
+export interface ListFilters {
+  q?: string;
+  area?: string;
+  min_score?: number;
+  max_score?: number;
+  caterer?: boolean;
+  limit?: number;
+  offset?: number;
+}

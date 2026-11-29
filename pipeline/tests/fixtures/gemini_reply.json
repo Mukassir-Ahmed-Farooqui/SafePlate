@@ -1,0 +1,12 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {"text": "{\"incidents\": [{\"restaurant\": \"Hotel Tulips Grand\", \"area\": \"Turkayamjal\", \"category\": \"licence_suspended\", \"severity\": \"high\", \"date\": \"2026-11-27\", \"summary\": \"The FSSAI licence was suspended after spoiled meat was found.\", \"source_url\": \"https://foodsafety.telangana.gov.in/press/2026-11-28-tulips\"}]}"}
+        ]
+      }
+    }
+  ]
+}

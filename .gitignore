@@ -1,0 +1,30 @@
+# dependencies & builds
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+.vercel
+
+# secrets: every .env file except the documented example
+.env
+.env*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+pipeline/.venv/
+
+# test outputs
+test-results/
+playwright-report/
+blob-report/
+shots/
+
+# OS / editor
+.DS_Store
+*.swp
