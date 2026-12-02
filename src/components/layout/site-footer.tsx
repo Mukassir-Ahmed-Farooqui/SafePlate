@@ -3,6 +3,8 @@ import type { Dict } from "@/lib/i18n/dictionaries";
 
 export function SiteFooter({ t }: { t: Dict }) {
   const links = [
+    { href: "/map", label: t.map },
+    { href: "/restaurants", label: t.restaurants },
     { href: "/methodology", label: t.methodology },
     { href: "/api-docs", label: t.openData },
     { href: "/privacy", label: t.privacy },
