@@ -107,3 +107,27 @@ export const listQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(50),
   offset: z.coerce.number().int().min(0).max(10_000).default(0),
 });
+
+/**
+ * Account passwords. Supabase enforces the 8-character minimum too (auth config); this adds the rest so
+ * users get the message before a round trip. Passphrases of 15+ characters skip the character-mix rule.
+ */
+export const passwordSchema = z
+  .string()
+  .min(8, "Use at least 8 characters")
+  .max(72, "Use at most 72 characters") // bcrypt ignores bytes beyond 72
+  .refine((p) => p.length >= 15 || (/[a-z]/i.test(p) && /[0-9]/.test(p)), "Mix letters and numbers, or use a 15+ character passphrase")
+  .refine((p) => !/^(.)\1+$/.test(p) && !/^(password|12345678|qwerty)/i.test(p), "That password is too easy to guess");
+
+export const emailSchema = z.string().trim().toLowerCase().email("Enter a valid email address").max(200);
+export const credentialsSchema = z.object({ email: emailSchema, password: passwordSchema }).strict();
+
+export const profileUpdateSchema = z
+  .object({
+    displayName: z.string().trim().max(60).nullable(),
+    homeAreaId: uuid.nullable(),
+    preferredLocale: z.enum(["en", "hi", "te", "ur"]).nullable(),
+  })
+  .strict();
+
+export const deleteAccountSchema = z.object({ confirm: z.literal("DELETE") }).strict();
