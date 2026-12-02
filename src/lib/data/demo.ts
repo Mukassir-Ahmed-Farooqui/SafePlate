@@ -1,6 +1,7 @@
 import seed from "../../../data/seed.json";
 import { computeScore, daysBetween } from "@/lib/scoring/score";
 import { monthStart } from "@/lib/signals/raids";
+import { suspensionState } from "@/lib/signals/suspension";
 import { rankForInspection } from "@/lib/scoring/risk";
 import { detectOutbreaks } from "@/lib/geo/outbreak";
 import type { CitizenReportPublic, Signal, Source, ViolationCategory } from "@/lib/types";
@@ -55,13 +56,7 @@ function summarize(r: (typeof seed.restaurants)[number], now: Date): RestaurantS
     now,
   );
   const official = own.filter((s) => s.trust_tier === "verified").map((s) => s.observed_on).sort();
-  const suspension = own.find(
-    (s) =>
-      s.category === "licence_suspended" &&
-      s.status === "active" &&
-      daysBetween(s.observed_on, now) <= 180 &&
-      !own.some((p) => p.category === "inspection_pass" && p.observed_on > s.observed_on),
-  );
+  const suspension = suspensionState(own, now);
   return {
     id: r.id,
     slug: r.slug,
@@ -79,10 +74,12 @@ function summarize(r: (typeof seed.restaurants)[number], now: Date): RestaurantS
     claimed: r.claimed,
     score: result.score,
     // A live licence suspension always reads as high risk, whatever the arithmetic says.
-    band: suspension ? "high_risk" : result.band,
+    band: suspension.active ? "high_risk" : result.band,
     signal_count: own.length,
     last_official_on: official.at(-1) ?? null,
-    active_suspension: !!suspension,
+    active_suspension: suspension.active,
+    last_suspended_on: suspension.last_suspended_on,
+    cleared_on: suspension.cleared_on,
   };
 }
 

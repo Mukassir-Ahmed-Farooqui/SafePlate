@@ -16,6 +16,7 @@ type ScoreRow = {
   id: string; slug: string; name: string; area: string | null; area_slug: string | null; cuisine: string | null;
   is_caterer: boolean; is_demo: boolean; location_precision: "exact" | "locality"; claimed: boolean;
   lat: number; lng: number; score: number; signal_count: number; last_official_on: string | null; active_suspension: boolean;
+  last_suspended_on: string | null; cleared_on: string | null;
 };
 
 function toSummary(r: ScoreRow): RestaurantSummary {

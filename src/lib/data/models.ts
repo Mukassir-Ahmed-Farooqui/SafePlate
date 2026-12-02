@@ -8,6 +8,9 @@ export interface RestaurantSummary extends Restaurant {
   signal_count: number;
   last_official_on: string | null;
   active_suspension: boolean;
+  /** Most recent licence suspension on record and when it was cleared (re-inspection or verified fix), if ever. */
+  last_suspended_on: string | null;
+  cleared_on: string | null;
 }
 
 export interface RestaurantDetail extends RestaurantSummary {
