@@ -36,6 +36,8 @@ export interface CorrectiveAction {
   status: CorrectiveStatus;
   proof_url: string | null;
   source_url?: string | null;
+  /** "revocation_order": the authority's order lifting a suspension (migration 0015). */
+  kind?: "fix" | "revocation_order";
   created_at: string;
 }
 

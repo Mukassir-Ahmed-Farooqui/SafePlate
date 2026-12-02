@@ -62,7 +62,7 @@ export const dbRepo = {
       sb.from("signals")
         .select("id, restaurant_id, category, trust_tier, observed_on, summary, status, authority, hygiene_score_pct, is_demo, " +
           "signal_sources(sources(id, kind, publisher, url, title, published_at)), " +
-          "corrective_actions(id, signal_id, description, status, public_proof_path, source_url, created_at), " +
+          "corrective_actions(id, signal_id, description, status, public_proof_path, source_url, kind, created_at), " +
           "business_responses(id, signal_id, body, created_at, status)")
         .eq("restaurant_id", summary.id)
         .order("observed_on", { ascending: false }),
@@ -79,16 +79,17 @@ export const dbRepo = {
 
     type Raw = Omit<Signal, "sources" | "corrective" | "responses"> & {
       signal_sources: { sources: Source }[];
-      corrective_actions: { id: string; signal_id: string; description: string; status: CorrectiveStatus; public_proof_path: string | null; source_url: string | null; created_at: string }[];
+      corrective_actions: { id: string; signal_id: string; description: string; status: CorrectiveStatus; public_proof_path: string | null; source_url: string | null; kind: "fix" | "revocation_order"; created_at: string }[];
       business_responses: { id: string; signal_id: string; body: string; created_at: string; status: string }[];
     };
     const signals: Signal[] = (sig.data as unknown as Raw[]).map((s) => {
-      const c = s.corrective_actions[0];
+      // A verified authority order outranks ordinary fix proof; otherwise the first on record.
+      const c = s.corrective_actions.find((x) => x.kind === "revocation_order" && x.status === "verified") ?? s.corrective_actions[0];
       return {
         id: s.id, restaurant_id: s.restaurant_id, category: s.category, trust_tier: s.trust_tier, observed_on: s.observed_on,
         summary: s.summary, status: s.status, authority: s.authority, hygiene_score_pct: s.hygiene_score_pct, is_demo: s.is_demo,
         sources: s.signal_sources.map((x) => x.sources),
-        corrective: c ? { id: c.id, signal_id: c.signal_id, description: c.description, status: c.status, proof_url: c.public_proof_path, source_url: c.source_url, created_at: c.created_at } : null,
+        corrective: c ? { id: c.id, signal_id: c.signal_id, description: c.description, status: c.status, proof_url: c.public_proof_path, source_url: c.source_url, kind: c.kind, created_at: c.created_at } : null,
         responses: s.business_responses.filter((r) => r.status === "published"),
       };
     });

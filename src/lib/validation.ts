@@ -65,6 +65,23 @@ export const correctiveSchema = z
     proofPath: z.string().regex(/^corrective\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp|pdf)$/),
   })
   .strict();
+/** Owner upload of the authority's order revoking a licence suspension. */
+export const revocationOrderSchema = z
+  .object({
+    signalId: uuid,
+    description: text(10, 1500),
+    proofPath: z.string().regex(/^corrective\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp|pdf)$/),
+  })
+  .strict();
+/** Inspector/admin decision on a revocation order. Approving needs the official source (https). */
+export const revocationDecisionSchema = z
+  .object({
+    actionId: uuid,
+    approve: z.boolean(),
+    sourceUrl: z.string().trim().max(500).regex(/^https:\/\/\S{4,}$/, "Use the https:// link of the official record").optional(),
+  })
+  .strict()
+  .refine((v) => !v.approve || !!v.sourceUrl, { message: "The official source URL is required to approve", path: ["sourceUrl"] });
 export const appealSchema = z.object({ signalId: uuid, grounds: text(20, 3000) }).strict();
 
 export const inspectionSchema = z

@@ -12,12 +12,15 @@ import { formatDate } from "@/lib/utils";
 import type { RestaurantDetail } from "@/lib/data/models";
 import { ClaimForm } from "./claim-form";
 import { OwnerActions } from "./owner-actions";
+import { RevocationOrderForm } from "./revocation-order-form";
+import { getDict } from "@/lib/i18n/server";
 
 export const metadata: Metadata = { title: "Business portal", robots: { index: false } };
 
 export default async function OwnerPage({ searchParams }: { searchParams: Promise<{ claim?: string }> }) {
   const { claim } = await searchParams;
   const user = await requireRole("any", "/owner");
+  const t = await getDict();
   const demo = user === "demo";
 
   let owned: RestaurantDetail[] = [];
@@ -75,6 +78,15 @@ export default async function OwnerPage({ searchParams }: { searchParams: Promis
                 </li>
               ))}
             </ul>
+            {r.active_suspension && (() => {
+              const susp = r.signals.find((s) => s.category === "licence_suspended" && s.observed_on === r.last_suspended_on);
+              if (!susp) return null;
+              return susp.corrective?.kind === "revocation_order" && susp.corrective.status !== "rejected" ? (
+                <p role="status" className="border-t p-4 text-sm font-medium text-warn">{t.reopen.pending}</p>
+              ) : (
+                <RevocationOrderForm signalId={susp.id} disabled={demo} />
+              );
+            })()}
           </article>
         ))}
       </section>
