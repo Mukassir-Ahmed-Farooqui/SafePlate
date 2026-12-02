@@ -12,6 +12,7 @@ export function SiteHeader({ t, role, signedIn }: { t: Dict; role: AppRole | nul
     { href: "/map", label: t.map },
     { href: "/restaurants", label: t.restaurants },
     { href: "/caterers", label: t.caterers },
+    { href: "/repeat-offenders", label: t.repeatOffenders },
     { href: "/methodology", label: t.methodology },
   ];
   const portals = [
