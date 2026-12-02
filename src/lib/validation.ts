@@ -14,12 +14,12 @@ export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
 export const signUploadSchema = z
   .object({
-    purpose: z.enum(["report", "corrective", "claim"]),
+    purpose: z.enum(["report", "corrective", "claim", "checkin"]),
     mime: z.enum(["image/jpeg", "image/png", "image/webp", "application/pdf"]),
     size: z.number().int().min(100).max(MAX_UPLOAD_BYTES),
   })
   .strict()
-  .refine((v) => v.purpose !== "report" || v.mime !== "application/pdf", { message: "Reports need a photo", path: ["mime"] });
+  .refine((v) => (v.purpose !== "report" && v.purpose !== "checkin") || v.mime !== "application/pdf", { message: "Reports need a photo", path: ["mime"] });
 
 export const reportSchema = z
   .object({
@@ -35,6 +35,17 @@ export const reportSchema = z
     deviceLng: lng.optional(),
     turnstileToken: z.string().max(2048).optional(),
     consent: z.literal(true),
+  })
+  .strict();
+
+/** "Is it open?" check-in. The device position is required: the database refuses check-ins away from the outlet. */
+export const checkinSchema = z
+  .object({
+    restaurantId: uuid,
+    isOpen: z.boolean(),
+    lat,
+    lng,
+    photoPath: z.string().regex(/^checkin\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp)$/).optional(),
   })
   .strict();
 
@@ -71,7 +82,7 @@ export const inspectionSchema = z
 
 export const moderateSchema = z
   .object({
-    itemType: z.enum(["citizen_report", "business_response", "corrective_action", "claim"]),
+    itemType: z.enum(["citizen_report", "business_response", "corrective_action", "claim", "open_while_suspended"]),
     itemId: uuid,
     approve: z.boolean(),
   })

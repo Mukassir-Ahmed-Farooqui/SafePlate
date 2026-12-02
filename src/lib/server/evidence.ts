@@ -8,7 +8,7 @@ import { HttpError } from "./api";
 const MAX = 5 * 1024 * 1024;
 
 /** Downloads a private upload and verifies ownership (path prefix), size and real file type (magic bytes). */
-export async function loadOwnUpload(path: string, userId: string, purpose: "report" | "corrective" | "claim", allowPdf: boolean) {
+export async function loadOwnUpload(path: string, userId: string, purpose: "report" | "corrective" | "claim" | "checkin", allowPdf: boolean) {
   if (!path.startsWith(`${purpose}/${userId}/`)) throw new HttpError(403, "That upload does not belong to you.");
   const { data, error } = await createAdminClient().storage.from("evidence-raw").download(path);
   if (error || !data) throw new HttpError(400, "Upload not found. Please upload the file again.");

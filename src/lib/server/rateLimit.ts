@@ -4,11 +4,12 @@ import { Redis } from "@upstash/redis";
 import { serverEnv } from "./env";
 import { MemoryRateLimiter } from "@/lib/security/memoryRateLimiter";
 
-export type Bucket = "publicApi" | "reports" | "writes" | "forms" | "uploads" | "auth";
+export type Bucket = "publicApi" | "reports" | "checkins" | "writes" | "forms" | "uploads" | "auth";
 
 const LIMITS: Record<Bucket, { limit: number; windowSec: number }> = {
   publicApi: { limit: 60, windowSec: 60 }, // open data API, per IP
   reports: { limit: 5, windowSec: 3600 }, // citizen reports, per user
+  checkins: { limit: 20, windowSec: 3600 }, // open/closed check-ins, per user (the DB also allows 1 per outlet per 6 h)
   uploads: { limit: 10, windowSec: 3600 }, // signed upload URLs, per user
   writes: { limit: 30, windowSec: 60 }, // other authenticated writes, per user
   forms: { limit: 5, windowSec: 3600 }, // takedown requests, per IP

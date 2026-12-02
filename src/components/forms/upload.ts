@@ -8,7 +8,7 @@ import { apiErrorMessage } from "./post-json";
  * Upload flow: ask our API for a one-time signed URL (it picks the path and checks auth, type, size
  * and rate limit), then PUT the file straight to the private bucket. The client never chooses a path.
  */
-export async function uploadEvidence(file: File, purpose: "report" | "corrective" | "claim", errors: ErrorsDict): Promise<string> {
+export async function uploadEvidence(file: File, purpose: "report" | "corrective" | "claim" | "checkin", errors: ErrorsDict): Promise<string> {
   const res = await fetch("/api/uploads/sign", {
     method: "POST",
     headers: { "content-type": "application/json" },

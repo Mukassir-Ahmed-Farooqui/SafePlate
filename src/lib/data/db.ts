@@ -3,7 +3,7 @@ import { createPublicClient, createUserClient } from "@/lib/supabase/server";
 import { BANDS } from "@/lib/scoring/constants";
 import type { BreakdownRow, ScoreResult } from "@/lib/scoring/score";
 import type { CitizenReportPublic, CorrectiveStatus, Signal, Source } from "@/lib/types";
-import type { Area, FeedSignal, LandingStats, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
+import type { Area, CheckinSummary, FeedSignal, LandingStats, ListFilters, OpenAlert, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
 import { orSafe } from "./search";
 
 /** Supabase-backed repository. Public reads use the anon client, so RLS decides what is visible. */
@@ -58,7 +58,7 @@ export const dbRepo = {
     if (!row) return null;
     const summary = toSummary(row as ScoreRow);
 
-    const [sig, bd, rep] = await Promise.all([
+    const [sig, bd, rep, chk, alert] = await Promise.all([
       sb.from("signals")
         .select("id, restaurant_id, category, trust_tier, observed_on, summary, status, authority, hygiene_score_pct, is_demo, " +
           "signal_sources(sources(id, kind, publisher, url, title, published_at)), " +
@@ -68,7 +68,11 @@ export const dbRepo = {
         .order("observed_on", { ascending: false }),
       sb.rpc("score_breakdown", { p_restaurant: summary.id }),
       sb.from("public_reports").select("*").eq("restaurant_id", summary.id).order("created_at", { ascending: false }).limit(20),
+      sb.from("checkin_summary").select("open_24h, closed_24h, closed_today").eq("restaurant_id", summary.id).maybeSingle(),
+      sb.from("open_while_suspended").select("*").eq("restaurant_id", summary.id).order("suspended_on", { ascending: false }).limit(1).maybeSingle(),
     ]);
+    if (chk.error) throw chk.error;
+    if (alert.error) throw alert.error;
     if (sig.error) throw sig.error;
     if (bd.error) throw bd.error;
     if (rep.error) throw rep.error;
@@ -97,7 +101,10 @@ export const dbRepo = {
       counted_signals: rows.length,
       confidence: recent.some((s) => s.trust_tier === "verified") ? "high" : recent.some((s) => s.trust_tier === "corroborated") ? "medium" : "low",
     };
-    return { ...summary, signals, breakdown, reports: (rep.data ?? []) as CitizenReportPublic[] };
+    return {
+      ...summary, signals, breakdown, reports: (rep.data ?? []) as CitizenReportPublic[],
+      checkins: (chk.data as CheckinSummary | null) ?? null, open_alert: (alert.data as OpenAlert | null) ?? null,
+    };
   },
 
   async listOutbreaks(): Promise<OutbreakCluster[]> {
@@ -143,6 +150,14 @@ export const dbRepo = {
     const { data, error } = await createPublicClient().rpc("landing_stats");
     if (error) throw error;
     return data as LandingStats;
+  },
+
+  /** Outlets flagged as possibly operating while suspended, most people first. */
+  async listOpenWhileSuspended(): Promise<OpenAlert[]> {
+    const { data, error } = await createPublicClient().from("open_while_suspended").select("*")
+      .order("open_reporters_48h", { ascending: false }).order("last_open_at", { ascending: false });
+    if (error) throw error;
+    return (data ?? []) as OpenAlert[];
   },
 
   /** Staff-only: the RPC itself checks the caller's role, so this must use the user-scoped client. */

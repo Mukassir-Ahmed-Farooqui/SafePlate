@@ -5,7 +5,7 @@ import { suspensionState } from "@/lib/signals/suspension";
 import { rankForInspection } from "@/lib/scoring/risk";
 import { detectOutbreaks } from "@/lib/geo/outbreak";
 import type { CitizenReportPublic, Signal, Source, ViolationCategory } from "@/lib/types";
-import type { Area, FeedSignal, LandingStats, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
+import type { Area, FeedSignal, LandingStats, ListFilters, OpenAlert, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
 
 /** Read-only repository over the bundled seed (used when Supabase is not configured). */
 type SeedSignal = (typeof seed.signals)[number];
@@ -112,6 +112,9 @@ export const demoRepo = {
       signals: [...own].sort((a, b) => b.observed_on.localeCompare(a.observed_on)),
       breakdown: computeScore(own.map((s) => ({ ...s, corrective_status: s.corrective?.status ?? null })), now),
       reports: reportsNow(now).filter((x) => x.restaurant_id === r.id && (x as { status?: string }).status === "approved"),
+      // Check-ins only exist with a live backend: demo mode never invents them.
+      checkins: null,
+      open_alert: null,
     };
   },
 
@@ -158,6 +161,10 @@ export const demoRepo = {
     };
   },
 
+  async listOpenWhileSuspended(): Promise<OpenAlert[]> {
+    return [];
+  },
+
   async inspectionQueue(limit = 50): Promise<QueueRow[]> {
     const now = new Date();
     const outbreaks = await this.listOutbreaks();
@@ -186,12 +193,13 @@ export const demoRepo = {
         recent_sickness_reports_7d: x.sickness_7d,
         in_active_outbreak: x.in_outbreak,
         licence_suspended_recently: x.active_suspension,
+        open_while_suspended: false,
       })),
       now,
     )
       .slice(0, limit)
-      .map(({ restaurant_id, slug, name, area, score, last_inspection_on, open_signals_30d, sickness_7d, in_outbreak, active_suspension, risk }) => ({
-        restaurant_id, slug, name, area, score, last_inspection_on, open_signals_30d, sickness_7d, in_outbreak, active_suspension, risk,
+      .map(({ restaurant_id, slug, name, area, score, last_inspection_on, open_signals_30d, sickness_7d, in_outbreak, active_suspension, open_while_suspended, risk }) => ({
+        restaurant_id, slug, name, area, score, last_inspection_on, open_signals_30d, sickness_7d, in_outbreak, active_suspension, open_while_suspended, risk,
       }));
   },
 };
