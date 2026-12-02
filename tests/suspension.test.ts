@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { suspensionState } from "@/lib/signals/suspension";
+import { suspensionBadge, suspensionBadgeText, suspensionState } from "@/lib/signals/suspension";
 import type { Signal } from "@/lib/types";
 
 type S = Parameters<typeof suspensionState>[0][number];
@@ -32,5 +32,30 @@ describe("suspensionState (mirror of migration 0011)", () => {
     expect(sql).toContain("p.category = 'inspection_pass'");
     expect(sql).toContain("c.status = 'verified'");
     expect(sql).toContain("current_date - 180");
+  });
+});
+
+describe("suspensionBadge (honest badge)", () => {
+  const ist = (d: string, hhmm = "10:00") => new Date(`${d}T${hhmm}:00+05:30`);
+  const t = { suspendedOn: "Licence suspended {date}", suspendedUnconfirmed: "Suspended {date} · current status unconfirmed" };
+  it("states the suspension for the first 14 days (day 0 to day 13)", () => {
+    expect(suspensionBadge(true, "2026-12-01", ist("2026-12-02"))).toEqual({ kind: "suspended", on: "2026-12-01" });
+    expect(suspensionBadge(true, "2026-12-01", ist("2026-12-14", "23:59"))?.kind).toBe("suspended");
+  });
+  it("says the current status is unconfirmed from day 14 without a clearance", () => {
+    expect(suspensionBadge(true, "2026-12-01", ist("2026-12-15", "00:01"))?.kind).toBe("unconfirmed");
+    expect(suspensionBadgeText(suspensionBadge(true, "2026-11-01", ist("2026-12-02"))!, t)).toBe("Suspended 1 Nov 2026 · current status unconfirmed");
+  });
+  it("counts India-time calendar days, not UTC", () => {
+    // 00:30 IST on 15 Dec is still 14 Dec in UTC.
+    expect(suspensionBadge(true, "2026-12-01", ist("2026-12-15", "00:30"))?.kind).toBe("unconfirmed");
+    expect(suspensionBadge(true, "2026-12-01", ist("2026-12-14", "23:30"))?.kind).toBe("suspended");
+  });
+  it("shows nothing for a cleared or expired suspension", () => {
+    expect(suspensionBadge(false, "2026-12-01", ist("2026-12-02"))).toBeNull();
+    expect(suspensionBadge(true, null, ist("2026-12-02"))).toBeNull();
+  });
+  it("renders the Nimrah case (suspended 1 Dec 2026) as a plain suspension today", () => {
+    expect(suspensionBadgeText(suspensionBadge(true, "2026-12-01", ist("2026-12-02"))!, t)).toBe("Licence suspended 1 Dec 2026");
   });
 });

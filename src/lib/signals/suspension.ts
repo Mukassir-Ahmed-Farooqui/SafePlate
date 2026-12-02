@@ -1,5 +1,7 @@
 import { daysBetween } from "@/lib/scoring/score";
 import type { Signal } from "@/lib/types";
+import { formatDate, istDaysSince } from "@/lib/utils";
+import { fmt } from "@/lib/i18n/format";
 
 export interface SuspensionState {
   active: boolean;
@@ -30,4 +32,29 @@ export function suspensionState(
     last_suspended_on: clearance[0]?.suspended_on ?? null,
     cleared_on: clearance[0]?.cleared_on ?? null,
   };
+}
+
+/** For this many days a suspension badge states it as fact; after that the order may have been lifted unrecorded. */
+export const SUSPENSION_CONFIRMED_DAYS = 14;
+
+export interface SuspensionBadge {
+  /** "suspended": within 14 days of the order. "unconfirmed": older, with no clearance or later record either way. */
+  kind: "suspended" | "unconfirmed";
+  on: string;
+}
+
+/**
+ * What a badge may honestly claim about a live suspension. Counted in India-time calendar days: on the day of the
+ * order and the 13 days after it the badge reads "Licence suspended <date>"; from day 14 it reads
+ * "Suspended <date> · current status unconfirmed", because a suspension is usually lifted once the outlet complies
+ * and that lifting is rarely published.
+ */
+export function suspensionBadge(active: boolean, suspendedOn: string | null, now = new Date()): SuspensionBadge | null {
+  if (!active || !suspendedOn) return null;
+  return { kind: istDaysSince(suspendedOn, now) >= SUSPENSION_CONFIRMED_DAYS ? "unconfirmed" : "suspended", on: suspendedOn };
+}
+
+/** The badge text in a UI language, from the `suspendedOn` / `suspendedUnconfirmed` templates. */
+export function suspensionBadgeText(b: SuspensionBadge, templates: { suspendedOn: string; suspendedUnconfirmed: string }, locale = "en"): string {
+  return fmt(b.kind === "suspended" ? templates.suspendedOn : templates.suspendedUnconfirmed, { date: formatDate(b.on, locale) });
 }

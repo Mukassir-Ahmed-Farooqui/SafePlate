@@ -46,6 +46,9 @@ const en = {
   scoreAriaNoData: "SafePlate score: {band}",
   suspendedOn: "Licence suspended {date}",
   suspendedUnconfirmed: "Suspended {date} · current status unconfirmed",
+  shareScore: "Score {n}",
+  shareCleared: "Cleared after re-inspection {date}",
+  shareMessage: "{name}, {area}: {status} on SafePlate Hyderabad. Sources and full record: {url}",
   cat: {
     pests: "Pest / rodent infestation",
     rotten: "Rotten or spoiled food",
@@ -112,6 +115,9 @@ const hi: CommonDict = {
   scoreAriaNoData: "सेफ़प्लेट स्कोर: {band}",
   suspendedOn: "लाइसेंस निलंबित {date}",
   suspendedUnconfirmed: "निलंबित {date} · मौजूदा स्थिति की पुष्टि नहीं",
+  shareScore: "स्कोर {n}",
+  shareCleared: "पुनः निरीक्षण के बाद मंज़ूरी {date}",
+  shareMessage: "{name}, {area}: सेफ़प्लेट हैदराबाद पर {status}। स्रोत और पूरा रिकॉर्ड: {url}",
   cat: {
     pests: "कीड़े / चूहों का प्रकोप",
     rotten: "सड़ा या खराब भोजन",
@@ -177,6 +183,9 @@ const te: CommonDict = {
   scoreAriaNoData: "సేఫ్‌ప్లేట్ స్కోర్: {band}",
   suspendedOn: "లైసెన్స్ సస్పెండ్ {date}",
   suspendedUnconfirmed: "సస్పెండ్ {date} · ప్రస్తుత స్థితి ధృవీకరించబడలేదు",
+  shareScore: "స్కోర్ {n}",
+  shareCleared: "పునఃతనిఖీ తర్వాత క్లియర్ {date}",
+  shareMessage: "{name}, {area}: సేఫ్‌ప్లేట్ హైదరాబాద్‌లో {status}. మూలాలు మరియు పూర్తి రికార్డు: {url}",
   cat: {
     pests: "పురుగులు / ఎలుకల బెడద",
     rotten: "కుళ్ళిన లేదా చెడిపోయిన ఆహారం",
@@ -242,6 +251,9 @@ const ur: CommonDict = {
   scoreAriaNoData: "سیف پلیٹ اسکور: {band}",
   suspendedOn: "لائسنس معطل {date}",
   suspendedUnconfirmed: "معطل {date} · موجودہ حیثیت غیر تصدیق شدہ",
+  shareScore: "اسکور {n}",
+  shareCleared: "دوبارہ معائنے کے بعد کلیئر {date}",
+  shareMessage: "{name}، {area}: سیف پلیٹ حیدرآباد پر {status}۔ ذرائع اور مکمل ریکارڈ: {url}",
   cat: {
     pests: "کیڑے / چوہوں کی بہتات",
     rotten: "سڑا ہوا یا خراب کھانا",

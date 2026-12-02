@@ -7,6 +7,8 @@ import { sealSvg, BAND_VAR } from "@/components/seal";
 import { SuspendedBadge } from "@/components/suspended-badge";
 import type { RestaurantSummary } from "@/lib/data/models";
 import { areaStats } from "@/lib/geo/areas";
+import { useI18n } from "@/components/layout/providers";
+import { suspensionBadge, suspensionBadgeText } from "@/lib/signals/suspension";
 
 const HYD: [number, number] = [17.405, 78.45];
 
@@ -23,6 +25,7 @@ function pinIcon(r: RestaurantSummary) {
 }
 
 export default function MapView({ restaurants, height = "100%", initialMode = "pins" }: { restaurants: RestaurantSummary[]; height?: string; initialMode?: "pins" | "heat" }) {
+  const { t, locale } = useI18n();
   const [mode, setMode] = useState<"pins" | "heat">(initialMode);
   const heat = useMemo(() => areaStats(restaurants), [restaurants]);
 
@@ -49,13 +52,13 @@ export default function MapView({ restaurants, height = "100%", initialMode = "p
         />
         {mode === "pins" &&
           restaurants.map((r) => (
-            <Marker key={r.id} position={[r.lat, r.lng]} icon={pinIcon(r)} title={`${r.name}: ${Math.round(r.score)}${r.active_suspension ? ", licence suspended" : ""}`} keyboard zIndexOffset={r.active_suspension ? 500 : 0}>
+            <Marker key={r.id} position={[r.lat, r.lng]} icon={pinIcon(r)} title={`${r.name}: ${Math.round(r.score)}${r.active_suspension && r.last_suspended_on ? `, ${suspensionBadgeText(suspensionBadge(true, r.last_suspended_on)!, t.common, locale)}` : ""}`} keyboard zIndexOffset={r.active_suspension ? 500 : 0}>
               <Popup>
                 <div className="space-y-1">
                   <p className="text-sm font-semibold">{r.name}</p>
                   <p className="text-xs text-muted-foreground">{r.area}{r.location_precision === "locality" ? " (locality pin)" : ""}</p>
                   <p className="text-xs">Score {Math.round(r.score)}</p>
-                  {r.active_suspension && <SuspendedBadge />}
+                  {r.active_suspension && <SuspendedBadge on={r.last_suspended_on} />}
                   <a href={`/r/${r.slug}`} className="text-sm font-semibold text-primary underline">Open profile</a>
                 </div>
               </Popup>

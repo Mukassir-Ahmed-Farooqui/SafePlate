@@ -57,7 +57,7 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
         {shown.length} of {rows.length} places, lowest score first{outbreakOnly ? ", linked to an open illness cluster" : ""}.
       </p>
       {shown.length ? (
-        <ul className="mt-2">{shown.map((r) => <RestaurantRow key={r.id} r={r} suspendedLabel={t.licenceSuspended} />)}</ul>
+        <ul className="mt-2">{shown.map((r) => <RestaurantRow key={r.id} r={r} />)}</ul>
       ) : (
         <EmptyState icon={SearchX} title="No places match these filters" className="mt-6" action={<Button asChild variant="outline"><Link href="/restaurants">Clear filters</Link></Button>}>
           Try a nearby locality or remove the record filter. If a place is missing, report it and we will add it.

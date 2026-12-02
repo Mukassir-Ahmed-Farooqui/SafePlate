@@ -34,7 +34,7 @@ export default async function LandingPage() {
         labels={{ good: t.good, caution: t.caution, high_risk: t.highRisk, no_data: t.noData, suspended: t.licenceSuspended }}
       />
       <Stats l={l} s={stats} />
-      <RaidsStrip raids={raids} labels={{ title: t.raidsThisWeek, lead: t.raidsThisWeekLead, none: t.raidsNone, suspended: t.licenceSuspended }} />
+      <RaidsStrip raids={raids} labels={{ title: t.raidsThisWeek, lead: t.raidsThisWeekLead, none: t.raidsNone }} />
       <HowItWorks l={l} tiers={{ verified: t.verified, corroborated: t.corroborated, alleged: t.alleged }} />
       <Features l={l} />
       <Audiences l={l} />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Ban, BadgeCheck, FileWarning, MapPin, Printer, Share2, Store, TriangleAlert } from "lucide-react";
 import { repo } from "@/lib/data";
-import { getDict } from "@/lib/i18n/server";
+import { getDict, getLocale } from "@/lib/i18n/server";
 import { ScoreSeal } from "@/components/score-seal";
 import { ScoreBreakdown } from "@/components/profile/breakdown";
 import { SignalTimeline } from "@/components/profile/timeline";
@@ -11,6 +11,7 @@ import { FollowButton } from "@/components/profile/follow-button";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { SuspendedBadge } from "@/components/suspended-badge";
+import { suspensionBadge } from "@/lib/signals/suspension";
 import { formatDate } from "@/lib/utils";
 import { CATEGORY_LABEL } from "@/lib/scoring/constants";
 import { attribution } from "@/lib/signals/attribution";
@@ -35,7 +36,7 @@ const CONFIDENCE_TEXT = {
 export default async function RestaurantPage({ params }: Props) {
   const { slug } = await params;
   if (!/^[a-z0-9-]{2,120}$/.test(slug)) notFound();
-  const [r, t] = await Promise.all([repo.getRestaurant(slug), getDict()]);
+  const [r, t, locale] = await Promise.all([repo.getRestaurant(slug), getDict(), getLocale()]);
   if (!r) notFound();
   const bandLabels = { good: t.good, caution: t.caution, high_risk: t.highRisk, no_data: t.noData };
   const suspension = r.signals.find((s) => s.category === "licence_suspended");
@@ -50,7 +51,7 @@ export default async function RestaurantPage({ params }: Props) {
       <header className="grid gap-6 border-b pb-8 md:grid-cols-[auto_1fr] md:items-center">
         <ScoreSeal score={r.score} band={r.band} size="lg" labels={bandLabels} />
         <div className="space-y-3">
-          {r.active_suspension && <SuspendedBadge label={t.licenceSuspended} />}
+          {r.active_suspension && <SuspendedBadge on={r.last_suspended_on} />}
           <h1 className="text-3xl font-bold md:text-4xl">{r.name}</h1>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
             <span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden />{r.area}</span>
@@ -61,7 +62,9 @@ export default async function RestaurantPage({ params }: Props) {
             <p className="flex max-w-prose items-start gap-2 rounded border border-danger/40 bg-danger-soft px-3 py-2 text-sm">
               <Ban className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden />
               <span><strong className="text-danger">FSSAI licence suspended</strong> on {formatDate(suspension.observed_on)}
-                {by?.kind === "authority" ? ` by ${by.text}` : by ? `, as reported by ${by.text}` : ""}. Shown as high risk until a later inspection is on record.</span>
+                {by?.kind === "authority" ? ` by ${by.text}` : by ? `, as reported by ${by.text}` : ""}. Shown as high risk until a later inspection is on record.
+                {suspensionBadge(true, suspension.observed_on)?.kind === "unconfirmed" &&
+                  " No clearance or later inspection has been recorded since, so whether it is still closed is unconfirmed."}</span>
             </p>
           )}
           {!r.active_suspension && r.last_suspended_on && r.cleared_on && (
@@ -83,7 +86,7 @@ export default async function RestaurantPage({ params }: Props) {
             <FollowButton restaurantId={r.id} label={t.follow} />
             <Button asChild variant="outline"><Link href={`/r/${r.slug}/sticker`}><Printer aria-hidden />{t.printSticker}</Link></Button>
             <Button asChild variant="outline">
-              <a href={whatsappShareUrl(r, `${publicEnv.NEXT_PUBLIC_SITE_URL}/r/${r.slug}`)} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappShareUrl(r, `${publicEnv.NEXT_PUBLIC_SITE_URL}/r/${r.slug}`, locale)} target="_blank" rel="noopener noreferrer">
                 <Share2 aria-hidden />{t.shareWhatsApp}<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </Button>

@@ -5,7 +5,7 @@ import { SuspendedBadge } from "@/components/suspended-badge";
 import { formatDate } from "@/lib/utils";
 
 /** Horizontal strip of the last week's raids, one card per outlet and day, each linking to its profile. */
-export function RaidsStrip({ raids, labels }: { raids: RaidGroup[]; labels: { title: string; lead: string; none: string; suspended: string } }) {
+export function RaidsStrip({ raids, labels }: { raids: RaidGroup[]; labels: { title: string; lead: string; none: string } }) {
   return (
     <section aria-labelledby="raids-h" className="container py-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -28,7 +28,7 @@ export function RaidsStrip({ raids, labels }: { raids: RaidGroup[]; labels: { ti
                 <span className="font-semibold leading-snug">{r.name}</span>
                 <span className="text-sm text-muted-foreground">{r.area}</span>
                 <span className="text-xs">{r.categories.filter((c) => c !== "licence_suspended").map((c) => CATEGORY_LABEL[c]).join(", ")}</span>
-                {r.suspended && <SuspendedBadge label={labels.suspended} className="mt-auto self-start" />}
+                {r.suspended && <SuspendedBadge on={r.observed_on} className="mt-auto self-start" />}
               </Link>
             </li>
           ))}
