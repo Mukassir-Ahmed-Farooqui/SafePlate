@@ -4,11 +4,11 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
-# Mirrors `ViolationCategory` in src/lib/types.ts and the `violation_category` enum in
-# supabase/migrations/0001_schema.sql. tests/test_categories.py fails if they drift.
+# Mirrors `ViolationCategory` in src/lib/types.ts and the `violation_category` enum (0001_schema.sql plus values
+# added later with `alter type ... add value`). tests/test_categories.py fails if they drift.
 CATEGORIES: tuple[str, ...] = (
     "pests", "rotten", "expired", "dirty_storage", "no_licence", "licence_suspended",
-    "notice", "records", "sickness", "other", "inspection_pass",
+    "notice", "records", "sickness", "other", "inspection_pass", "cleared", "reopened",
 )
 SEVERITIES: tuple[str, ...] = ("low", "medium", "high")
 

@@ -11,7 +11,9 @@ export type ViolationCategory =
   | "records"
   | "sickness"
   | "other"
-  | "inspection_pass";
+  | "inspection_pass"
+  | "cleared"
+  | "reopened";
 
 export type SignalStatus = "active" | "under_appeal" | "resolved" | "retracted";
 export type CorrectiveStatus = "submitted" | "approved" | "verified" | "rejected";

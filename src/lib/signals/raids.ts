@@ -13,6 +13,8 @@ export function monthStart(now = new Date()): string {
   return now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).slice(0, 8) + "01";
 }
 
+const NOT_RAIDS: readonly ViolationCategory[] = ["inspection_pass", "cleared", "reopened"];
+
 export interface RaidGroup {
   slug: string;
   name: string;
@@ -24,12 +26,12 @@ export interface RaidGroup {
 
 /**
  * One entry per outlet and date: a raid usually yields several findings on the same day.
- * Clean inspections are not raids and are left out. Newest first; on the same day, suspensions lead.
+ * Clean inspections, lifted suspensions and reported reopenings are not raids and are left out. Newest first; on the same day, suspensions lead.
  */
 export function groupRaids(signals: FeedSignal[]): RaidGroup[] {
   const groups = new Map<string, RaidGroup>();
   for (const s of signals) {
-    if (s.category === "inspection_pass" || s.status === "retracted") continue;
+    if (NOT_RAIDS.includes(s.category) || s.status === "retracted") continue;
     const key = `${s.restaurant.slug}|${s.observed_on}`;
     const g = groups.get(key) ?? { slug: s.restaurant.slug, name: s.restaurant.name, area: s.restaurant.area, observed_on: s.observed_on, categories: [], suspended: false };
     if (!g.categories.includes(s.category)) g.categories.push(s.category);

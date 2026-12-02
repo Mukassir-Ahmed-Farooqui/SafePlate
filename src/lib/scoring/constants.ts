@@ -16,6 +16,8 @@ export const SEVERITY: Record<ViolationCategory, number> = {
   sickness: 8, // reported illness after eating
   other: 3,
   inspection_pass: 0, // a clean/high-score inspection: no deduction, raises confidence
+  cleared: 0, // the authority lifted/revoked a suspension or restored the licence (0014 clears the suspension)
+  reopened: 0, // reported open again with no stated authority action; never clears a suspension
 };
 
 export const TRUST_WEIGHT: Record<TrustTier, number> = {
@@ -48,4 +50,6 @@ export const CATEGORY_LABEL: Record<ViolationCategory, string> = {
   sickness: "Illness reported after eating",
   other: "Other concern",
   inspection_pass: "Inspection result (no deduction)",
+  cleared: "Suspension lifted by the authority",
+  reopened: "Reported reopened (not confirmed by the authority)",
 };

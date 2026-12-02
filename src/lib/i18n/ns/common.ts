@@ -61,6 +61,8 @@ const en = {
     sickness: "Illness reported after eating",
     other: "Other concern",
     inspection_pass: "Inspection result (no deduction)",
+    cleared: "Suspension lifted by the authority",
+    reopened: "Reported reopened (not confirmed by the authority)",
   },
   tierDesc: {
     verified: "From an official inspection record (FSSAI, TG SAFE / Commissioner of Food Safety, municipal food safety team).",
@@ -130,6 +132,8 @@ const hi: CommonDict = {
     sickness: "खाने के बाद बीमारी की शिकायत",
     other: "अन्य चिंता",
     inspection_pass: "निरीक्षण परिणाम (कोई कटौती नहीं)",
+    cleared: "प्राधिकरण ने निलंबन हटाया",
+    reopened: "फिर से खुलने की ख़बर (प्राधिकरण से पुष्टि नहीं)",
   },
   tierDesc: {
     verified: "आधिकारिक निरीक्षण रिकॉर्ड से (FSSAI, TG SAFE / खाद्य सुरक्षा आयुक्त, नगर निगम खाद्य सुरक्षा दल)।",
@@ -198,6 +202,8 @@ const te: CommonDict = {
     sickness: "తిన్న తర్వాత అనారోగ్యం ఫిర్యాదు",
     other: "ఇతర సమస్య",
     inspection_pass: "తనిఖీ ఫలితం (తగ్గింపు లేదు)",
+    cleared: "అధికారులు సస్పెన్షన్ ఎత్తివేశారు",
+    reopened: "మళ్ళీ తెరిచినట్లు నివేదిక (అధికారుల ధృవీకరణ లేదు)",
   },
   tierDesc: {
     verified: "అధికారిక తనిఖీ రికార్డు నుండి (FSSAI, TG SAFE / ఆహార భద్రతా కమిషనర్, మునిసిపల్ ఆహార భద్రతా బృందం).",
@@ -266,6 +272,8 @@ const ur: CommonDict = {
     sickness: "کھانے کے بعد بیماری کی شکایت",
     other: "دیگر تشویش",
     inspection_pass: "معائنے کا نتیجہ (کوئی کٹوتی نہیں)",
+    cleared: "اتھارٹی نے معطلی ختم کی",
+    reopened: "دوبارہ کھلنے کی اطلاع (اتھارٹی سے تصدیق نہیں)",
   },
   tierDesc: {
     verified: "سرکاری معائنہ ریکارڈ سے (FSSAI، TG SAFE / کمشنر فوڈ سیفٹی، میونسپل فوڈ سیفٹی ٹیم)۔",

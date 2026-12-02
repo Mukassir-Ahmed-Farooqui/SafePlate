@@ -4,16 +4,16 @@ import { suspensionBadge, suspensionBadgeText, suspensionState } from "@/lib/sig
 import type { Signal } from "@/lib/types";
 
 type S = Parameters<typeof suspensionState>[0][number];
-const s = (category: Signal["category"], observed_on: string, extra: Partial<S> = {}): S => ({ id: `${category}-${observed_on}`, category, status: "active", observed_on, corrective: null, ...extra });
+const s = (category: Signal["category"], observed_on: string, extra: Partial<S> = {}): S => ({ id: `${category}-${observed_on}`, category, status: "active", observed_on, corrective: null, trust_tier: "verified", ...extra });
 const now = new Date("2026-12-02T06:00:00Z");
 
 describe("suspensionState (mirror of migration 0011)", () => {
   it("is active until something clears it", () => {
-    expect(suspensionState([s("licence_suspended", "2026-12-01")], now)).toEqual({ active: true, last_suspended_on: "2026-12-01", cleared_on: null });
+    expect(suspensionState([s("licence_suspended", "2026-12-01")], now)).toEqual({ active: true, last_suspended_on: "2026-12-01", cleared_on: null, reopen_reported_on: null });
   });
   it("is cleared by a later clean inspection", () => {
     expect(suspensionState([s("licence_suspended", "2026-11-21"), s("inspection_pass", "2026-11-30")], now))
-      .toEqual({ active: false, last_suspended_on: "2026-11-21", cleared_on: "2026-11-30" });
+      .toEqual({ active: false, last_suspended_on: "2026-11-21", cleared_on: "2026-11-30", reopen_reported_on: null });
   });
   it("is cleared by a verified corrective action on the suspension, not by a merely submitted one", () => {
     const fix = (status: "submitted" | "verified") => ({ id: "c", signal_id: "x", description: "", status, proof_url: null, created_at: "2026-11-28T09:00:00Z" });
@@ -25,7 +25,24 @@ describe("suspensionState (mirror of migration 0011)", () => {
     expect(r.active).toBe(true);
   });
   it("expires after 180 days without being 'cleared'", () => {
-    expect(suspensionState([s("licence_suspended", "2026-05-01")], now)).toEqual({ active: false, last_suspended_on: "2026-05-01", cleared_on: null });
+    expect(suspensionState([s("licence_suspended", "2026-05-01")], now)).toEqual({ active: false, last_suspended_on: "2026-05-01", cleared_on: null, reopen_reported_on: null });
+  });
+  it("is cleared by an authority lift at least as trusted as the suspension (migration 0014)", () => {
+    const susp = s("licence_suspended", "2026-11-21");
+    expect(suspensionState([susp, s("cleared", "2026-11-28", { trust_tier: "alleged" })], now).active).toBe(true);
+    expect(suspensionState([susp, s("cleared", "2026-11-28")], now)).toMatchObject({ active: false, cleared_on: "2026-11-28" });
+    const newsSusp = s("licence_suspended", "2026-11-21", { trust_tier: "alleged" });
+    expect(suspensionState([newsSusp, s("cleared", "2026-11-28", { trust_tier: "alleged" })], now).active).toBe(false);
+  });
+  it("never clears on a plain 'reported reopened', but remembers it", () => {
+    const r = suspensionState([s("licence_suspended", "2026-11-21"), s("reopened", "2026-11-29", { trust_tier: "corroborated" })], now);
+    expect(r).toEqual({ active: true, last_suspended_on: "2026-11-21", cleared_on: null, reopen_reported_on: "2026-11-29" });
+  });
+  it("matches the SQL clearing rules in 0014", () => {
+    const sql14 = readFileSync("supabase/migrations/0014_clearance_by_authority.sql", "utf8");
+    expect(sql14).toContain("l.category = 'cleared'");
+    expect(sql14).toContain(">= (case s.trust_tier when 'verified' then 3 when 'corroborated' then 2 else 1 end)");
+    expect(sql14).not.toMatch(/category = 'reopened'[\s\S]{0,200}cleared_on/);
   });
   it("matches the SQL rule's two clearing paths", () => {
     const sql = readFileSync("supabase/migrations/0011_reopen_tracker.sql", "utf8");

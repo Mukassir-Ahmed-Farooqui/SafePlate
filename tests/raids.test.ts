@@ -31,6 +31,9 @@ describe("groupRaids", () => {
   it("leaves out clean inspections and retracted signals", () => {
     expect(groupRaids([sig("a", "inspection_pass", "2026-12-01"), sig("b", "pests", "2026-12-01", { status: "retracted" })])).toEqual([]);
   });
+  it("does not list a lifted suspension or a reported reopening as a raid", () => {
+    expect(groupRaids([sig("a", "cleared", "2026-12-01"), sig("b", "reopened", "2026-12-01")])).toEqual([]);
+  });
 });
 
 describe("monthStart", () => {
