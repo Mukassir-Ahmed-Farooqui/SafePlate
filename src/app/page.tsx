@@ -8,10 +8,14 @@ import { TrustBadge } from "@/components/trust-badge";
 import { ScoreSeal } from "@/components/score-seal";
 import { CATEGORY_LABEL } from "@/lib/scoring/constants";
 import { formatDate } from "@/lib/utils";
+import { RaidsStrip } from "@/components/raids-strip";
+import { groupRaids, windowStart } from "@/lib/signals/raids";
 
 export default async function HomePage() {
   const t = await getDict();
-  const [{ rows }, outbreaks, recent] = await Promise.all([repo.listRestaurants({ limit: 500 }), repo.listOutbreaks(), repo.recentSignals(40)]);
+  const [{ rows }, outbreaks, recent, week] = await Promise.all([
+    repo.listRestaurants({ limit: 500 }), repo.listOutbreaks(), repo.recentSignals(40), repo.signalsSince(windowStart(7)),
+  ]);
   const suspended = rows.filter((r) => r.active_suspension).length;
   // One register line per restaurant and date, listing every finding recorded that day.
   const grouped = new Map<string, (typeof recent)[number] & { categories: string[] }>();
@@ -38,6 +42,8 @@ export default async function HomePage() {
           <div><dt className="text-muted-foreground">Open illness clusters</dt><dd className="tabular text-2xl font-bold">{outbreaks.length}</dd></div>
         </dl>
       </section>
+
+      <RaidsStrip raids={groupRaids(week)} labels={{ title: t.raidsThisWeek, lead: t.raidsThisWeekLead, none: t.raidsNone, suspended: t.licenceSuspended }} />
 
       <section aria-label={t.map} className="border-y bg-surface">
         <div className="grid lg:grid-cols-[minmax(0,1.7fr)_minmax(320px,1fr)]">
