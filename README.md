@@ -86,7 +86,7 @@ flowchart LR
 | **Detect risk** | Decaying, trust-weighted SafePlate Score with Good / Caution / High-risk bands; "Inspect next" risk queue for officers (score deficit, recent signals, sickness reports, staleness, suspensions); automatic **outbreak detection** (≥3 sickness reports within 2 km in 48 h) that alerts inspectors. | `src/lib/scoring/`, `0002_scoring.sql`, `0004_workflows.sql`, `/inspector` |
 | Distinguish **verified vs alleged** information | Three trust tiers derived **in the database**: **Verified** (official source or inspection, weight 1.0), **Corroborated** (≥2 independent publishers or a geo-verified photo, 0.6), **Alleged** (0.2). Badges on every item; the methodology page explains it. | `derive_trust_tier()`, `trust-badge.tsx`, `/methodology` |
 | **Regularly updated** profiles | Pipeline every 6 h; scores recompute on read with a 90-day time constant, so old problems fade; each profile shows the confidence level and last official record; followers get Telegram/email alerts on new signals. | `.github/workflows/pipeline.yml`, `restaurant_scores` view, `/alerts` |
-| **Evidence-based citizen reports** | Sign-in + Turnstile + rate limit; photo upload to a private bucket with magic-byte checks; EXIF GPS checked against the premises (within 200 m ⇒ Corroborated); SHA-256 and perceptual-hash duplicate detection; moderator approval before publication; public copy stripped of all metadata; reporter anonymous by default. | `/report`, `/api/reports`, `src/lib/security/` |
+| **Evidence-based citizen reports** | Sign-in with a confirmed email + rate limit + Turnstile (when configured); photo upload to a private bucket with magic-byte checks; EXIF GPS checked against the premises (within 200 m ⇒ Corroborated); SHA-256 and perceptual-hash duplicate detection; moderator approval before publication; public copy stripped of all metadata; reporter anonymous by default. | `/report`, `/api/reports`, `src/lib/security/` |
 | **Business response / corrective action** | Verified owners (FSSAI certificate checked by a moderator) can publish a reply, upload proof of a fix (recovers 30 % of that deduction when approved, 60 % when an inspector verifies it) and appeal a signal (7-day SLA; upheld ⇒ retracted). QR entrance sticker shows the live score. | `/owner`, `/api/owner/*`, `/r/[slug]/sticker` |
 | **Three audiences** | **Citizens**: search, map, profiles, reports, alerts, caterer checker, Telugu/Hindi/Urdu. **Businesses**: claim, reply, fix, appeal, sticker. **Authorities**: inspect-next queue, field mode, outbreak alerts, moderation with SLAs, audit log, open data API. | `/`, `/owner`, `/inspector`, `/admin`, `/api-docs` |
 
@@ -150,8 +150,8 @@ The repository ships its agent skills in `.claude/skills/` (see `CLAUDE.md`):
   Dependabot with cooldown, least-privilege CI.
 - Security: RLS on every table, SECURITY DEFINER functions with pinned `search_path`, CSP nonces, HSTS,
   zod-validated inputs, rate limits, Turnstile, append-only audit log, salted IP hashes, EXIF stripping.
-- Quality: TypeScript strict, ESLint (Next core-web-vitals), 49 Vitest tests, 57 pytest tests (network blocked),
-  32 pgTAP RLS assertions, CI on every push.
+- Quality: TypeScript strict, ESLint (Next core-web-vitals), 108 Vitest tests, 57 pytest tests (network blocked),
+  43 pgTAP RLS assertions (`supabase/tests/`), CI on every push.
 
 ## Deploy for free (≈ 20 minutes)
 
