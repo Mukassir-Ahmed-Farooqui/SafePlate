@@ -55,6 +55,9 @@ const en = {
   raidsThisWeek: "Raids this week",
   raidsThisWeekLead: "Official actions and reported raids from the last 7 days.",
   raidsNone: "No raids recorded in the last 7 days.",
+  repeatOffenders: "Repeat offenders",
+  repeatLead: "Outlets with enforcement actions on two or more different dates. At least one of those dates is backed by an official record or two independent sources.",
+  repeatNone: "No outlet has enforcement actions on two different dates yet.",
 };
 export type Dict = typeof en;
 
@@ -106,6 +109,9 @@ const hi: Dict = {
   raidsThisWeek: "इस हफ़्ते के छापे",
   raidsThisWeekLead: "पिछले 7 दिनों की आधिकारिक कार्रवाइयाँ और रिपोर्ट किए गए छापे।",
   raidsNone: "पिछले 7 दिनों में कोई छापा दर्ज नहीं हुआ।",
+  repeatOffenders: "बार-बार उल्लंघन करने वाले",
+  repeatLead: "ऐसे प्रतिष्ठान जिन पर दो या अधिक अलग-अलग तारीख़ों को कार्रवाई हुई। इनमें से कम से कम एक तारीख़ आधिकारिक रिकॉर्ड या दो स्वतंत्र स्रोतों से समर्थित है।",
+  repeatNone: "अभी किसी प्रतिष्ठान पर दो अलग तारीख़ों को कार्रवाई दर्ज नहीं है।",
 };
 
 const te: Dict = {
@@ -156,6 +162,9 @@ const te: Dict = {
   raidsThisWeek: "ఈ వారం దాడులు",
   raidsThisWeekLead: "గత 7 రోజుల అధికారిక చర్యలు మరియు నివేదించిన దాడులు.",
   raidsNone: "గత 7 రోజుల్లో దాడులు నమోదు కాలేదు.",
+  repeatOffenders: "పదే పదే ఉల్లంఘించేవారు",
+  repeatLead: "రెండు లేదా అంతకంటే ఎక్కువ వేర్వేరు తేదీల్లో చర్యలు ఎదుర్కొన్న సంస్థలు. వాటిలో కనీసం ఒక తేదీకి అధికారిక రికార్డు లేదా రెండు స్వతంత్ర మూలాల ఆధారం ఉంది.",
+  repeatNone: "ఇంకా ఏ సంస్థపైనా రెండు వేర్వేరు తేదీల్లో చర్యలు నమోదు కాలేదు.",
 };
 
 const ur: Dict = {
@@ -206,6 +215,9 @@ const ur: Dict = {
   raidsThisWeek: "اس ہفتے کے چھاپے",
   raidsThisWeekLead: "پچھلے 7 دنوں کی سرکاری کارروائیاں اور رپورٹ شدہ چھاپے۔",
   raidsNone: "پچھلے 7 دنوں میں کوئی چھاپہ درج نہیں ہوا۔",
+  repeatOffenders: "بار بار خلاف ورزی کرنے والے",
+  repeatLead: "وہ ادارے جن پر دو یا زیادہ مختلف تاریخوں کو کارروائی ہوئی۔ ان میں سے کم از کم ایک تاریخ سرکاری ریکارڈ یا دو آزاد ذرائع سے ثابت ہے۔",
+  repeatNone: "ابھی کسی ادارے پر دو مختلف تاریخوں کو کارروائی درج نہیں۔",
 };
 
 export const DICTIONARIES: Record<Locale, Dict> = { en, hi, te, ur };
