@@ -111,7 +111,7 @@ export default async function RestaurantPage({ params }: Props) {
           <h2 id="timeline-h" className="text-xl font-semibold">{t.timeline}</h2>
           <p className="text-sm text-muted-foreground">{t.contentLanguageNote}</p>
           {r.signals.length ? (
-            <SignalTimeline signals={r.signals} labels={{ ownerReply: t.ownerReply, correctiveAction: t.correctiveAction, sources: t.sources }} />
+            <SignalTimeline signals={r.signals} labels={{ ownerReply: t.ownerReply, correctiveAction: t.correctiveAction, sources: t.sources, revoked: t.reopen.timelineRevoked }} />
           ) : (
             <EmptyState icon={FileWarning} title="Nothing recorded yet" action={<Button asChild variant="outline"><Link href={`/report?restaurant=${r.slug}`}>Report what you saw</Link></Button>}>
               No inspection, news report or verified citizen report mentions this place.

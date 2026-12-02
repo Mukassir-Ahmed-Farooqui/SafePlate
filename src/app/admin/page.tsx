@@ -11,12 +11,13 @@ import { formatDate } from "@/lib/utils";
 import { getDict, getLocale } from "@/lib/i18n/server";
 import { fmt } from "@/lib/i18n/format";
 import { AppealDecision, DecisionButtons } from "./decision-buttons";
+import { RevocationDecision } from "@/components/staff/revocation-decision";
 
 /* eslint-disable react-hooks/purity -- Server Component rendered once per request: Date.now() is the request time, there is no client re-render to destabilise. */
 
 export const metadata: Metadata = { title: "Moderation", robots: { index: false } };
 
-type QueueItem = { id: string; item_type: string; item_id: string; sla_due_at: string; created_at: string; restaurant_id: string | null; detail: string; evidenceUrl?: string | null };
+type QueueItem = { id: string; item_type: string; item_id: string; sla_due_at: string; created_at: string; restaurant_id: string | null; detail: string; evidenceUrl?: string | null; revocation?: boolean };
 
 function Sla({ due }: { due: string }) {
   const hours = Math.round((Date.parse(due) - Date.now()) / 3_600_000);
@@ -61,6 +62,7 @@ export default async function AdminPage() {
       const table = { citizen_report: "citizen_reports", business_response: "business_responses", corrective_action: "corrective_actions", claim: "claims", appeal: "appeals", takedown: "takedown_requests" }[it.item_type]!;
       const { data } = await sb.from(table).select("*").eq("id", it.item_id).maybeSingle();
       const row = (data ?? {}) as Record<string, string | null>;
+      it.revocation = row.kind === "revocation_order";
       it.detail = row.description ?? row.body ?? row.grounds ?? row.reason ?? (row.fssai_licence ? `FSSAI licence ${row.fssai_licence}` : "");
       const path = row.photo_path ?? row.proof_path ?? row.evidence_path;
       if (path) it.evidenceUrl = (await sb.storage.from("evidence-raw").createSignedUrl(path, 300)).data?.signedUrl ?? null;
@@ -93,13 +95,17 @@ export default async function AdminPage() {
               {queue.map((q) => (
                 <li key={q.id} className="grid gap-2 border-b py-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold">{q.item_type === "open_while_suspended" ? t.checkin.queueLabel : q.item_type.replace("_", " ")}</span>
+                    <span className="text-sm font-semibold">{q.item_type === "open_while_suspended" ? t.checkin.queueLabel : q.revocation ? t.reopen.queueLabel : q.item_type.replace("_", " ")}</span>
                     <Sla due={q.sla_due_at} />
                     <span className="text-xs text-muted-foreground">received {formatDate(q.created_at)}</span>
                   </div>
                   <p className="max-w-prose text-sm">{q.detail}</p>
                   {q.evidenceUrl && <a href={q.evidenceUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline">View private evidence (link valid 5 minutes)</a>}
-                  <DecisionButtons itemType={q.item_type} itemId={q.item_id} disabled={demo} />
+                  {q.revocation ? (
+                    !demo && user.role === "admin" ? <RevocationDecision actionId={q.item_id} /> : <p className="text-sm text-muted-foreground">{t.reopen.staffOnly}</p>
+                  ) : (
+                    <DecisionButtons itemType={q.item_type} itemId={q.item_id} disabled={demo} />
+                  )}
                 </li>
               ))}
             </ul>

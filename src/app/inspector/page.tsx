@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClipboardCheck, DoorOpen, Siren } from "lucide-react";
+import { ClipboardCheck, DoorOpen, FileCheck2, Siren } from "lucide-react";
+import { createUserClient } from "@/lib/supabase/server";
+import { RevocationDecision } from "@/components/staff/revocation-decision";
 import { requireRole } from "@/lib/auth/guard";
 import { repo } from "@/lib/data";
 import { Button } from "@/components/ui/button";
@@ -16,6 +18,16 @@ export default async function InspectorPage() {
     repo.inspectionQueue(40), repo.listOutbreaks(), repo.listRestaurants({ limit: 500 }), repo.listOpenWhileSuspended(), getDict(), getLocale(),
   ]);
   const nameOf = new Map(rows.map((r) => [r.id, r]));
+  // Owners' suspension-revocation orders awaiting an inspector or admin (0015), with 5-minute links to the file.
+  type Order = { id: string; description: string; created_at: string; proof_path: string | null; restaurants: { name: string; slug: string } | null; url?: string | null };
+  let orders: Order[] = [];
+  if (user !== "demo") {
+    const sb = await createUserClient();
+    const { data } = await sb.from("corrective_actions").select("id, description, created_at, proof_path, restaurants(name, slug)")
+      .eq("kind", "revocation_order").in("status", ["submitted", "approved"]).order("created_at");
+    orders = (data ?? []) as unknown as Order[];
+    for (const o of orders) if (o.proof_path) o.url = (await sb.storage.from("evidence-raw").createSignedUrl(o.proof_path, 300)).data?.signedUrl ?? null;
+  }
   return (
     <div className="container py-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -57,6 +69,25 @@ export default async function InspectorPage() {
               <li key={o.suspension_id}>
                 <Link className="font-semibold underline" href={`/r/${o.slug}`}>{o.name}</Link>{o.area && <span className="text-muted-foreground">, {o.area}</span>}
                 <div>{fmt(t.checkin.listRow, { n: o.open_reporters_48h, when: formatDateTime(o.last_open_at, locale), date: formatDate(o.suspended_on, locale) })}</div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="rev-h" className="mt-8 rounded border p-4">
+        <h2 id="rev-h" className="flex items-center gap-2 text-lg font-semibold"><FileCheck2 aria-hidden />{t.reopen.listTitle}</h2>
+        <p className="mt-1 max-w-prose text-sm text-muted-foreground">{t.reopen.listLead}</p>
+        {orders.length === 0 ? (
+          <p className="mt-2 text-sm text-muted-foreground">{t.reopen.listEmpty}</p>
+        ) : (
+          <ul className="mt-2 divide-y">
+            {orders.map((o) => (
+              <li key={o.id} className="grid gap-2 py-3 text-sm">
+                <p>{o.restaurants && <Link className="font-semibold underline" href={`/r/${o.restaurants.slug}`}>{o.restaurants.name}</Link>} <span className="text-muted-foreground">{formatDate(o.created_at, locale)}</span></p>
+                <p className="max-w-prose">{o.description}</p>
+                {o.url && <a href={o.url} target="_blank" rel="noopener noreferrer" className="text-primary underline">{t.reopen.viewOrder}</a>}
+                <RevocationDecision actionId={o.id} />
               </li>
             ))}
           </ul>

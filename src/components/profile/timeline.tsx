@@ -12,7 +12,7 @@ const CORRECTIVE_TEXT = {
 } as const;
 
 /** Chronological evidence. Every entry shows its trust tier, authority, sources, the owner's reply and any fix. */
-export function SignalTimeline({ signals, labels }: { signals: Signal[]; labels: { ownerReply: string; correctiveAction: string; sources: string } }) {
+export function SignalTimeline({ signals, labels }: { signals: Signal[]; labels: { ownerReply: string; correctiveAction: string; sources: string; revoked: string } }) {
   return (
     <ol className="relative space-y-0 border-l-2 border-border pl-6">
       {signals.map((s) => (
@@ -60,7 +60,7 @@ export function SignalTimeline({ signals, labels }: { signals: Signal[]; labels:
           {s.corrective && s.corrective.status !== "rejected" && (
             <div className="mt-3 border-l-4 border-success bg-success-soft px-3 py-2 text-sm">
               <p className="flex items-center gap-1 font-semibold text-success">
-                <Wrench className="size-4" aria-hidden />{labels.correctiveAction}: {CORRECTIVE_TEXT[s.corrective.status]}
+                <Wrench className="size-4" aria-hidden />{labels.correctiveAction}: {s.corrective.kind === "revocation_order" && s.corrective.status === "verified" ? labels.revoked : CORRECTIVE_TEXT[s.corrective.status]}
               </p>
               <p>{s.corrective.description}</p>
               {s.corrective.source_url && (
