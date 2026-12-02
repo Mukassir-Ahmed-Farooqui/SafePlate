@@ -48,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={locale} dir={RTL[locale] ? "rtl" : "ltr"} className={`${GeistSans.variable} ${devanagari.variable} ${telugu.variable} ${arabic.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh font-sans">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[1100] focus:rounded focus:bg-surface focus:px-3 focus:py-2 focus:shadow">
-          Skip to content
+          {t.common.skipToContent}
         </a>
         <Providers locale={locale} dict={t} nonce={nonce}>
           {isDemoMode && <DemoBanner t={t} />}

@@ -18,18 +18,3 @@ export function deriveTrustTier({ sources, geoVerifiedReport }: TrustInput): Tru
   if (publishers.size >= 2 || geoVerifiedReport) return "corroborated";
   return "alleged";
 }
-
-export const TRUST_LABEL: Record<TrustTier, { label: string; description: string }> = {
-  verified: {
-    label: "Verified",
-    description: "From an official inspection record (FSSAI, TG SAFE / Commissioner of Food Safety, municipal food safety team).",
-  },
-  corroborated: {
-    label: "Corroborated",
-    description: "Reported by 2+ independent sources, or a citizen photo whose GPS metadata places it at the premises.",
-  },
-  alleged: {
-    label: "Alleged",
-    description: "Single unverified source. Shown for transparency, carries low weight, and is not a finding of fact.",
-  },
-};

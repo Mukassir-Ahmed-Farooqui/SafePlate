@@ -1,6 +1,7 @@
+"use client";
 import { BadgeCheck, MessageSquareWarning, ShieldCheck } from "lucide-react";
 import type { TrustTier } from "@/lib/types";
-import { TRUST_LABEL } from "@/lib/scoring/trust";
+import { useI18n } from "@/components/layout/providers";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,14 +15,15 @@ const STYLE: Record<TrustTier, { cls: string; Icon: typeof ShieldCheck }> = {
 };
 
 export function TrustBadge({ tier, label, className }: { tier: TrustTier; label?: string; className?: string }) {
+  const { t } = useI18n();
   const { cls, Icon } = STYLE[tier];
   return (
     <span
-      title={TRUST_LABEL[tier].description}
+      title={t.common.tierDesc[tier]}
       className={cn("inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-semibold", cls, className)}
     >
       <Icon className="size-3.5" aria-hidden />
-      {label ?? TRUST_LABEL[tier].label}
+      {label ?? t[tier]}
     </span>
   );
 }

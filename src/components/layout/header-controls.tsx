@@ -44,9 +44,9 @@ export function ThemeToggle() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuRadioGroup value={theme ?? "system"} onValueChange={setTheme}>
-          <DropdownMenuRadioItem value="light"><Sun className="mr-2 size-4" aria-hidden />Light</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="dark"><Moon className="mr-2 size-4" aria-hidden />Dark</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="system"><Monitor className="mr-2 size-4" aria-hidden />System</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="light"><Sun className="me-2 size-4" aria-hidden />{t.common.themeLight}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="dark"><Moon className="me-2 size-4" aria-hidden />{t.common.themeDark}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="system"><Monitor className="me-2 size-4" aria-hidden />{t.common.themeSystem}</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

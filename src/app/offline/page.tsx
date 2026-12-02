@@ -1,13 +1,9 @@
-import { WifiOff } from "lucide-react";
-import { EmptyState } from "@/components/ui/states";
+import { OfflineNotice } from "./offline-notice";
 
 export const metadata = { title: "Offline" };
 export const dynamic = "force-static";
 
+/** Pre-rendered once for the service worker, so the language is picked in the browser from the locale cookie. */
 export default function Offline() {
-  return (
-    <div className="container py-12">
-      <EmptyState icon={WifiOff} title="You're offline">Scores need a connection to stay current. Reconnect and reload this page.</EmptyState>
-    </div>
-  );
+  return <OfflineNotice />;
 }
