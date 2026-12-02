@@ -10,11 +10,11 @@ import { reportSchema } from "@/lib/validation";
 
 /**
  * Citizen report intake. Order matters: cheap checks first, storage reads last.
- * Session + per-user limit (writeRoute) → Turnstile → restaurant exists → photo ownership, size, magic
+ * Session + confirmed email + per-user limit (writeRoute) → Turnstile → restaurant exists → photo ownership, size, magic
  * bytes → exact (SHA-256) and near (dHash) duplicate checks → EXIF geo-check → insert as `pending`.
  * The insert uses the service role because clients have no INSERT grant on citizen_reports at all.
  */
-export const POST = writeRoute({ schema: reportSchema, bucket: "reports" }, async ({ user, input, ip }) => {
+export const POST = writeRoute({ schema: reportSchema, bucket: "reports", verifiedEmail: true }, async ({ user, input, ip }) => {
   const captcha = await verifyTurnstile(input.turnstileToken, ip);
   if (captcha === "not_configured") throw new HttpError(503, "Reporting is temporarily unavailable.");
   if (captcha !== "ok") throw new HttpError(400, "Please complete the verification check.");

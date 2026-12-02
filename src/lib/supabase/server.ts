@@ -39,6 +39,8 @@ export interface SessionUser {
   id: string;
   email: string | null;
   role: AppRole;
+  /** True once the address is confirmed (password sign-up link, magic link, or email change). */
+  emailVerified: boolean;
 }
 
 /** Verifies the session with Supabase Auth (getUser hits the auth server; never trust getSession alone). */
@@ -48,7 +50,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) return null;
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
-  return { id: data.user.id, email: data.user.email ?? null, role: (profile?.role as AppRole) ?? "citizen" };
+  return { id: data.user.id, email: data.user.email ?? null, role: (profile?.role as AppRole) ?? "citizen", emailVerified: !!data.user.email_confirmed_at };
 }
 
 /** Anonymous read-only client (anon key, no cookies). RLS treats it as the `anon` role. */

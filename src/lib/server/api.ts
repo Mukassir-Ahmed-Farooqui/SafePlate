@@ -39,6 +39,12 @@ interface WriteOptions<S extends z.ZodType> {
   schema: S;
   bucket: Bucket;
   roles?: readonly AppRole[]; // omit = any signed-in user
+  verifiedEmail?: boolean; // require a confirmed email address
+}
+
+/** Gate for actions that publish under an account (citizen reports): the address must be confirmed. */
+export function requireVerifiedEmail(user: Pick<SessionUser, "emailVerified">): void {
+  if (!user.emailVerified) throw new HttpError(403, "Confirm your email address before sending a report. Check your inbox for the link.");
 }
 
 /**
@@ -56,6 +62,7 @@ export function writeRoute<S extends z.ZodType>(
       const user = await getSessionUser();
       if (!user) throw new HttpError(401, "Please sign in first.");
       if (opts.roles && !opts.roles.includes(user.role)) throw new HttpError(403, "Your account cannot do this.");
+      if (opts.verifiedEmail) requireVerifiedEmail(user);
       const ip = clientIp(req.headers);
       const rl = await rateLimit(opts.bucket, `u:${user.id}`);
       if (!rl.ok) throw new HttpError(429, "Too many requests. Please wait and try again.");
