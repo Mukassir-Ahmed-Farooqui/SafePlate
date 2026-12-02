@@ -9,6 +9,7 @@ import { RaidsStrip } from "@/components/raids-strip";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { Features } from "@/components/landing/features";
 import { Audiences } from "@/components/landing/audiences";
+import { OpenData } from "@/components/landing/open-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const l = LANDING[await getLocale()];
@@ -36,6 +37,7 @@ export default async function LandingPage() {
       <HowItWorks l={l} tiers={{ verified: t.verified, corroborated: t.corroborated, alleged: t.alleged }} />
       <Features l={l} />
       <Audiences l={l} />
+      <OpenData l={l} />
     </>
   );
 }
