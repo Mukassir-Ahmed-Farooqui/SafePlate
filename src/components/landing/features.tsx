@@ -15,9 +15,9 @@ export function Features({ l }: { l: LandingDict }) {
   return (
     <section aria-labelledby="features-h" className="container py-12">
       <h2 id="features-h" className="text-2xl font-bold">{l.featuresTitle}</h2>
-      <ul className="mt-6 grid border-t sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ href, icon: Icon, title, body }) => (
-          <li key={href} className="border-b sm:[&:nth-child(odd)]:border-e lg:[&:nth-child(odd)]:border-e-0 lg:[&:not(:nth-child(3n))]:border-e">
+          <li key={href} className="bg-background">
             <Link href={href} className="group flex h-full gap-4 p-5 hover:bg-accent/60 focus-visible:bg-accent/60">
               <Icon className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden />
               <span>
