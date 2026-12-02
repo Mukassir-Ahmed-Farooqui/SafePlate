@@ -3,7 +3,7 @@ import { createPublicClient, createUserClient } from "@/lib/supabase/server";
 import { BANDS } from "@/lib/scoring/constants";
 import type { BreakdownRow, ScoreResult } from "@/lib/scoring/score";
 import type { CitizenReportPublic, CorrectiveStatus, Signal, Source } from "@/lib/types";
-import type { Area, FeedSignal, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
+import type { Area, FeedSignal, LandingStats, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
 
 /** Supabase-backed repository. Public reads use the anon client, so RLS decides what is visible. */
 
@@ -135,6 +135,12 @@ export const dbRepo = {
       ...s, sources: signal_sources.map((x) => x.sources), corrective: null, responses: [],
       restaurant: { slug: restaurants.slug, name: restaurants.name, area: restaurants.areas.name, area_slug: restaurants.areas.slug },
     }));
+  },
+
+  async landingStats(): Promise<LandingStats> {
+    const { data, error } = await createPublicClient().rpc("landing_stats");
+    if (error) throw error;
+    return data as LandingStats;
   },
 
   /** Staff-only: the RPC itself checks the caller's role, so this must use the user-scoped client. */

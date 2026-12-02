@@ -52,3 +52,12 @@ export interface ListFilters {
 
 /** A signal with the outlet it belongs to, for city-wide feeds (raids strip, digest, RSS). */
 export type FeedSignal = Signal & { restaurant: { slug: string; name: string; area: string; area_slug: string | null } };
+
+/** Landing-page headline numbers. Fictional [Demo] rows are never counted. */
+export interface LandingStats {
+  restaurants: number;
+  signals: number;
+  suspensions_this_month: number; // distinct outlets
+  sources: number; // distinct sources cited by live signals
+  latest_on: string | null;
+}

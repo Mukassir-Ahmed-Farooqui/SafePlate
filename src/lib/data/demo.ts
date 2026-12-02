@@ -1,9 +1,10 @@
 import seed from "../../../data/seed.json";
 import { computeScore, daysBetween } from "@/lib/scoring/score";
+import { monthStart } from "@/lib/signals/raids";
 import { rankForInspection } from "@/lib/scoring/risk";
 import { detectOutbreaks } from "@/lib/geo/outbreak";
 import type { CitizenReportPublic, Signal, Source, ViolationCategory } from "@/lib/types";
-import type { Area, FeedSignal, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
+import type { Area, FeedSignal, LandingStats, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
 
 /** Read-only repository over the bundled seed (used when Supabase is not configured). */
 type SeedSignal = (typeof seed.signals)[number];
@@ -146,6 +147,18 @@ export const demoRepo = {
       .filter((s) => !opts.area || s.restaurant.area_slug === opts.area)
       .sort((a, b) => b.observed_on.localeCompare(a.observed_on))
       .slice(0, opts.limit ?? 200);
+  },
+
+  async landingStats(now = new Date()): Promise<LandingStats> {
+    const live = signals.filter((s) => !s.is_demo && s.status !== "retracted");
+    const since = monthStart(now);
+    return {
+      restaurants: seed.restaurants.filter((r) => !r.is_demo).length,
+      signals: live.length,
+      suspensions_this_month: new Set(live.filter((s) => s.category === "licence_suspended" && s.observed_on >= since).map((s) => s.restaurant_id)).size,
+      sources: new Set(live.flatMap((s) => s.sources.map((x) => x.id))).size,
+      latest_on: live.map((s) => s.observed_on).sort().at(-1) ?? null,
+    };
   },
 
   async inspectionQueue(limit = 50): Promise<QueueRow[]> {

@@ -8,6 +8,11 @@ export function windowStart(days: number, now = new Date()): string {
   return today.toISOString().slice(0, 10);
 }
 
+/** First day (YYYY-MM-DD) of the current calendar month in India time. */
+export function monthStart(now = new Date()): string {
+  return now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).slice(0, 8) + "01";
+}
+
 export interface RaidGroup {
   slug: string;
   name: string;
