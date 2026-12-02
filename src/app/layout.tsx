@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   description:
     "Live food hygiene profiles for Hyderabad restaurants: official inspections, news and citizen evidence, with verified findings kept apart from allegations.",
   applicationName: "SafePlate Hyderabad",
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: "SafePlate Hyderabad findings" }] } },
   appleWebApp: { capable: true, title: "SafePlate", statusBarStyle: "default" },
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
