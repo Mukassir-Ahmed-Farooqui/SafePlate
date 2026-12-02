@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/layout/providers";
 import { useState } from "react";
 import { LocateFixed, Plus, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ const FINDINGS = [
 ] as const;
 
 export function FieldForm({ options, demo }: { options: { id: string; label: string }[]; demo: boolean }) {
+  const { t } = useI18n();
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
   const [findings, setFindings] = useState<{ category: string; note: string }[]>([]);
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
@@ -33,7 +35,7 @@ export function FieldForm({ options, demo }: { options: { id: string; label: str
       notes: String(fd.get("notes") ?? "") || undefined,
       lat: coords?.lat,
       lng: coords?.lng,
-    });
+    }, t.errors);
     setBusy(false);
     setMsg(r.ok ? { ok: true, text: "Inspection saved and published as Verified." } : { ok: false, text: r.message });
     if (r.ok) setFindings([]);

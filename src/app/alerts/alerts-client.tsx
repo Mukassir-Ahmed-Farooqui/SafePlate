@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/layout/providers";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -25,6 +26,7 @@ export function FollowList({ follows }: { follows: { id: string; restaurant: { n
 }
 
 export function AreaFollow({ areas, disabled }: { areas: { id: string; name: string }[]; disabled?: boolean }) {
+  const { t } = useI18n();
   const router = useRouter();
   const [areaId, setAreaId] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
@@ -35,18 +37,19 @@ export function AreaFollow({ areas, disabled }: { areas: { id: string; name: str
         <option value="">Choose a locality</option>
         {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
       </select>
-      <Button disabled={!areaId || disabled} onClick={async () => { const r = await postJson("/api/follows", { areaId }); setMsg(r.ok ? "Following." : r.message); if (r.ok) router.refresh(); }}>Follow</Button>
+      <Button disabled={!areaId || disabled} onClick={async () => { const r = await postJson("/api/follows", { areaId }, t.errors); setMsg(r.ok ? "Following." : r.message); if (r.ok) router.refresh(); }}>Follow</Button>
       {msg && <p role="status" className="w-full text-sm">{msg}</p>}
     </div>
   );
 }
 
 export function TelegramLink({ disabled }: { disabled?: boolean }) {
+  const { t } = useI18n();
   const [code, setCode] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   return (
     <div className="space-y-2">
-      <Button variant="outline" disabled={disabled} onClick={async () => { const r = await postJson("/api/telegram/link-code", {}); if (r.ok) setCode(String(r.data.code)); else setMsg(r.message); }}>Get a link code</Button>
+      <Button variant="outline" disabled={disabled} onClick={async () => { const r = await postJson("/api/telegram/link-code", {}, t.errors); if (r.ok) setCode(String(r.data.code)); else setMsg(r.message); }}>Get a link code</Button>
       {code && <p>Send <code className="rounded bg-muted px-1">/start {code}</code> to the SafePlate bot within 15 minutes.</p>}
       {msg && <p role="alert" className="text-sm text-danger">{msg}</p>}
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/layout/providers";
 import { useCallback, useId, useState } from "react";
 import { Camera, CheckCircle2, LocateFixed, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ const CATEGORIES = [
 type Status = { kind: "idle" } | { kind: "busy"; step: string } | { kind: "error"; message: string; fields?: Record<string, string> } | { kind: "done"; geo: string };
 
 export function ReportForm({ options, initialSlug, demo }: { options: { id: string; slug: string; label: string }[]; initialSlug?: string; demo: boolean }) {
+  const { t } = useI18n();
   const ids = { restaurant: useId(), category: useId(), desc: useId(), photo: useId(), name: useId() };
   const initial = options.find((o) => o.slug === initialSlug)?.id ?? "";
   const [restaurantId, setRestaurantId] = useState(initial);
@@ -56,7 +58,7 @@ export function ReportForm({ options, initialSlug, demo }: { options: { id: stri
       if (file) {
         if (file.size > 5 * 1024 * 1024) throw new Error("Photo is larger than 5 MB.");
         setStatus({ kind: "busy", step: "Uploading photo" });
-        [photoPath, photoDhash] = await Promise.all([uploadEvidence(file, "report"), dHashOf(file)]);
+        [photoPath, photoDhash] = await Promise.all([uploadEvidence(file, "report", t.errors), dHashOf(file)]);
       }
       setStatus({ kind: "busy", step: "Sending report" });
       const res = await fetch("/api/reports", {

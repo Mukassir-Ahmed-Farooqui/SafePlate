@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/layout/providers";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, X } from "lucide-react";
@@ -7,12 +8,13 @@ import { Textarea } from "@/components/ui/input";
 import { postJson } from "@/components/forms/post-json";
 
 export function DecisionButtons({ itemType, itemId, disabled }: { itemType: string; itemId: string; disabled?: boolean }) {
+  const { t } = useI18n();
   const router = useRouter();
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   async function decide(approve: boolean) {
     setBusy(true);
-    const r = await postJson("/api/admin/moderate", { itemType, itemId, approve });
+    const r = await postJson("/api/admin/moderate", { itemType, itemId, approve }, t.errors);
     setBusy(false);
     if (r.ok) router.refresh();
     else setMsg(r.message);
@@ -27,11 +29,12 @@ export function DecisionButtons({ itemType, itemId, disabled }: { itemType: stri
 }
 
 export function AppealDecision({ appealId, disabled }: { appealId: string; disabled?: boolean }) {
+  const { t } = useI18n();
   const router = useRouter();
   const [resolution, setResolution] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   async function decide(uphold: boolean) {
-    const r = await postJson("/api/admin/appeal", { appealId, uphold, resolution });
+    const r = await postJson("/api/admin/appeal", { appealId, uphold, resolution }, t.errors);
     if (r.ok) router.refresh();
     else setMsg(r.message);
   }

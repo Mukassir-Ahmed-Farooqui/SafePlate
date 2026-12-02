@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/layout/providers";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Gavel, MessageCircleReply, Wrench } from "lucide-react";
@@ -12,6 +13,7 @@ import { uploadEvidence } from "@/components/forms/upload";
 
 /** Reply, upload fix proof, or appeal — for one signal on a restaurant the user owns. */
 export function OwnerActions({ signalId, title, disabled }: { signalId: string; title: string; disabled?: boolean }) {
+  const { t } = useI18n();
   const router = useRouter();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -43,7 +45,7 @@ export function OwnerActions({ signalId, title, disabled }: { signalId: string; 
             <form className="grid gap-3" onSubmit={(e) => {
               e.preventDefault();
               const body = String(new FormData(e.currentTarget).get("body") ?? "");
-              run(() => postJson("/api/owner/respond", { signalId, body }), "Reply sent. It appears publicly once a moderator checks it (usually within 24 hours).");
+              run(() => postJson("/api/owner/respond", { signalId, body }, t.errors), "Reply sent. It appears publicly once a moderator checks it (usually within 24 hours).");
             }}>
               <Label htmlFor="reply-body">Your public reply</Label>
               <Textarea id="reply-body" name="body" required minLength={10} maxLength={2000} />
@@ -59,8 +61,8 @@ export function OwnerActions({ signalId, title, disabled }: { signalId: string; 
               const description = String(fd.get("description") ?? "");
               run(async () => {
                 if (!file || !file.size) return { ok: false, message: "Attach a photo or PDF as proof." };
-                const proofPath = await uploadEvidence(file, "corrective");
-                return postJson("/api/owner/corrective", { signalId, description, proofPath });
+                const proofPath = await uploadEvidence(file, "corrective", t.errors);
+                return postJson("/api/owner/corrective", { signalId, description, proofPath }, t.errors);
               }, "Proof submitted. Once reviewed it earns the Corrective action badge and recovers part of the score.");
             }}>
               <Label htmlFor="fix-desc">What did you fix?</Label>
@@ -75,7 +77,7 @@ export function OwnerActions({ signalId, title, disabled }: { signalId: string; 
             <form className="grid gap-3" onSubmit={(e) => {
               e.preventDefault();
               const grounds = String(new FormData(e.currentTarget).get("grounds") ?? "");
-              run(() => postJson("/api/owner/appeal", { signalId, grounds }), "Appeal filed. A moderator must respond within 7 days; the signal is marked as under appeal meanwhile.");
+              run(() => postJson("/api/owner/appeal", { signalId, grounds }, t.errors), "Appeal filed. A moderator must respond within 7 days; the signal is marked as under appeal meanwhile.");
             }}>
               <Label htmlFor="appeal-grounds">Why is this signal wrong?</Label>
               <Textarea id="appeal-grounds" name="grounds" required minLength={20} maxLength={3000} />

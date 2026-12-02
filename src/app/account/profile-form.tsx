@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/layout/providers";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save } from "lucide-react";
@@ -14,6 +15,7 @@ export function ProfileForm({ initial, areas }: {
   initial: { displayName: string; homeAreaId: string; preferredLocale: Locale | "" };
   areas: { id: string; name: string }[];
 }) {
+  const { t } = useI18n();
   const router = useRouter();
   const [v, setV] = useState(initial);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -26,7 +28,7 @@ export function ProfileForm({ initial, areas }: {
       displayName: v.displayName.trim() || null,
       homeAreaId: v.homeAreaId || null,
       preferredLocale: v.preferredLocale || null,
-    });
+    }, t.errors);
     setBusy(false);
     setMsg(r.ok ? { ok: true, text: "Saved." } : { ok: false, text: r.message });
     if (r.ok) router.refresh();

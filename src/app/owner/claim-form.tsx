@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/layout/providers";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import { postJson } from "@/components/forms/post-json";
 import { uploadEvidence } from "@/components/forms/upload";
 
 export function ClaimForm({ options, initialSlug, disabled }: { options: { id: string; slug: string; label: string }[]; initialSlug?: string; disabled?: boolean }) {
+  const { t } = useI18n();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const initial = options.find((o) => o.slug === initialSlug)?.id ?? "";
@@ -18,8 +20,8 @@ export function ClaimForm({ options, initialSlug, disabled }: { options: { id: s
     setBusy(true);
     try {
       if (!file?.size) throw new Error("Attach your FSSAI licence certificate.");
-      const evidencePath = await uploadEvidence(file, "claim");
-      const r = await postJson("/api/owner/claim", { restaurantId: fd.get("restaurant"), fssaiLicence: String(fd.get("licence") ?? "").replace(/\s/g, ""), evidencePath });
+      const evidencePath = await uploadEvidence(file, "claim", t.errors);
+      const r = await postJson("/api/owner/claim", { restaurantId: fd.get("restaurant"), fssaiLicence: String(fd.get("licence") ?? "").replace(/\s/g, ""), evidencePath }, t.errors);
       setMsg(r.ok ? { ok: true, text: "Claim received. A moderator checks it against the FoSCoS register, usually within 3 days." } : { ok: false, text: r.message });
     } catch (err) {
       setMsg({ ok: false, text: err instanceof Error ? err.message : "Failed." });

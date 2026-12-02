@@ -7,6 +7,7 @@ import type { AppRole } from "@/lib/types";
 import { rateLimit, type Bucket } from "./rateLimit";
 import { clientIp } from "./request";
 import { ConfigError, requireWriteSecrets } from "./env";
+import { errorCode } from "@/lib/i18n/ns/errors";
 
 export class HttpError extends Error {
   constructor(
@@ -21,18 +22,21 @@ export function json(data: unknown, init?: ResponseInit) {
   return NextResponse.json(data, init);
 }
 
-/** Logs the real error server-side; the client only ever sees a generic message and a reference id. */
+/**
+ * Logs the real error server-side; the client only ever sees a generic message and a reference id.
+ * `code` names the message in the error dictionary, so the browser can show it in the reader's language.
+ */
 export function errorResponse(err: unknown): NextResponse {
-  if (err instanceof HttpError) return json({ error: err.publicMessage }, { status: err.status });
+  if (err instanceof HttpError) return json({ error: err.publicMessage, code: errorCode(err.publicMessage) }, { status: err.status });
   if (err instanceof ZodError) {
     return json(
-      { error: "Some fields are invalid.", fields: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })) },
+      { error: "Some fields are invalid.", code: "invalid_fields", fields: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })) },
       { status: 400 },
     );
   }
   const ref = crypto.randomUUID();
   console.error(`[api:${ref}]`, err instanceof ConfigError ? err.message : err);
-  return json({ error: "Something went wrong on our side.", ref }, { status: err instanceof ConfigError ? 503 : 500 });
+  return json({ error: "Something went wrong on our side.", code: "server", ref }, { status: err instanceof ConfigError ? 503 : 500 });
 }
 
 interface WriteOptions<S extends z.ZodType> {

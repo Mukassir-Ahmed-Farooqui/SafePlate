@@ -1,21 +1,23 @@
 "use client";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { dHashFromGray } from "@/lib/security/imageHash";
+import type { ErrorsDict } from "@/lib/i18n/ns/errors";
+import { apiErrorMessage } from "./post-json";
 
 /**
  * Upload flow: ask our API for a one-time signed URL (it picks the path and checks auth, type, size
  * and rate limit), then PUT the file straight to the private bucket. The client never chooses a path.
  */
-export async function uploadEvidence(file: File, purpose: "report" | "corrective" | "claim"): Promise<string> {
+export async function uploadEvidence(file: File, purpose: "report" | "corrective" | "claim", errors: ErrorsDict): Promise<string> {
   const res = await fetch("/api/uploads/sign", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ purpose, mime: file.type, size: file.size }),
   });
-  const body = await res.json();
-  if (!res.ok) throw new Error(body.error ?? "Upload refused");
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(apiErrorMessage(res.status, body, errors) || errors.upload_refused);
   const { error } = await createBrowserSupabase().storage.from("evidence-raw").uploadToSignedUrl(body.path, body.token, file, { contentType: file.type });
-  if (error) throw new Error("Upload failed. Check your connection and try again.");
+  if (error) throw new Error(errors.upload_failed);
   return body.path as string;
 }
 

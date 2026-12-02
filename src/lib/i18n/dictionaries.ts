@@ -2,6 +2,8 @@
  * UI chrome in English, Hindi, Telugu and Urdu. Source content (official findings, news summaries)
  * stays in its original English so nothing is mistranslated; the UI says so on profile pages.
  */
+import { NS, type Namespaces } from "./ns";
+
 export const LOCALES = ["en", "hi", "te", "ur"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const RTL: Record<Locale, boolean> = { en: false, hi: false, te: false, ur: true };
@@ -63,9 +65,9 @@ const en = {
   repeatLead: "Outlets with enforcement actions on two or more different dates. At least one of those dates is backed by an official record or two independent sources.",
   repeatNone: "No outlet has enforcement actions on two different dates yet.",
 };
-export type Dict = typeof en;
+type Core = typeof en;
 
-const hi: Dict = {
+const hi: Core = {
   tagline: "जानिए रसोई के दरवाज़े के पीछे क्या है।",
   heroLead: "हैदराबाद के भोजनालयों के आधिकारिक निरीक्षण, समाचार और नागरिकों के सबूत — अलग-अलग रखे गए और खुले तौर पर अंकित।",
   searchPlaceholder: "रेस्तरां या इलाका",
@@ -122,7 +124,7 @@ const hi: Dict = {
   repeatNone: "अभी किसी प्रतिष्ठान पर दो अलग तारीख़ों को कार्रवाई दर्ज नहीं है।",
 };
 
-const te: Dict = {
+const te: Core = {
   tagline: "వంటగది తలుపు వెనుక ఏముందో తెలుసుకోండి.",
   heroLead: "హైదరాబాద్ హోటళ్లపై అధికారిక తనిఖీలు, వార్తలు, పౌరుల ఆధారాలు — వేర్వేరుగా ఉంచి, బహిరంగంగా స్కోర్ చేయబడ్డాయి.",
   searchPlaceholder: "రెస్టారెంట్ లేదా ప్రాంతం",
@@ -179,7 +181,7 @@ const te: Dict = {
   repeatNone: "ఇంకా ఏ సంస్థపైనా రెండు వేర్వేరు తేదీల్లో చర్యలు నమోదు కాలేదు.",
 };
 
-const ur: Dict = {
+const ur: Core = {
   tagline: "جانیے باورچی خانے کے دروازے کے پیچھے کیا ہے۔",
   heroLead: "حیدرآباد کے ریستورانوں کے سرکاری معائنے، خبریں اور شہریوں کے ثبوت — الگ الگ رکھے گئے اور کھلے طور پر اسکور کیے گئے۔",
   searchPlaceholder: "ریستوران یا علاقہ",
@@ -236,7 +238,15 @@ const ur: Dict = {
   repeatNone: "ابھی کسی ادارے پر دو مختلف تاریخوں کو کارروائی درج نہیں۔",
 };
 
-export const DICTIONARIES: Record<Locale, Dict> = { en, hi, te, ur };
+/** Page-level copy lives in ./ns, one file per area with all four languages side by side. */
+export type Dict = Core & Namespaces;
+const CORE: Record<Locale, Core> = { en, hi, te, ur };
+export const DICTIONARIES: Record<Locale, Dict> = {
+  en: { ...CORE.en, ...NS.en },
+  hi: { ...CORE.hi, ...NS.hi },
+  te: { ...CORE.te, ...NS.te },
+  ur: { ...CORE.ur, ...NS.ur },
+};
 
 export function isLocale(v: string | undefined | null): v is Locale {
   return !!v && (LOCALES as readonly string[]).includes(v);

@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/layout/providers";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
@@ -10,6 +11,7 @@ import { postJson } from "@/components/forms/post-json";
 
 /** Two-step delete: open the dialog, then type DELETE. The server re-checks the confirmation word. */
 export function DeleteAccount() {
+  const { t } = useI18n();
   const router = useRouter();
   const [word, setWord] = useState("");
   const [busy, setBusy] = useState(false);
@@ -18,7 +20,7 @@ export function DeleteAccount() {
   async function confirm(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const r = await postJson("/api/account/delete", { confirm: word });
+    const r = await postJson("/api/account/delete", { confirm: word }, t.errors);
     if (r.ok) {
       router.replace("/");
       router.refresh();

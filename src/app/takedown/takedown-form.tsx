@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/layout/providers";
 import { useCallback, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import { Turnstile } from "@/components/forms/turnstile";
 import { postJson } from "@/components/forms/post-json";
 
 export function TakedownForm() {
+  const { t } = useI18n();
   const [token, setToken] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -17,7 +19,7 @@ export function TakedownForm() {
     setBusy(true);
     const r = await postJson("/api/takedown", {
       name: fd.get("name"), email: fd.get("email"), relationship: fd.get("relationship"), targetUrl: fd.get("targetUrl"), reason: fd.get("reason"), turnstileToken: token ?? undefined,
-    });
+    }, t.errors);
     setBusy(false);
     setMsg(r.ok ? { ok: true, text: "Request received. We'll reply by email within 72 hours." } : { ok: false, text: r.message });
   }
