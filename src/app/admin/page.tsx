@@ -8,6 +8,8 @@ import { createUserClient } from "@/lib/supabase/server";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState } from "@/components/ui/states";
 import { formatDate } from "@/lib/utils";
+import { getDict, getLocale } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/format";
 import { AppealDecision, DecisionButtons } from "./decision-buttons";
 
 /* eslint-disable react-hooks/purity -- Server Component rendered once per request: Date.now() is the request time, there is no client re-render to destabilise. */
@@ -28,6 +30,7 @@ function Sla({ due }: { due: string }) {
 
 export default async function AdminPage() {
   const user = await requireRole(["moderator", "admin"], "/admin");
+  const [t, locale] = await Promise.all([getDict(), getLocale()]);
   const demo = user === "demo";
   let queue: QueueItem[] = [];
   let appeals: { id: string; grounds: string; filed_at: string; sla_due_at: string; signal_id: string }[] = [];
@@ -45,6 +48,16 @@ export default async function AdminPage() {
     const items = (q ?? []) as QueueItem[];
     // Fetch a readable summary per item, plus 5-minute signed URLs for private evidence (staff-only storage policy).
     for (const it of items) {
+      if (it.item_type === "open_while_suspended") {
+        // item_id is the suspension signal; the view row disappears once the 48-hour window passes.
+        const { data: o } = await sb.from("open_while_suspended").select("name, suspended_on, open_reporters_48h").eq("suspension_id", it.item_id).maybeSingle();
+        const { data: r } = o ? { data: null } : await sb.from("restaurants").select("name").eq("id", it.restaurant_id ?? "").maybeSingle();
+        const { data: s } = o ? { data: null } : await sb.from("signals").select("observed_on").eq("id", it.item_id).maybeSingle();
+        it.detail = fmt(t.checkin.queueDetail, {
+          n: o?.open_reporters_48h ?? 2, name: o?.name ?? r?.name ?? "", date: formatDate(o?.suspended_on ?? s?.observed_on ?? it.created_at, locale),
+        });
+        continue;
+      }
       const table = { citizen_report: "citizen_reports", business_response: "business_responses", corrective_action: "corrective_actions", claim: "claims", appeal: "appeals", takedown: "takedown_requests" }[it.item_type]!;
       const { data } = await sb.from(table).select("*").eq("id", it.item_id).maybeSingle();
       const row = (data ?? {}) as Record<string, string | null>;
@@ -80,7 +93,7 @@ export default async function AdminPage() {
               {queue.map((q) => (
                 <li key={q.id} className="grid gap-2 border-b py-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold">{q.item_type.replace("_", " ")}</span>
+                    <span className="text-sm font-semibold">{q.item_type === "open_while_suspended" ? t.checkin.queueLabel : q.item_type.replace("_", " ")}</span>
                     <Sla due={q.sla_due_at} />
                     <span className="text-xs text-muted-foreground">received {formatDate(q.created_at)}</span>
                   </div>

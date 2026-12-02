@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/input";
 import { postJson } from "@/components/forms/post-json";
 
 export function DecisionButtons({ itemType, itemId, disabled }: { itemType: string; itemId: string; disabled?: boolean }) {
+  const reviewOnly = itemType === "open_while_suspended";
   const { t } = useI18n();
   const router = useRouter();
   const [msg, setMsg] = useState<string | null>(null);
@@ -21,8 +22,14 @@ export function DecisionButtons({ itemType, itemId, disabled }: { itemType: stri
   }
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button size="sm" onClick={() => decide(true)} disabled={busy || disabled}><Check aria-hidden />Approve</Button>
-      <Button size="sm" variant="outline" onClick={() => decide(false)} disabled={busy || disabled}><X aria-hidden />Reject</Button>
+      {reviewOnly ? (
+        <Button size="sm" variant="outline" onClick={() => decide(true)} disabled={busy || disabled}><Check aria-hidden />{t.checkin.markReviewed}</Button>
+      ) : (
+        <>
+          <Button size="sm" onClick={() => decide(true)} disabled={busy || disabled}><Check aria-hidden />Approve</Button>
+          <Button size="sm" variant="outline" onClick={() => decide(false)} disabled={busy || disabled}><X aria-hidden />Reject</Button>
+        </>
+      )}
       {msg && <span role="alert" className="text-sm text-danger">{msg}</span>}
     </div>
   );

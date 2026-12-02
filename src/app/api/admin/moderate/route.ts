@@ -8,6 +8,7 @@ const RPC = {
   business_response: ["moderate_response", "p_response"],
   corrective_action: ["moderate_corrective", "p_action"],
   claim: ["moderate_claim", "p_claim"],
+  open_while_suspended: ["resolve_open_alert", "p_suspension"], // "approve" = reviewed; nothing is published
 } as const;
 
 /**
@@ -18,7 +19,7 @@ const RPC = {
 export const POST = writeRoute({ schema: moderateSchema, bucket: "writes", roles: ["moderator", "admin"] }, async ({ input }) => {
   const [fn, arg] = RPC[input.itemType];
   const params: Record<string, unknown> = { [arg]: input.itemId };
-  params[input.itemType === "business_response" ? "p_publish" : "p_approve"] = input.approve;
+  if (input.itemType !== "open_while_suspended") params[input.itemType === "business_response" ? "p_publish" : "p_approve"] = input.approve;
   const { error } = await (await createUserClient()).rpc(fn, params);
   if (error) dbError(error);
 

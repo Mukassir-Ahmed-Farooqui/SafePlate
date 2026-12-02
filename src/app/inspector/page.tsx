@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClipboardCheck, Siren } from "lucide-react";
+import { ClipboardCheck, DoorOpen, Siren } from "lucide-react";
 import { requireRole } from "@/lib/auth/guard";
 import { repo } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { formatDate } from "@/lib/utils";
+import { formatDate, formatDateTime } from "@/lib/utils";
+import { getDict, getLocale } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/format";
 
 export const metadata: Metadata = { title: "Inspector dashboard", robots: { index: false } };
 
 export default async function InspectorPage() {
   const user = await requireRole(["inspector", "admin"], "/inspector");
-  const [queue, outbreaks, { rows }] = await Promise.all([repo.inspectionQueue(40), repo.listOutbreaks(), repo.listRestaurants({ limit: 500 })]);
+  const [queue, outbreaks, { rows }, openAlerts, t, locale] = await Promise.all([
+    repo.inspectionQueue(40), repo.listOutbreaks(), repo.listRestaurants({ limit: 500 }), repo.listOpenWhileSuspended(), getDict(), getLocale(),
+  ]);
   const nameOf = new Map(rows.map((r) => [r.id, r]));
   return (
     <div className="container py-8">
@@ -42,6 +46,23 @@ export default async function InspectorPage() {
         </section>
       )}
 
+      <section aria-labelledby="ows-h" className="mt-8 rounded border border-warn/60 bg-warn-soft p-4">
+        <h2 id="ows-h" className="flex items-center gap-2 text-lg font-semibold text-warn"><DoorOpen aria-hidden />{t.checkin.listTitle}</h2>
+        <p className="mt-1 max-w-prose text-sm">{t.checkin.listLead}</p>
+        {openAlerts.length === 0 ? (
+          <p className="mt-2 text-sm text-muted-foreground">{t.checkin.listEmpty}</p>
+        ) : (
+          <ul className="mt-2 space-y-2 text-sm">
+            {openAlerts.map((o) => (
+              <li key={o.suspension_id}>
+                <Link className="font-semibold underline" href={`/r/${o.slug}`}>{o.name}</Link>{o.area && <span className="text-muted-foreground">, {o.area}</span>}
+                <div>{fmt(t.checkin.listRow, { n: o.open_reporters_48h, when: formatDateTime(o.last_open_at, locale), date: formatDate(o.suspended_on, locale) })}</div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       <div className="mt-8 overflow-x-auto rounded border bg-surface">
         <table className="w-full min-w-[760px] text-sm">
           <caption className="sr-only">Inspection priority queue</caption>
@@ -70,6 +91,7 @@ export default async function InspectorPage() {
                 <td className="px-3 py-2 text-xs">
                   {q.in_outbreak && <span className="mr-1 rounded-sm bg-danger px-1.5 py-0.5 font-semibold text-primary-foreground">Cluster</span>}
                   {q.active_suspension && <span className="rounded-sm border border-danger px-1.5 py-0.5 font-semibold text-danger">Suspended</span>}
+                  {q.open_while_suspended && <span className="ms-1 rounded-sm bg-warn px-1.5 py-0.5 font-semibold text-primary-foreground">{t.checkin.flag}</span>}
                 </td>
               </tr>
             ))}
