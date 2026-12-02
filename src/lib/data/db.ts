@@ -4,6 +4,7 @@ import { BANDS } from "@/lib/scoring/constants";
 import type { BreakdownRow, ScoreResult } from "@/lib/scoring/score";
 import type { CitizenReportPublic, CorrectiveStatus, Signal, Source } from "@/lib/types";
 import type { Area, FeedSignal, LandingStats, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
+import { orSafe } from "./search";
 
 /** Supabase-backed repository. Public reads use the anon client, so RLS decides what is visible. */
 
@@ -26,9 +27,6 @@ function toSummary(r: ScoreRow): RestaurantSummary {
   };
 }
 
-/** Escape LIKE wildcards so user input is matched literally. */
-const likeEscape = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
-
 export const dbRepo = {
   async listAreas(): Promise<Area[]> {
     const { data, error } = await createPublicClient().from("areas").select("id, slug, name").order("name");
@@ -38,7 +36,10 @@ export const dbRepo = {
 
   async listRestaurants(f: ListFilters = {}): Promise<{ rows: RestaurantSummary[]; total: number }> {
     let q = createPublicClient().from("restaurant_scores").select("*", { count: "exact" });
-    if (f.q) q = q.ilike("name", `%${likeEscape(f.q)}%`);
+    if (f.q) {
+      const term = orSafe(f.q);
+      if (term) q = q.or(`name.ilike.%${term}%,area.ilike.%${term}%`);
+    }
     if (f.area) q = q.eq("area_slug", f.area);
     if (f.min_score != null) q = q.gte("score", f.min_score);
     if (f.max_score != null) q = q.lte("score", f.max_score);
