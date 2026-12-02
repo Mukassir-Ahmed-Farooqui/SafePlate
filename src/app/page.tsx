@@ -8,6 +8,7 @@ import { Stats } from "@/components/landing/stats";
 import { RaidsStrip } from "@/components/raids-strip";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { Features } from "@/components/landing/features";
+import { Audiences } from "@/components/landing/audiences";
 
 export async function generateMetadata(): Promise<Metadata> {
   const l = LANDING[await getLocale()];
@@ -34,6 +35,7 @@ export default async function LandingPage() {
       <RaidsStrip raids={raids} labels={{ title: t.raidsThisWeek, lead: t.raidsThisWeekLead, none: t.raidsNone, suspended: t.licenceSuspended }} />
       <HowItWorks l={l} tiers={{ verified: t.verified, corroborated: t.corroborated, alleged: t.alleged }} />
       <Features l={l} />
+      <Audiences l={l} />
     </>
   );
 }
