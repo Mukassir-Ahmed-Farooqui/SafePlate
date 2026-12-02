@@ -5,6 +5,7 @@ export function SiteFooter({ t }: { t: Dict }) {
   const links = [
     { href: "/map", label: t.map },
     { href: "/restaurants", label: t.restaurants },
+    { href: "/areas", label: t.areas },
     { href: "/methodology", label: t.methodology },
     { href: "/api-docs", label: t.openData },
     { href: "/privacy", label: t.privacy },

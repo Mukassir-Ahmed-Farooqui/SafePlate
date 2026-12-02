@@ -48,7 +48,7 @@ export function SiteHeader({ t, role, signedIn }: { t: Dict; role: AppRole | nul
             <DialogContent className="left-auto right-0 top-0 h-dvh max-h-dvh w-80 max-w-[90vw] translate-x-0 translate-y-0 rounded-none">
               <DialogTitle>Menu</DialogTitle>
               <nav aria-label="Full" className="flex flex-col">
-                {[...primary, { href: "/report", label: t.report }, ...portals].map((l) => (
+                {[...primary, { href: "/areas", label: t.areas }, { href: "/report", label: t.report }, ...portals].map((l) => (
                   <Link key={l.href} href={l.href} className="border-b py-3 text-base font-medium hover:text-primary">{l.label}</Link>
                 ))}
                 {signedIn ? (
