@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { repo } from "@/lib/data";
 import { getDict, getLocale } from "@/lib/i18n/server";
 import { LANDING } from "@/lib/i18n/landing";
-import { groupRaids, windowStart } from "@/lib/signals/raids";
+import { featuredRaid, groupRaids, windowStart } from "@/lib/signals/raids";
 import { Hero } from "@/components/landing/hero";
 import { Stats } from "@/components/landing/stats";
 import { RaidsStrip } from "@/components/raids-strip";
@@ -23,7 +23,7 @@ export default async function LandingPage() {
   const l = LANDING[locale];
   const [{ rows }, week, stats] = await Promise.all([repo.listRestaurants({ limit: 500 }), repo.signalsSince(windowStart(7)), repo.landingStats()]);
   const raids = groupRaids(week);
-  const latest = raids.find((r) => r.suspended) ?? raids[0] ?? null;
+  const latest = featuredRaid(raids);
   const outlet = latest ? rows.find((r) => r.slug === latest.slug) ?? null : null;
   const options = rows.filter((r) => !r.is_demo).map((r) => ({ slug: r.slug, label: `${r.name}, ${r.area}` })).sort((a, b) => a.label.localeCompare(b.label));
 

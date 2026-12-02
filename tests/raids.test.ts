@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupRaids, monthStart, windowStart } from "@/lib/signals/raids";
+import { featuredRaid, groupRaids, monthStart, windowStart } from "@/lib/signals/raids";
 import type { FeedSignal } from "@/lib/data/models";
 
 const sig = (slug: string, category: FeedSignal["category"], observed_on: string, extra: Partial<FeedSignal> = {}): FeedSignal => ({
@@ -37,5 +37,18 @@ describe("monthStart", () => {
   it("uses the India calendar month", () => {
     expect(monthStart(new Date("2026-12-02T01:00:00Z"))).toBe("2026-12-01");
     expect(monthStart(new Date("2026-11-30T19:00:00Z"))).toBe("2026-12-01"); // 00:30 IST on 1 Dec
+  });
+});
+
+describe("featuredRaid", () => {
+  it("features the newest day's suspension with the most findings", () => {
+    const g = groupRaids([
+      sig("a", "licence_suspended", "2026-12-01"),
+      sig("n", "licence_suspended", "2026-12-01"), sig("n", "pests", "2026-12-01"), sig("n", "records", "2026-12-01"),
+      sig("z", "pests", "2026-12-01"), sig("z", "rotten", "2026-12-01"), sig("z", "expired", "2026-12-01"), sig("z", "records", "2026-12-01"),
+      sig("old", "licence_suspended", "2026-11-21"),
+    ]);
+    expect(featuredRaid(g)?.slug).toBe("n");
+    expect(featuredRaid([])).toBeNull();
   });
 });

@@ -40,3 +40,12 @@ export function groupRaids(signals: FeedSignal[]): RaidGroup[] {
     (a, b) => b.observed_on.localeCompare(a.observed_on) || Number(b.suspended) - Number(a.suspended) || a.name.localeCompare(b.name),
   );
 }
+
+/** The entry the landing page features: the newest day's suspension with the most findings, else the newest raid. */
+export function featuredRaid(raids: RaidGroup[]): RaidGroup | null {
+  if (!raids.length) return null;
+  const day = raids[0].observed_on;
+  const sameDay = raids.filter((r) => r.observed_on === day);
+  const pool = sameDay.some((r) => r.suspended) ? sameDay.filter((r) => r.suspended) : sameDay;
+  return pool.reduce((best, r) => (r.categories.length > best.categories.length ? r : best));
+}
