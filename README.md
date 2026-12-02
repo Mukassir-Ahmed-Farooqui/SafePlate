@@ -91,8 +91,20 @@ flowchart LR
 | **Three audiences** | **Citizens**: search, map, profiles, reports, alerts, caterer checker, Telugu/Hindi/Urdu. **Businesses**: claim, reply, fix, appeal, sticker. **Authorities**: inspect-next queue, field mode, outbreak alerts, moderation with SLAs, audit log, open data API. | `/`, `/owner`, `/inspector`, `/admin`, `/api-docs` |
 
 Also: PWA with offline page, CC BY 4.0 open data API (`/api/v1/restaurants`, `/api/v1/restaurants/{id}`,
-`/api/v1/outbreaks`), `/takedown` grievance form, privacy and terms pages, demo mode with fictional
-`[Demo]` rows clearly flagged.
+`/api/v1/outbreaks`, `/api/v1/digest`) and an RSS feed (`/feed.xml`), `/takedown` grievance form, privacy and
+terms pages, demo mode with fictional `[Demo]` rows clearly flagged.
+
+### Pages at a glance
+
+| Path | What it is |
+|---|---|
+| `/` | Landing page: look-up box, live counts from `landing_stats()`, the newest real suspension, raids this week, how scoring works, FAQ (en/hi/te/ur) |
+| `/map` | City map with score seals (red ring = live licence suspension), area risk layer and the latest official actions |
+| `/restaurants`, `/r/[slug]` | Register and profiles: red **Licence suspended** badge, "Cleared after re-inspection on …" once a later clean inspection or verified fix is on record, WhatsApp share and a per-restaurant Open Graph card |
+| `/repeat-offenders` | Outlets with enforcement actions on 2+ different dates (at least one Verified/Corroborated), with a compact timeline |
+| `/areas` | Per-locality average score, high-risk and suspended counts, plus the area layer on the map |
+| `/signup`, `/login`, `/forgot-password`, `/auth/reset` | Email + password or magic-link sign-in, password reset |
+| `/account` | Display name, home area, preferred language, change password/email, sign out everywhere, delete account, and *My activity* (reports with moderation status, follows, claims) |
 
 ## Scoring
 
@@ -152,13 +164,17 @@ All services below have free tiers that cover a hackathon and a small city launc
    npm i -g supabase            # or: brew install supabase/tap/supabase
    supabase login
    supabase link --project-ref <your-project-ref>
-   supabase db push             # applies supabase/migrations/0001…0006 in order
+   supabase db push             # applies supabase/migrations/0001…0011 in order
    ```
-   or paste each file from `supabase/migrations/` into **SQL Editor** in order (0001 → 0006) and run it.
+   or paste each file from `supabase/migrations/` into **SQL Editor** in order (0001 → 0011) and run it.
+   0009 adds account settings to profiles, 0010 the `landing_stats()` function, 0011 the reopen tracker
+   (`restaurant_clearance` view; a later clean inspection or a verified fix clears a suspension).
 3. **Seed** real Hyderabad data: paste `supabase/seed.sql` into the SQL Editor and run it
    (or `psql "$DATABASE_URL" -f supabase/seed.sql`).
 4. **Auth → URL configuration**: Site URL `https://<your-app>.vercel.app`; add redirect URL
-   `https://<your-app>.vercel.app/auth/callback`. Keep Email (magic link) enabled.
+   `https://<your-app>.vercel.app/auth/callback` (sign-up confirmation, magic links, password recovery and email
+   change all land there). Keep the Email provider enabled, require email confirmation, and set the minimum
+   password length to 8. The free built-in mailer sends only a few emails per hour; add custom SMTP for real use.
 5. **Project Settings → API**: copy the Project URL, the `anon` key and the `service_role` key.
 6. Make yourself admin after your first sign-in:
    ```sql
@@ -192,10 +208,12 @@ Commissioner of Food Safety / GHMC releases. Then **Actions → News pipeline �
 *dry_run* ticked to check the output, and once more without it. The schedule runs every 6 hours.
 Also enable **Secret scanning** and **Push protection** under *Code security*.
 
-### 4. Cloudflare Turnstile (required for citizen reports and takedowns)
+### 4. Cloudflare Turnstile (recommended before launch)
 Cloudflare dashboard → **Turnstile → Add widget** → hostname `<your-app>.vercel.app`, mode *Managed* → put the
-site key in `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and the secret in `TURNSTILE_SECRET_KEY` on Vercel → redeploy.
-Without the secret, report and takedown forms deliberately answer 503 (fail closed).
+site key in `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and the secret in `TURNSTILE_SECRET_KEY` on Vercel → redeploy, and
+enable CAPTCHA protection in Supabase Auth with the same secret.
+With **neither** key set the captcha is skipped (one server warning) and rate limits, CSRF checks and email
+confirmation remain the protection; setting only one of the two keys fails closed (503). See `SECURITY.md`.
 
 ### 5. Optional extras
 - **Upstash Redis** (shared rate limits): create a Redis database at [upstash.com](https://upstash.com), set
