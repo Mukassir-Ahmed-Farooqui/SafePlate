@@ -6,6 +6,7 @@ import { Circle, MapContainer, Marker, Popup, TileLayer, Tooltip } from "react-l
 import { sealSvg, BAND_VAR } from "@/components/seal";
 import { SuspendedBadge } from "@/components/suspended-badge";
 import type { RestaurantSummary } from "@/lib/data/models";
+import { areaStats } from "@/lib/geo/areas";
 
 const HYD: [number, number] = [17.405, 78.45];
 
@@ -21,23 +22,9 @@ function pinIcon(r: RestaurantSummary) {
   });
 }
 
-interface AreaHeat { key: string; name: string; lat: number; lng: number; risk: number; count: number }
-
-/** Area heat = mean hygiene deficit (100 − score) of the places we hold records for in that locality. */
-function areaHeat(rows: RestaurantSummary[]): AreaHeat[] {
-  const by = new Map<string, RestaurantSummary[]>();
-  rows.filter((r) => r.band !== "no_data").forEach((r) => by.set(r.area, [...(by.get(r.area) ?? []), r]));
-  return [...by.entries()].map(([name, rs]) => ({
-    key: name, name, count: rs.length,
-    lat: rs.reduce((a, r) => a + r.lat, 0) / rs.length,
-    lng: rs.reduce((a, r) => a + r.lng, 0) / rs.length,
-    risk: rs.reduce((a, r) => a + (100 - r.score), 0) / rs.length,
-  }));
-}
-
-export default function MapView({ restaurants, height = "100%" }: { restaurants: RestaurantSummary[]; height?: string }) {
-  const [mode, setMode] = useState<"pins" | "heat">("pins");
-  const heat = useMemo(() => areaHeat(restaurants), [restaurants]);
+export default function MapView({ restaurants, height = "100%", initialMode = "pins" }: { restaurants: RestaurantSummary[]; height?: string; initialMode?: "pins" | "heat" }) {
+  const [mode, setMode] = useState<"pins" | "heat">(initialMode);
+  const heat = useMemo(() => areaStats(restaurants), [restaurants]);
 
   return (
     <div className="relative h-full w-full" style={{ height }}>
@@ -79,12 +66,12 @@ export default function MapView({ restaurants, height = "100%" }: { restaurants:
             const band = a.risk >= 35 ? "high_risk" : a.risk >= 15 ? "caution" : "good";
             return (
               <Circle
-                key={a.key}
+                key={a.slug}
                 center={[a.lat, a.lng]}
                 radius={500 + a.count * 120}
                 pathOptions={{ color: `hsl(var(${BAND_VAR[band]}))`, fillColor: `hsl(var(${BAND_VAR[band]}))`, fillOpacity: 0.18 + Math.min(0.4, a.risk / 150), weight: 1.5 }}
               >
-                <Tooltip>{a.name}: {a.count} places, average deficit {a.risk.toFixed(0)}</Tooltip>
+                <Tooltip>{a.name}: {a.count} places, average score {Math.round(a.avg_score)}, {a.high_risk} high risk</Tooltip>
               </Circle>
             );
           })}
