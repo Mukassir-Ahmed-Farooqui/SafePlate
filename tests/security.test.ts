@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dHashFromGray, hammingDistanceHex, isNearDuplicate } from "@/lib/security/imageHash";
 import { sniffMime, stripMetadata, ImageFormatError } from "@/lib/security/imageMeta";
 import { MemoryRateLimiter } from "@/lib/security/memoryRateLimiter";
-import { canAccess, safeNextPath } from "@/lib/auth/roles";
+import { authCallbackUrl, canAccess, safeNextPath } from "@/lib/auth/roles";
 import { reportSchema, takedownSchema } from "@/lib/validation";
 
 describe("image dedupe", () => {
@@ -136,5 +136,12 @@ describe("input validation", () => {
   });
   it("takedown requires a real email and reason", () => {
     expect(takedownSchema.safeParse({ name: "A B", email: "nope", relationship: "other", targetUrl: "/r/x", reason: "short" }).success).toBe(false);
+  });
+});
+
+describe("authCallbackUrl", () => {
+  it("lands on our callback and keeps next same-site", () => {
+    expect(authCallbackUrl("https://safeplate-hyderabad.vercel.app", "/auth/reset")).toBe("https://safeplate-hyderabad.vercel.app/auth/callback?next=%2Fauth%2Freset");
+    expect(authCallbackUrl("https://safeplate-hyderabad.vercel.app", "//evil.com")).toBe("https://safeplate-hyderabad.vercel.app/auth/callback?next=%2F");
   });
 });

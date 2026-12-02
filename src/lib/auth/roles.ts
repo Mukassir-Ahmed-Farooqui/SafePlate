@@ -28,3 +28,10 @@ export function safeNextPath(next: string | null | undefined): string {
   if (new URL(next, "https://same-origin.invalid").origin !== "https://same-origin.invalid") return "/";
   return next;
 }
+
+/** Where Supabase email links (sign-up confirmation, recovery, email change) land: our callback, then `next`. */
+export function authCallbackUrl(siteUrl: string, next: string): string {
+  const url = new URL("/auth/callback", siteUrl);
+  url.searchParams.set("next", safeNextPath(next));
+  return url.toString();
+}
