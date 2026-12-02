@@ -14,7 +14,7 @@ import urllib.request
 from playwright.sync_api import sync_playwright
 
 PAGES = [
-    ("/", "Know what's behind the kitchen door."),
+    ("/map", "Know what's behind the kitchen door."),
     ("/restaurants", "Restaurants"),
     ("/r/shah-ghouse-cafe-shahalibanda", "Shah Ghouse Cafe (Shahalibanda)"),
     ("/r/mehfil-hitec-city", "Mehfil Restaurant (Hitec City)"),

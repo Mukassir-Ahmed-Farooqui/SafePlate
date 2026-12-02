@@ -9,7 +9,7 @@ import { LocaleSwitcher, ThemeToggle } from "./header-controls";
 
 export function SiteHeader({ t, role, signedIn }: { t: Dict; role: AppRole | null; signedIn: boolean }) {
   const primary = [
-    { href: "/", label: t.map },
+    { href: "/map", label: t.map },
     { href: "/restaurants", label: t.restaurants },
     { href: "/caterers", label: t.caterers },
     { href: "/methodology", label: t.methodology },
