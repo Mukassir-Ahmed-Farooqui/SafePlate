@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/utils";
 import { ProfileForm } from "./profile-form";
 import { ChangeEmailForm } from "./security-forms";
 import { DeleteAccount } from "./delete-account";
+import { Activity } from "./activity";
 import { NewPasswordForm } from "@/components/forms/new-password-form";
 import { Button } from "@/components/ui/button";
 
@@ -55,6 +56,11 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           initial={{ displayName: profile.displayName ?? "", homeAreaId: profile.homeAreaId ?? "", preferredLocale: profile.preferredLocale ?? "" }}
           areas={areas.map((a) => ({ id: a.id, name: a.name }))}
         />
+      </section>
+
+      <section aria-labelledby="activity-h" className="space-y-2 border-t pt-8">
+        <h2 id="activity-h" className="text-xl font-semibold">My activity</h2>
+        <Activity data={data} showClaims={user.role === "owner" || user.role === "admin" || data.claims.length > 0} />
       </section>
 
       <section aria-labelledby="security-h" className="space-y-6 border-t pt-8">
