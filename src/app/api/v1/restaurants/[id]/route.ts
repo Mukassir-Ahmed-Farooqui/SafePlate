@@ -16,7 +16,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         data: {
           id: r.id, slug: r.slug, name: r.name, area: r.area, cuisine: r.cuisine, is_caterer: r.is_caterer, is_demo: r.is_demo,
           lat: r.lat, lng: r.lng, location_precision: r.location_precision, claimed: r.claimed,
-          score: r.score, band: r.band, active_suspension: r.active_suspension, confidence: r.breakdown.confidence,
+          score: r.score, band: r.band, active_suspension: r.active_suspension, last_suspended_on: r.last_suspended_on, cleared_on: r.cleared_on, confidence: r.breakdown.confidence,
           breakdown: r.breakdown.rows,
           signals: r.signals.map((s) => ({
             id: s.id, category: s.category, trust_tier: s.trust_tier, observed_on: s.observed_on, summary: s.summary, status: s.status,

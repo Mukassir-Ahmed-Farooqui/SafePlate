@@ -15,7 +15,7 @@ export async function GET(req: Request) {
         data: rows.map((r) => ({
           id: r.id, slug: r.slug, name: r.name, area: r.area, cuisine: r.cuisine, is_caterer: r.is_caterer, is_demo: r.is_demo,
           lat: r.lat, lng: r.lng, location_precision: r.location_precision, score: r.score, band: r.band,
-          active_suspension: r.active_suspension, signal_count: r.signal_count, last_official_on: r.last_official_on,
+          active_suspension: r.active_suspension, last_suspended_on: r.last_suspended_on, cleared_on: r.cleared_on, signal_count: r.signal_count, last_official_on: r.last_official_on,
         })),
         meta: { total, limit: p.limit, offset: p.offset, licence: LICENCE },
       },
