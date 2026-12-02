@@ -7,6 +7,7 @@ import { initials } from "@/lib/account/initials";
 import { formatDate } from "@/lib/utils";
 import { ProfileForm } from "./profile-form";
 import { ChangeEmailForm } from "./security-forms";
+import { DeleteAccount } from "./delete-account";
 import { NewPasswordForm } from "@/components/forms/new-password-form";
 import { Button } from "@/components/ui/button";
 
@@ -75,6 +76,12 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <Button type="submit" variant="outline">Sign out on all devices</Button>
           </form>
         </div>
+      </section>
+
+      <section aria-labelledby="danger-h" className="space-y-3 rounded-lg border border-danger/40 p-4">
+        <h2 id="danger-h" className="text-xl font-semibold text-danger">Delete account</h2>
+        <p className="text-sm text-muted-foreground">Removes your profile, follows and alert links, and closes the account.</p>
+        <DeleteAccount />
       </section>
     </div>
   );
