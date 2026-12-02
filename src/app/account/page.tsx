@@ -6,6 +6,9 @@ import { loadAccount } from "@/lib/account/load";
 import { initials } from "@/lib/account/initials";
 import { formatDate } from "@/lib/utils";
 import { ProfileForm } from "./profile-form";
+import { ChangeEmailForm } from "./security-forms";
+import { NewPasswordForm } from "@/components/forms/new-password-form";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Your account", robots: { index: false } };
 
@@ -51,6 +54,27 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           initial={{ displayName: profile.displayName ?? "", homeAreaId: profile.homeAreaId ?? "", preferredLocale: profile.preferredLocale ?? "" }}
           areas={areas.map((a) => ({ id: a.id, name: a.name }))}
         />
+      </section>
+
+      <section aria-labelledby="security-h" className="space-y-6 border-t pt-8">
+        <h2 id="security-h" className="text-xl font-semibold">Sign-in and security</h2>
+        <div className="space-y-3">
+          <h3 className="font-semibold">Change password</h3>
+          <p className="text-sm text-muted-foreground">Signed up with an email link? Set a password here to sign in either way.</p>
+          <NewPasswordForm done="/account?password=changed" />
+        </div>
+        <div className="space-y-3">
+          <h3 className="font-semibold">Change email</h3>
+          <ChangeEmailForm current={user.email} />
+        </div>
+        <div className="space-y-3">
+          <h3 className="font-semibold">Sign out everywhere</h3>
+          <p className="text-sm text-muted-foreground">Ends every session on every device, including this one.</p>
+          <form action="/auth/signout" method="post">
+            <input type="hidden" name="scope" value="global" />
+            <Button type="submit" variant="outline">Sign out on all devices</Button>
+          </form>
+        </div>
       </section>
     </div>
   );
