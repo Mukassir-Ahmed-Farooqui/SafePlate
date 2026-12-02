@@ -16,7 +16,10 @@ import { formatDate } from "@/lib/utils";
 import { CATEGORY_LABEL } from "@/lib/scoring/constants";
 import { attribution } from "@/lib/signals/attribution";
 import { whatsappShareUrl } from "@/lib/share";
-import { publicEnv } from "@/lib/env";
+import { isDemoMode, publicEnv } from "@/lib/env";
+import { getSessionUser } from "@/lib/supabase/server";
+import { CheckinPanel } from "@/components/profile/checkin-panel";
+import { fmt } from "@/lib/i18n/format";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -36,7 +39,7 @@ const CONFIDENCE_TEXT = {
 export default async function RestaurantPage({ params }: Props) {
   const { slug } = await params;
   if (!/^[a-z0-9-]{2,120}$/.test(slug)) notFound();
-  const [r, t, locale] = await Promise.all([repo.getRestaurant(slug), getDict(), getLocale()]);
+  const [r, t, locale, user] = await Promise.all([repo.getRestaurant(slug), getDict(), getLocale(), isDemoMode ? null : getSessionUser().catch(() => null)]);
   if (!r) notFound();
   const bandLabels = { good: t.good, caution: t.caution, high_risk: t.highRisk, no_data: t.noData };
   const suspension = r.signals.find((s) => s.category === "licence_suspended");
@@ -65,6 +68,15 @@ export default async function RestaurantPage({ params }: Props) {
                 {by?.kind === "authority" ? ` by ${by.text}` : by ? `, as reported by ${by.text}` : ""}. Shown as high risk until a later inspection is on record.
                 {suspensionBadge(true, suspension.observed_on)?.kind === "unconfirmed" &&
                   " No clearance or later inspection has been recorded since, so whether it is still closed is unconfirmed."}</span>
+            </p>
+          )}
+          {r.open_alert && (
+            <p role="alert" className="flex max-w-prose items-start gap-2 rounded border-2 border-warn bg-warn-soft px-3 py-2 text-sm">
+              <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warn" aria-hidden />
+              <span>
+                <strong className="text-warn">{t.checkin.alertTitle}.</strong>{" "}
+                {fmt(t.checkin.alertBody, { n: r.open_alert.open_reporters_48h, date: formatDate(r.open_alert.suspended_on, locale) })}
+              </span>
             </p>
           )}
           {!r.active_suspension && r.last_suspended_on && r.cleared_on && (
@@ -124,6 +136,10 @@ export default async function RestaurantPage({ params }: Props) {
         </section>
         <aside className="space-y-8">
           <ScoreBreakdown result={r.breakdown} title={t.breakdown} />
+          <CheckinPanel
+            restaurantId={r.id} slug={r.slug} precision={r.location_precision} summary={r.checkins}
+            access={isDemoMode ? "demo" : !user ? "signed_out" : !user.emailVerified ? "unconfirmed" : "ready"}
+          />
           <section className="space-y-2 border-t pt-6 text-sm">
             <h2 className="text-lg font-semibold">Is this your business?</h2>
             <p className="text-muted-foreground">Claim the listing with your FSSAI licence to reply to each signal, upload proof of fixes and appeal anything inaccurate.</p>
