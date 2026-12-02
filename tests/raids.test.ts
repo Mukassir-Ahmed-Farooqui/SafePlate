@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupRaids, windowStart } from "@/lib/signals/raids";
+import { groupRaids, monthStart, windowStart } from "@/lib/signals/raids";
 import type { FeedSignal } from "@/lib/data/models";
 
 const sig = (slug: string, category: FeedSignal["category"], observed_on: string, extra: Partial<FeedSignal> = {}): FeedSignal => ({
@@ -30,5 +30,12 @@ describe("groupRaids", () => {
   });
   it("leaves out clean inspections and retracted signals", () => {
     expect(groupRaids([sig("a", "inspection_pass", "2026-12-01"), sig("b", "pests", "2026-12-01", { status: "retracted" })])).toEqual([]);
+  });
+});
+
+describe("monthStart", () => {
+  it("uses the India calendar month", () => {
+    expect(monthStart(new Date("2026-12-02T01:00:00Z"))).toBe("2026-12-01");
+    expect(monthStart(new Date("2026-11-30T19:00:00Z"))).toBe("2026-12-01"); // 00:30 IST on 1 Dec
   });
 });
