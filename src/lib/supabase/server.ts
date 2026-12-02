@@ -49,7 +49,8 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const supabase = await createUserClient();
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) return null;
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+  const { data: profile } = await supabase.from("profiles").select("role, deleted_at").eq("id", data.user.id).maybeSingle();
+  if (profile?.deleted_at) return null; // deleted accounts are never treated as signed in
   return { id: data.user.id, email: data.user.email ?? null, role: (profile?.role as AppRole) ?? "citizen", emailVerified: !!data.user.email_confirmed_at };
 }
 
