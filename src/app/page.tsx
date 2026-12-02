@@ -10,6 +10,7 @@ import { HowItWorks } from "@/components/landing/how-it-works";
 import { Features } from "@/components/landing/features";
 import { Audiences } from "@/components/landing/audiences";
 import { OpenData } from "@/components/landing/open-data";
+import { Faq } from "@/components/landing/faq";
 
 export async function generateMetadata(): Promise<Metadata> {
   const l = LANDING[await getLocale()];
@@ -38,6 +39,7 @@ export default async function LandingPage() {
       <Features l={l} />
       <Audiences l={l} />
       <OpenData l={l} />
+      <Faq l={l} />
     </>
   );
 }
