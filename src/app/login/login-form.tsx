@@ -29,10 +29,10 @@ export function LoginForm({ next }: { next: string }) {
   }
 
   if (state === "sent") {
-    return <p role="status" className="mt-6 border-l-4 border-success bg-success-soft p-4">If that address can sign in, a link is on its way. It expires in one hour.</p>;
+    return <p role="status" className="border-l-4 border-success bg-success-soft p-4">If that address can sign in, a link is on its way. It expires in one hour.</p>;
   }
   return (
-    <form onSubmit={submit} className="mt-6 grid gap-4">
+    <form onSubmit={submit} className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="email">Email</Label>
         <Input id="email" type="email" autoComplete="email" required maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)} />
