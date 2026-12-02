@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import L from "leaflet";
 import { Circle, MapContainer, Marker, Popup, TileLayer, Tooltip } from "react-leaflet";
 import { sealSvg, BAND_VAR } from "@/components/seal";
+import { SuspendedBadge } from "@/components/suspended-badge";
 import type { RestaurantSummary } from "@/lib/data/models";
 
 const HYD: [number, number] = [17.405, 78.45];
@@ -11,7 +12,9 @@ const HYD: [number, number] = [17.405, 78.45];
 function pinIcon(r: RestaurantSummary) {
   return L.divIcon({
     className: "sp-pin",
-    html: sealSvg(r.score, r.band, 34, { solidBg: true }),
+    html: r.active_suspension
+      ? `<span class="sp-pin-suspended">${sealSvg(r.score, r.band, 34, { solidBg: true })}</span>`
+      : sealSvg(r.score, r.band, 34, { solidBg: true }),
     iconSize: [34, 34],
     iconAnchor: [17, 17],
     popupAnchor: [0, -16],
@@ -59,12 +62,13 @@ export default function MapView({ restaurants, height = "100%" }: { restaurants:
         />
         {mode === "pins" &&
           restaurants.map((r) => (
-            <Marker key={r.id} position={[r.lat, r.lng]} icon={pinIcon(r)} title={`${r.name}: ${Math.round(r.score)}`} keyboard>
+            <Marker key={r.id} position={[r.lat, r.lng]} icon={pinIcon(r)} title={`${r.name}: ${Math.round(r.score)}${r.active_suspension ? ", licence suspended" : ""}`} keyboard zIndexOffset={r.active_suspension ? 500 : 0}>
               <Popup>
                 <div className="space-y-1">
                   <p className="text-sm font-semibold">{r.name}</p>
                   <p className="text-xs text-muted-foreground">{r.area}{r.location_precision === "locality" ? " (locality pin)" : ""}</p>
-                  <p className="text-xs">Score {Math.round(r.score)}{r.active_suspension ? ", licence suspended" : ""}</p>
+                  <p className="text-xs">Score {Math.round(r.score)}</p>
+                  {r.active_suspension && <SuspendedBadge />}
                   <a href={`/r/${r.slug}`} className="text-sm font-semibold text-primary underline">Open profile</a>
                 </div>
               </Popup>

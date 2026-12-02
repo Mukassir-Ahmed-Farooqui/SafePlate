@@ -66,6 +66,13 @@
 .dark .leaflet-tile-pane { filter: brightness(0.78) contrast(1.1) saturate(0.7); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: hsl(var(--surface)); color: hsl(var(--foreground)); }
 .sp-pin { background: transparent; border: 0; }
+/* Live licence suspension: a red ring around the seal plus a small "no entry" disc at the top right. */
+.sp-pin-suspended { position: relative; display: block; border-radius: 9999px; box-shadow: 0 0 0 3px hsl(var(--danger)); }
+.sp-pin-suspended::after {
+  content: ""; position: absolute; top: -5px; right: -5px; width: 14px; height: 14px; border-radius: 9999px;
+  background: hsl(var(--danger)) linear-gradient(hsl(var(--surface)), hsl(var(--surface))) center / 8px 2px no-repeat;
+  border: 1.5px solid hsl(var(--surface));
+}
 
 @media print {
   .no-print { display: none !important; }
