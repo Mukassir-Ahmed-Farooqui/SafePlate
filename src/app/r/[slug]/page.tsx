@@ -10,6 +10,7 @@ import { SignalTimeline } from "@/components/profile/timeline";
 import { FollowButton } from "@/components/profile/follow-button";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
+import { SuspendedBadge } from "@/components/suspended-badge";
 import { formatDate } from "@/lib/utils";
 import { CATEGORY_LABEL } from "@/lib/scoring/constants";
 import { attribution } from "@/lib/signals/attribution";
@@ -47,6 +48,7 @@ export default async function RestaurantPage({ params }: Props) {
       <header className="grid gap-6 border-b pb-8 md:grid-cols-[auto_1fr] md:items-center">
         <ScoreSeal score={r.score} band={r.band} size="lg" labels={bandLabels} />
         <div className="space-y-3">
+          {r.active_suspension && <SuspendedBadge label={t.licenceSuspended} />}
           <h1 className="text-3xl font-bold md:text-4xl">{r.name}</h1>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
             <span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden />{r.area}</span>
