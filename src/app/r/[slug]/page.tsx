@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Ban, FileWarning, MapPin, Printer, Store, TriangleAlert } from "lucide-react";
+import { Ban, BadgeCheck, FileWarning, MapPin, Printer, Store, TriangleAlert } from "lucide-react";
 import { repo } from "@/lib/data";
 import { getDict } from "@/lib/i18n/server";
 import { ScoreSeal } from "@/components/score-seal";
@@ -60,6 +60,15 @@ export default async function RestaurantPage({ params }: Props) {
               <Ban className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden />
               <span><strong className="text-danger">FSSAI licence suspended</strong> on {formatDate(suspension.observed_on)}
                 {by?.kind === "authority" ? ` by ${by.text}` : by ? `, as reported by ${by.text}` : ""}. Shown as high risk until a later inspection is on record.</span>
+            </p>
+          )}
+          {!r.active_suspension && r.last_suspended_on && r.cleared_on && (
+            <p className="flex max-w-prose items-start gap-2 rounded border border-success/40 bg-success-soft px-3 py-2 text-sm">
+              <BadgeCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+              <span>
+                <strong className="text-success">{t.clearedAfter} {formatDate(r.cleared_on)}</strong>. The licence suspension of {formatDate(r.last_suspended_on)} is
+                no longer active; it stays in the timeline below.
+              </span>
             </p>
           )}
           <p className="max-w-prose text-sm text-muted-foreground">
