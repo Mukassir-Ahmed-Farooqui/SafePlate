@@ -18,7 +18,7 @@ export function SiteHeader({ t, role, signedIn }: { t: Dict; role: AppRole | nul
     ...(role === "owner" || role === "admin" || role === "citizen" || !role ? [{ href: "/owner", label: t.owners }] : []),
     ...(role === "inspector" || role === "admin" ? [{ href: "/inspector", label: t.inspectors }] : []),
     ...(role === "moderator" || role === "admin" ? [{ href: "/admin", label: t.moderation }] : []),
-    ...(signedIn ? [{ href: "/alerts", label: t.alerts }] : []),
+    ...(signedIn ? [{ href: "/alerts", label: t.alerts }, { href: "/account", label: t.account }] : []),
   ];
   return (
     <header className="sticky top-0 z-[900] border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
@@ -55,7 +55,10 @@ export function SiteHeader({ t, role, signedIn }: { t: Dict; role: AppRole | nul
                     <Button type="submit" variant="outline" className="w-full">{t.signOut}</Button>
                   </form>
                 ) : (
-                  <Button asChild className="mt-4"><Link href="/login">{t.signIn}</Link></Button>
+                  <div className="mt-4 grid gap-2">
+                    <Button asChild><Link href="/login">{t.signIn}</Link></Button>
+                    <Button asChild variant="outline"><Link href="/signup">{t.signUp}</Link></Button>
+                  </div>
                 )}
               </nav>
             </DialogContent>
