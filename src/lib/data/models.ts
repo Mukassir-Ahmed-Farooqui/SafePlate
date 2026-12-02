@@ -49,3 +49,6 @@ export interface ListFilters {
   limit?: number;
   offset?: number;
 }
+
+/** A signal with the outlet it belongs to, for city-wide feeds (raids strip, digest, RSS). */
+export type FeedSignal = Signal & { restaurant: { slug: string; name: string; area: string; area_slug: string | null } };

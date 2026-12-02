@@ -3,7 +3,7 @@ import { createPublicClient, createUserClient } from "@/lib/supabase/server";
 import { BANDS } from "@/lib/scoring/constants";
 import type { BreakdownRow, ScoreResult } from "@/lib/scoring/score";
 import type { CitizenReportPublic, CorrectiveStatus, Signal, Source } from "@/lib/types";
-import type { Area, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
+import type { Area, FeedSignal, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
 
 /** Supabase-backed repository. Public reads use the anon client, so RLS decides what is visible. */
 
@@ -117,6 +117,23 @@ export const dbRepo = {
     return (data as unknown as Row[]).map((s) => ({
       ...s, sources: [], corrective: null, responses: [],
       restaurant: { slug: s.restaurants.slug, name: s.restaurants.name, area: s.restaurants.areas?.name ?? "" },
+    }));
+  },
+
+  /** Non-retracted signals observed on or after `since` (YYYY-MM-DD), newest first, optionally for one area. */
+  async signalsSince(since: string, opts: { area?: string; limit?: number } = {}): Promise<FeedSignal[]> {
+    let q = createPublicClient()
+      .from("signals")
+      .select("id, restaurant_id, category, trust_tier, observed_on, summary, status, authority, hygiene_score_pct, is_demo, " +
+        "signal_sources(sources(id, kind, publisher, url, title, published_at)), restaurants!inner(slug, name, areas!inner(name, slug))")
+      .gte("observed_on", since).neq("status", "retracted");
+    if (opts.area) q = q.eq("restaurants.areas.slug", opts.area);
+    const { data, error } = await q.order("observed_on", { ascending: false }).limit(opts.limit ?? 200);
+    if (error) throw error;
+    type Row = Omit<Signal, "sources"> & { signal_sources: { sources: Source }[]; restaurants: { slug: string; name: string; areas: { name: string; slug: string } } };
+    return (data as unknown as Row[]).map(({ signal_sources, restaurants, ...s }) => ({
+      ...s, sources: signal_sources.map((x) => x.sources), corrective: null, responses: [],
+      restaurant: { slug: restaurants.slug, name: restaurants.name, area: restaurants.areas.name, area_slug: restaurants.areas.slug },
     }));
   },
 

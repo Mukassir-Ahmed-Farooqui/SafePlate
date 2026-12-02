@@ -3,7 +3,7 @@ import { computeScore, daysBetween } from "@/lib/scoring/score";
 import { rankForInspection } from "@/lib/scoring/risk";
 import { detectOutbreaks } from "@/lib/geo/outbreak";
 import type { CitizenReportPublic, Signal, Source, ViolationCategory } from "@/lib/types";
-import type { Area, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
+import type { Area, FeedSignal, ListFilters, OutbreakCluster, QueueRow, RestaurantDetail, RestaurantSummary } from "./models";
 
 /** Read-only repository over the bundled seed (used when Supabase is not configured). */
 type SeedSignal = (typeof seed.signals)[number];
@@ -133,6 +133,19 @@ export const demoRepo = {
         const r = byId.get(s.restaurant_id)!;
         return { ...s, restaurant: { slug: r.slug, name: r.name, area: r.area } };
       });
+  },
+
+  async signalsSince(since: string, opts: { area?: string; limit?: number } = {}): Promise<FeedSignal[]> {
+    const byId = new Map(seed.restaurants.map((r) => [r.id, r]));
+    return signals
+      .filter((s) => s.observed_on >= since && s.status !== "retracted")
+      .map((s) => {
+        const r = byId.get(s.restaurant_id)!;
+        return { ...s, restaurant: { slug: r.slug, name: r.name, area: r.area, area_slug: r.area_slug } };
+      })
+      .filter((s) => !opts.area || s.restaurant.area_slug === opts.area)
+      .sort((a, b) => b.observed_on.localeCompare(a.observed_on))
+      .slice(0, opts.limit ?? 200);
   },
 
   async inspectionQueue(limit = 50): Promise<QueueRow[]> {
