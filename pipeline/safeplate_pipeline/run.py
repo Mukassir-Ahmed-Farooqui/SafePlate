@@ -27,6 +27,7 @@ class Report:
     upserted: int = 0
     unmatched: list[str] = field(default_factory=list)
     matched: list[dict] = field(default_factory=list)
+    created: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 
     def to_json(self) -> str:
@@ -67,6 +68,15 @@ def run(settings: Settings, client: httpx.Client, *, today: date, dry_run: bool,
         source_id = None
         for inc in incidents:
             r = best_match(inc.restaurant, inc.area, restaurants)
+            if r is None and inc.area and store and not dry_run:
+                # Not listed yet (e.g. a famous outlet raided for the first time): add it, so the report isn't lost.
+                try:
+                    r = store.create_restaurant(inc.restaurant, inc.area)
+                except httpx.HTTPStatusError:
+                    r = None
+                if r is not None:
+                    restaurants.append(r)
+                    report.created.append(f"{r.name} ({inc.area})")
             if r is None:
                 unmatched += 1
                 report.unmatched.append(f"{inc.restaurant} ({inc.area or 'area unknown'}) [{inc.category}] {article.url}")

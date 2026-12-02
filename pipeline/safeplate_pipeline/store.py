@@ -3,6 +3,7 @@ inserting a signal_sources row fires private.refresh_trust() (supabase/migration
 makes a signal Verified for an official source, Corroborated at two independent publishers, else Alleged."""
 from __future__ import annotations
 
+import re
 from datetime import timedelta
 
 import httpx
@@ -85,6 +86,32 @@ class Store:
         }
         return self._req("POST", "signals", params={"select": "id"}, json=body, prefer="return=representation")[0]["id"]
 
+    def create_restaurant(self, name: str, area: str) -> Restaurant | None:
+        """A business named in a news/official report but not yet listed: add it at locality precision.
+        The area must already exist or be geocodable inside Hyderabad; otherwise we return None (stays unmatched)."""
+        area_row = self._area(area)
+        if area_row is None:
+            return None
+        slug = _slugify(f"{name}-{area}")
+        rows = self._req("POST", "restaurants", params={"on_conflict": "slug", "select": "id,name"},
+                         json={"slug": slug, "name": name[:120], "area_id": area_row["id"],
+                               "location": area_row["centroid"], "location_precision": "locality"},
+                         prefer="resolution=merge-duplicates,return=representation")
+        return Restaurant(rows[0]["id"], rows[0]["name"], area) if rows else None
+
+    def _area(self, area: str) -> dict | None:
+        slug = _slugify(area)
+        rows = self._req("GET", "areas", params={"select": "id,centroid", "slug": f"eq.{slug}"})
+        if rows:
+            return rows[0]
+        pt = geocode_locality(self._c, area)
+        if pt is None:
+            return None
+        lng, lat = pt
+        return self._req("POST", "areas", params={"on_conflict": "slug", "select": "id,centroid"},
+                         json={"slug": slug, "name": area[:80], "centroid": f"SRID=4326;POINT({lng} {lat})"},
+                         prefer="resolution=merge-duplicates,return=representation")[0]
+
     def link(self, signal_id: str, source_id: str) -> None:
         self._req("POST", "signal_sources", json={"signal_id": signal_id, "source_id": source_id},
                   prefer="resolution=ignore-duplicates,return=minimal")
@@ -96,3 +123,29 @@ class Store:
         self._req("PATCH", "pipeline_runs", params={"id": f"eq.{run_id}"}, prefer="return=minimal",
                   json={"finished_at": finished, "items_seen": seen, "items_upserted": upserted, "errors": errors[:50]})
 
+
+
+# Greater Hyderabad bounding box (lng/lat). Geocodes outside it are rejected.
+HYD_BOX = (78.20, 17.20, 78.75, 17.65)
+
+
+def _slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:90]
+
+
+def geocode_locality(client: httpx.Client, area: str) -> tuple[float, float] | None:
+    """OpenStreetMap Nominatim (free, 1 req/s, identify ourselves). Locality-level only."""
+    try:
+        res = client.get("https://nominatim.openstreetmap.org/search", timeout=15,
+                         params={"q": f"{area}, Hyderabad, Telangana", "format": "json", "limit": 1,
+                                 "viewbox": ",".join(map(str, HYD_BOX)), "bounded": 1},
+                         headers={"user-agent": "SafePlate-Hyderabad/1.0 (github.com/Mukassir-Ahmed-Farooqui/SafePlate)"})
+        res.raise_for_status()
+        hits = res.json()
+    except (httpx.HTTPError, ValueError):
+        return None
+    if not hits:
+        return None
+    lng, lat = float(hits[0]["lon"]), float(hits[0]["lat"])
+    x0, y0, x1, y1 = HYD_BOX
+    return (round(lng, 5), round(lat, 5)) if x0 <= lng <= x1 and y0 <= lat <= y1 else None

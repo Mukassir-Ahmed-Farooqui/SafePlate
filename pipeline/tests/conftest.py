@@ -67,6 +67,8 @@ class FakeSupabase:
             if table in ("pipeline_seen", "sources"):
                 wanted = json.loads("[" + q["url"][0][len("in.("):-1] + "]")
                 return httpx.Response(200, json=[{"url": u} for u in wanted if u in self.known_urls])
+            if table == "areas":
+                return httpx.Response(200, json=[])  # unknown area -> geocoder decides
             if table == "signals":
                 rid = q["restaurant_id"][0][3:]
                 cat = q["category"][0][3:]
@@ -96,6 +98,8 @@ def router(*, rss: dict[str, bytes], groq=None, gemini=None, supabase: FakeSupab
         if host == "generativelanguage.googleapis.com":
             status, payload = gemini(request) if callable(gemini) else gemini
             return httpx.Response(status, json=payload)
+        if host == "nominatim.openstreetmap.org":
+            return httpx.Response(200, json=[])  # tests: locality not found, incident stays unmatched
         if supabase and host == "test-project.supabase.co":
             return supabase.handle(request)
         raise AssertionError(f"unexpected request {request.method} {request.url}")

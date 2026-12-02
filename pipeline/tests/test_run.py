@@ -130,3 +130,10 @@ def test_cli_rejects_insecure_official_feed(monkeypatch, capsys):
     monkeypatch.setenv("GROQ_API_KEY", "x")
     monkeypatch.setenv("OFFICIAL_FEEDS", "http://foodsafety.telangana.gov.in/rss")
     assert main(["--dry-run"]) == 2
+
+
+def test_slugify_and_bbox():
+    from safeplate_pipeline.store import HYD_BOX, _slugify
+    assert _slugify("Nimrah Cafe & Bakery-Charminar") == "nimrah-cafe-bakery-charminar"
+    x0, y0, x1, y1 = HYD_BOX
+    assert x0 < 78.4741 < x1 and y0 < 17.3614 < y1
