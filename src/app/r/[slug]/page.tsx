@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { formatDate } from "@/lib/utils";
 import { CATEGORY_LABEL } from "@/lib/scoring/constants";
+import { attribution } from "@/lib/signals/attribution";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,6 +36,7 @@ export default async function RestaurantPage({ params }: Props) {
   if (!r) notFound();
   const bandLabels = { good: t.good, caution: t.caution, high_risk: t.highRisk, no_data: t.noData };
   const suspension = r.signals.find((s) => s.category === "licence_suspended");
+  const by = suspension ? attribution(suspension) : null;
 
   return (
     <div className="container py-8">
@@ -54,7 +56,8 @@ export default async function RestaurantPage({ params }: Props) {
           {r.active_suspension && suspension && (
             <p className="flex max-w-prose items-start gap-2 rounded border border-danger/40 bg-danger-soft px-3 py-2 text-sm">
               <Ban className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden />
-              <span><strong className="text-danger">FSSAI licence suspended</strong> on {formatDate(suspension.observed_on)} by {suspension.authority}. Shown as high risk until a later inspection is on record.</span>
+              <span><strong className="text-danger">FSSAI licence suspended</strong> on {formatDate(suspension.observed_on)}
+                {by?.kind === "authority" ? ` by ${by.text}` : by ? `, as reported by ${by.text}` : ""}. Shown as high risk until a later inspection is on record.</span>
             </p>
           )}
           <p className="max-w-prose text-sm text-muted-foreground">
