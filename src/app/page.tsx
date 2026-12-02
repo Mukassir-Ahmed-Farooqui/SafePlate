@@ -6,6 +6,7 @@ import { groupRaids, windowStart } from "@/lib/signals/raids";
 import { Hero } from "@/components/landing/hero";
 import { Stats } from "@/components/landing/stats";
 import { RaidsStrip } from "@/components/raids-strip";
+import { HowItWorks } from "@/components/landing/how-it-works";
 
 export async function generateMetadata(): Promise<Metadata> {
   const l = LANDING[await getLocale()];
@@ -30,6 +31,7 @@ export default async function LandingPage() {
       />
       <Stats l={l} s={stats} />
       <RaidsStrip raids={raids} labels={{ title: t.raidsThisWeek, lead: t.raidsThisWeekLead, none: t.raidsNone, suspended: t.licenceSuspended }} />
+      <HowItWorks l={l} tiers={{ verified: t.verified, corroborated: t.corroborated, alleged: t.alleged }} />
     </>
   );
 }
