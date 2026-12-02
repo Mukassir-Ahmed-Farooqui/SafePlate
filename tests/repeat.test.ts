@@ -12,13 +12,21 @@ describe("repeatOffenders", () => {
   it("needs actions on two different dates, not two findings on one day", () => {
     expect(repeatOffenders([sig("a", "pests", "2026-12-01"), sig("a", "licence_suspended", "2026-12-01")])).toEqual([]);
     const [o] = repeatOffenders([sig("a", "pests", "2026-12-01"), sig("a", "licence_suspended", "2026-12-01"), sig("a", "notice", "2026-09-02")]);
-    expect(o.actions).toEqual([{ date: "2026-09-02", categories: ["notice"] }, { date: "2026-12-01", categories: ["pests", "licence_suspended"] }]);
+    expect(o.actions).toEqual([
+      { date: "2026-09-02", categories: ["notice"], tier: "verified" },
+      { date: "2026-12-01", categories: ["pests", "licence_suspended"], tier: "verified" },
+    ]);
     expect(o.suspensions).toBe(1);
   });
-  it("ignores allegations, retractions, clean inspections and illness reports", () => {
+  it("never lists a place on allegations alone, and labels an alleged date", () => {
+    const alleged = { trust_tier: "alleged" as const };
+    expect(repeatOffenders([sig("a", "pests", "2026-12-01", alleged), sig("a", "notice", "2026-09-01", alleged)])).toEqual([]);
+    const [o] = repeatOffenders([sig("a", "pests", "2026-12-01", { trust_tier: "corroborated" }), sig("a", "notice", "2026-09-01", alleged)]);
+    expect(o.actions.map((a) => a.tier)).toEqual(["alleged", "corroborated"]);
+  });
+  it("ignores retractions, clean inspections and illness reports", () => {
     expect(repeatOffenders([
       sig("a", "pests", "2026-12-01"),
-      sig("a", "pests", "2026-10-01", { trust_tier: "alleged" }),
       sig("a", "rotten", "2026-09-01", { status: "retracted" }),
       sig("a", "inspection_pass", "2026-08-01"),
       sig("a", "sickness", "2026-07-01"),
