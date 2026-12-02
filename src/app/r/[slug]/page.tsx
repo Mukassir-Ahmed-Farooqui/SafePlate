@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Ban, BadgeCheck, FileWarning, MapPin, Printer, Store, TriangleAlert } from "lucide-react";
+import { Ban, BadgeCheck, FileWarning, MapPin, Printer, Share2, Store, TriangleAlert } from "lucide-react";
 import { repo } from "@/lib/data";
 import { getDict } from "@/lib/i18n/server";
 import { ScoreSeal } from "@/components/score-seal";
@@ -14,6 +14,8 @@ import { SuspendedBadge } from "@/components/suspended-badge";
 import { formatDate } from "@/lib/utils";
 import { CATEGORY_LABEL } from "@/lib/scoring/constants";
 import { attribution } from "@/lib/signals/attribution";
+import { whatsappShareUrl } from "@/lib/share";
+import { publicEnv } from "@/lib/env";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const r = await repo.getRestaurant(slug);
   if (!r) return { title: "Not found" };
-  return { title: `${r.name}, ${r.area}`, description: `SafePlate hygiene score ${Math.round(r.score)}/100 with ${r.signal_count} recorded signals and sources.` };
+  return { title: `${r.name}, ${r.area}`, openGraph: { title: `${r.name}, ${r.area} · SafePlate Hyderabad`, type: "website" }, description: `SafePlate hygiene score ${Math.round(r.score)}/100 with ${r.signal_count} recorded signals and sources.` };
 }
 
 const CONFIDENCE_TEXT = {
@@ -80,6 +82,11 @@ export default async function RestaurantPage({ params }: Props) {
             <Button asChild><Link href={`/report?restaurant=${r.slug}`}><TriangleAlert aria-hidden />{t.report}</Link></Button>
             <FollowButton restaurantId={r.id} label={t.follow} />
             <Button asChild variant="outline"><Link href={`/r/${r.slug}/sticker`}><Printer aria-hidden />{t.printSticker}</Link></Button>
+            <Button asChild variant="outline">
+              <a href={whatsappShareUrl(r, `${publicEnv.NEXT_PUBLIC_SITE_URL}/r/${r.slug}`)} target="_blank" rel="noopener noreferrer">
+                <Share2 aria-hidden />{t.shareWhatsApp}<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Button>
           </div>
         </div>
       </header>
