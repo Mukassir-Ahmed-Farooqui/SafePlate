@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
-import { ProsePage } from "@/components/prose/prose-page";
-import { SEVERITY, TRUST_WEIGHT, CATEGORY_LABEL, CORRECTIVE_RECOVERY } from "@/lib/scoring/constants";
+import { ProsePage, TranslatedSummary } from "@/components/prose/prose-page";
+import { getDict, getLocale } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/format";
+import { formatDate } from "@/lib/utils";
+import { SEVERITY, TRUST_WEIGHT, CORRECTIVE_RECOVERY } from "@/lib/scoring/constants";
+import { DICTIONARIES } from "@/lib/i18n/dictionaries";
 import type { ViolationCategory } from "@/lib/types";
 
-export const metadata: Metadata = { title: "How scores work" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getDict()).methodology };
+}
 
-export default function Methodology() {
+/** The full English text; the authoritative version in every language. */
+function FullText() {
   return (
-    <ProsePage title="How the SafePlate score works" updated="28 Nov 2026">
+    <>
       <p>Every piece of evidence about a restaurant is a <strong>signal</strong>. Each signal has a category, a date, a trust tier and at least one source you can open. The score starts at 100 and loses points for each signal:</p>
       <p className="rounded border bg-surface p-4 text-center font-semibold">score = 100 − Σ severity × trust weight × e<sup>−days/90</sup> × (1 − corrective recovery)</p>
       <h2>Severity</h2>
       <table><thead><tr><th>Finding</th><th>Severity</th></tr></thead><tbody>
-        {(Object.keys(SEVERITY) as ViolationCategory[]).map((k) => <tr key={k}><td>{CATEGORY_LABEL[k]}</td><td className="tabular">{SEVERITY[k]}</td></tr>)}
+        {(Object.keys(SEVERITY) as ViolationCategory[]).map((k) => <tr key={k}><td>{DICTIONARIES.en.common.cat[k]}</td><td className="tabular">{SEVERITY[k]}</td></tr>)}
       </tbody></table>
       <p>Licence suspension is the regulator&apos;s strongest administrative action, so it weighs most. Where a news report lists an outlet among a group action without itemising its findings, we record only the action (suspension or notice), never violations the source did not attribute to that outlet.</p>
       <h2>Trust tiers</h2>
@@ -40,6 +47,22 @@ export default function Methodology() {
       <p>Names starting with <strong>[Demo]</strong> are fictional. They exist to show how allegations, citizen reports, replies and clusters behave. Every signal against a real, named business comes from the cited public source.</p>
       <h2>Map pins</h2>
       <p>Most sources name a locality, not a street address, so pins for those places mark the locality. Owners can correct their location after claiming the listing.</p>
+    </>
+  );
+}
+
+export default async function Methodology() {
+  const [t, locale] = await Promise.all([getDict(), getLocale()]);
+  const updated = fmt(t.legal.lastUpdated, { date: formatDate("2026-11-28", locale) });
+  if (locale === "en") return <ProsePage title="How the SafePlate score works" updated={updated}><FullText /></ProsePage>;
+  return (
+    <ProsePage title={t.legal.methodology.title} updated={updated}>
+      <TranslatedSummary sections={t.legal.methodology.sections} note={t.legal.summaryNote} fullLabel={t.legal.fullText}
+        extra={<><h2>{t.legal.severityTitle}</h2><table><thead><tr><th>{t.legal.colFinding}</th><th>{t.legal.colSeverity}</th></tr></thead><tbody>
+          {(Object.keys(SEVERITY) as ViolationCategory[]).map((k) => <tr key={k}><td>{t.common.cat[k]}</td><td className="tabular">{SEVERITY[k]}</td></tr>)}
+        </tbody></table></>}>
+        <FullText />
+      </TranslatedSummary>
     </ProsePage>
   );
 }

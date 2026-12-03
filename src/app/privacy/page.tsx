@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { ProsePage } from "@/components/prose/prose-page";
+import { ProsePage, TranslatedSummary } from "@/components/prose/prose-page";
+import { getDict, getLocale } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/format";
+import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Privacy notice" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getDict()).legal.privacy.title };
+}
 
-export default function Privacy() {
+/** The full English text; the authoritative version in every language. */
+function FullText() {
   return (
-    <ProsePage title="Privacy notice" updated="28 Nov 2026">
+    <>
       <p>This notice explains what personal data SafePlate Hyderabad processes and why, written with the Digital Personal Data Protection Act, 2023 (DPDP Act) in mind. SafePlate is the Data Fiduciary for the data described here.</p>
       <h2>What we collect, and why</h2>
       <table><thead><tr><th>Data</th><th>Purpose</th><th>Kept for</th></tr></thead><tbody>
@@ -33,6 +39,19 @@ export default function Privacy() {
       <p>Row-level security on every table, private storage for raw evidence, an append-only audit log, encrypted transport (HSTS) and rate limits. See SECURITY.md in the source repository.</p>
       <h2>Children</h2>
       <p>SafePlate is not intended for children under 18 to create accounts.</p>
+    </>
+  );
+}
+
+export default async function Privacy() {
+  const [t, locale] = await Promise.all([getDict(), getLocale()]);
+  const updated = fmt(t.legal.lastUpdated, { date: formatDate("2026-11-28", locale) });
+  if (locale === "en") return <ProsePage title="Privacy notice" updated={updated}><FullText /></ProsePage>;
+  return (
+    <ProsePage title={t.legal.privacy.title} updated={updated}>
+      <TranslatedSummary sections={t.legal.privacy.sections} note={t.legal.summaryNote} fullLabel={t.legal.fullText}>
+        <FullText />
+      </TranslatedSummary>
     </ProsePage>
   );
 }

@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { ProsePage } from "@/components/prose/prose-page";
+import { ProsePage, TranslatedSummary } from "@/components/prose/prose-page";
+import { getDict, getLocale } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/format";
+import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Terms and disclaimer" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getDict()).legal.terms.title };
+}
 
-export default function Terms() {
+/** The full English text; the authoritative version in every language. */
+function FullText() {
   return (
-    <ProsePage title="Terms of use and disclaimer" updated="28 Nov 2026">
+    <>
       <h2>What SafePlate is</h2>
       <p>SafePlate compiles publicly available food-safety information about Hyderabad eateries: official inspection records and press notes, news reports, and reviewed citizen reports. We do not inspect premises ourselves, except where a registered inspector logs an inspection through the inspector portal.</p>
       <h2>Disclaimer on accuracy and defamation</h2>
@@ -23,6 +29,19 @@ export default function Terms() {
       <p>Information is provided as is. Always use your own judgment when choosing where to eat or which caterer to hire. In an emergency or suspected food poisoning, seek medical help and report to the Commissioner of Food Safety, Telangana.</p>
       <h2>Contact</h2>
       <p>Grievances and corrections: use the <a href="/takedown">correction form</a>.</p>
+    </>
+  );
+}
+
+export default async function Terms() {
+  const [t, locale] = await Promise.all([getDict(), getLocale()]);
+  const updated = fmt(t.legal.lastUpdated, { date: formatDate("2026-11-28", locale) });
+  if (locale === "en") return <ProsePage title="Terms of use and disclaimer" updated={updated}><FullText /></ProsePage>;
+  return (
+    <ProsePage title={t.legal.terms.title} updated={updated}>
+      <TranslatedSummary sections={t.legal.terms.sections} note={t.legal.summaryNote} fullLabel={t.legal.fullText}>
+        <FullText />
+      </TranslatedSummary>
     </ProsePage>
   );
 }

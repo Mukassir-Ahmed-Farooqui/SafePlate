@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Open data API" };
 
 export default function ApiDocs() {
   return (
-    <ProsePage title="Open data API" updated="2 Dec 2026">
+    <ProsePage title="Open data API" updated="Last updated 2 Dec 2026">
       <p>Read-only JSON, no key needed. CORS is open. Limit: 60 requests per minute per IP (HTTP 429 beyond that). Responses are cached for 5 minutes. Please credit &quot;SafePlate Hyderabad&quot; and link to the restaurant page.</p>
       <h2>List restaurants</h2>
       <p><code>GET /api/v1/restaurants</code></p>
