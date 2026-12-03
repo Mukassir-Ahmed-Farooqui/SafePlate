@@ -5,30 +5,32 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { isDemoMode } from "@/lib/env";
 import { Button } from "@/components/ui/button";
 import { ReportForm } from "./report-form";
+import { getDict } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/format";
 
-export const metadata: Metadata = { title: "Report a hygiene problem" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getDict()).reportPage.title };
+}
 
 export default async function ReportPage({ searchParams }: { searchParams: Promise<{ restaurant?: string }> }) {
   const { restaurant } = await searchParams;
-  const [user, { rows }] = await Promise.all([getSessionUser(), repo.listRestaurants({ limit: 500 })]);
+  const [user, { rows }, t] = await Promise.all([getSessionUser(), repo.listRestaurants({ limit: 500 }), getDict()]);
+  const p = t.reportPage;
   const options = rows.map((r) => ({ id: r.id, slug: r.slug, label: `${r.name}, ${r.area}` })).sort((a, b) => a.label.localeCompare(b.label));
   return (
     <div className="container max-w-3xl py-8">
-      <h1 className="text-3xl font-bold">Report a hygiene problem</h1>
-      <p className="mt-2 max-w-prose text-muted-foreground">
-        Tell us what you saw or experienced. A photo taken at the premises carries more weight: we check its location data, then remove
-        it before anything is published. Reports are reviewed by a moderator before they appear, and the business gets a right of reply.
-      </p>
+      <h1 className="text-3xl font-bold">{p.title}</h1>
+      <p className="mt-2 max-w-prose text-muted-foreground">{p.lead}</p>
       {!isDemoMode && !user ? (
-        <div className="mt-8 space-y-3 border-l-4 border-primary pl-4">
-          <p className="font-medium">Sign in to send a report. Your name is never shown unless you choose to show it.</p>
-          <Button asChild><Link href="/login?next=/report">Sign in with email</Link></Button>
+        <div className="mt-8 space-y-3 border-s-4 border-primary ps-4">
+          <p className="font-medium">{p.signInPrompt}</p>
+          <Button asChild><Link href="/login?next=/report">{p.signInBtn}</Link></Button>
         </div>
       ) : user && !user.emailVerified ? (
-        <div className="mt-8 space-y-3 border-l-4 border-warn pl-4">
-          <p className="font-medium">Confirm your email address to send a report.</p>
-          <p className="text-sm text-muted-foreground">We sent a confirmation link to {user.email}. Open it, then come back to this page.</p>
-          <Button asChild variant="outline"><Link href="/account">Account settings</Link></Button>
+        <div className="mt-8 space-y-3 border-s-4 border-warn ps-4">
+          <p className="font-medium">{p.confirmPrompt}</p>
+          <p className="text-sm text-muted-foreground">{fmt(p.confirmSent, { email: user.email ?? "" })}</p>
+          <Button asChild variant="outline"><Link href="/account">{p.accountSettings}</Link></Button>
         </div>
       ) : (
         <ReportForm options={options} initialSlug={restaurant} demo={isDemoMode} />
