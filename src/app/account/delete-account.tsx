@@ -13,6 +13,7 @@ import { postJson } from "@/components/forms/post-json";
 export function DeleteAccount() {
   const { t } = useI18n();
   const router = useRouter();
+  const c = t.acct;
   const [word, setWord] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -33,21 +34,18 @@ export function DeleteAccount() {
   return (
     <Dialog onOpenChange={() => { setWord(""); setError(null); }}>
       <DialogTrigger asChild>
-        <Button variant="danger"><Trash2 aria-hidden />Delete my account</Button>
+        <Button variant="danger"><Trash2 aria-hidden />{c.deleteBtn}</Button>
       </DialogTrigger>
       <DialogContent>
-        <DialogTitle>Delete your account?</DialogTitle>
-        <DialogDescription>
-          You will be signed out and cannot sign in with this address again. Your follows and alert links are removed. Reports a moderator already
-          published stay on the record without your name.
-        </DialogDescription>
+        <DialogTitle>{c.deleteQ}</DialogTitle>
+        <DialogDescription>{c.deleteBody}</DialogDescription>
         <form onSubmit={confirm} className="mt-4 grid gap-3">
-          <Label htmlFor="del-word">Type DELETE to confirm</Label>
+          <Label htmlFor="del-word">{c.typeDelete}</Label>
           <Input id="del-word" autoComplete="off" value={word} onChange={(e) => setWord(e.target.value)} />
           {error && <p role="alert" className="text-sm text-danger">{error}</p>}
           <div className="flex justify-end gap-2">
-            <DialogClose asChild><Button type="button" variant="outline">Cancel</Button></DialogClose>
-            <Button type="submit" variant="danger" disabled={busy || word !== "DELETE"}>{busy ? "Deleting…" : "Delete permanently"}</Button>
+            <DialogClose asChild><Button type="button" variant="outline">{t.common.cancel}</Button></DialogClose>
+            <Button type="submit" variant="danger" disabled={busy || word !== "DELETE"}>{busy ? c.deleting : c.deletePermanently}</Button>
           </div>
         </form>
       </DialogContent>

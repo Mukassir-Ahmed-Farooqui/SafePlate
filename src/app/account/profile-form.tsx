@@ -17,6 +17,7 @@ export function ProfileForm({ initial, areas }: {
 }) {
   const { t } = useI18n();
   const router = useRouter();
+  const c = t.acct;
   const [v, setV] = useState(initial);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -30,33 +31,33 @@ export function ProfileForm({ initial, areas }: {
       preferredLocale: v.preferredLocale || null,
     }, t.errors);
     setBusy(false);
-    setMsg(r.ok ? { ok: true, text: "Saved." } : { ok: false, text: r.message });
+    setMsg(r.ok ? { ok: true, text: c.saved } : { ok: false, text: r.message });
     if (r.ok) router.refresh();
   }
 
   return (
     <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
       <div className="grid gap-2 sm:col-span-2">
-        <Label htmlFor="pf-name">Display name</Label>
+        <Label htmlFor="pf-name">{c.displayName}</Label>
         <Input id="pf-name" maxLength={60} autoComplete="nickname" value={v.displayName} onChange={(e) => setV({ ...v, displayName: e.target.value })} aria-describedby="pf-name-help" />
-        <p id="pf-name-help" className="text-sm text-muted-foreground">Shown on a report only when you choose to show your name.</p>
+        <p id="pf-name-help" className="text-sm text-muted-foreground">{c.displayNameHelp}</p>
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="pf-area">Home area</Label>
+        <Label htmlFor="pf-area">{c.homeArea}</Label>
         <select id="pf-area" className={selectClass} value={v.homeAreaId} onChange={(e) => setV({ ...v, homeAreaId: e.target.value })}>
-          <option value="">Not set</option>
+          <option value="">{c.notSet}</option>
           {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
         </select>
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="pf-locale">Preferred language</Label>
+        <Label htmlFor="pf-locale">{c.preferredLanguage}</Label>
         <select id="pf-locale" className={selectClass} value={v.preferredLocale} onChange={(e) => setV({ ...v, preferredLocale: e.target.value as Locale | "" })}>
-          <option value="">Not set</option>
+          <option value="">{c.notSet}</option>
           {LOCALES.map((l) => <option key={l} value={l} lang={l}>{LOCALE_NAMES[l]}</option>)}
         </select>
       </div>
       <div className="flex items-center gap-3 sm:col-span-2">
-        <Button type="submit" disabled={busy}><Save aria-hidden />{busy ? "Saving…" : "Save profile"}</Button>
+        <Button type="submit" disabled={busy}><Save aria-hidden />{busy ? t.auth.saving : c.saveProfile}</Button>
         {msg && <p role={msg.ok ? "status" : "alert"} className={`text-sm ${msg.ok ? "text-success" : "text-danger"}`}>{msg.text}</p>}
       </div>
     </form>
