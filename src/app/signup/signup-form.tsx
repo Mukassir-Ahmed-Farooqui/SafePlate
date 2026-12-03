@@ -10,8 +10,12 @@ import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { publicEnv } from "@/lib/env";
 import { authCallbackUrl } from "@/lib/auth/roles";
 import { credentialsSchema } from "@/lib/validation";
+import { fmt } from "@/lib/i18n/format";
+import { useI18n } from "@/components/layout/providers";
 
 export function SignupForm({ next }: { next: string }) {
+  const { t } = useI18n();
+  const a = t.auth;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [token, setToken] = useState<string | null>(null);
@@ -35,9 +39,9 @@ export function SignupForm({ next }: { next: string }) {
     if (error && error.code !== "user_already_exists") {
       setState("idle");
       return setError(
-        error.code === "weak_password" ? "That password is too weak or appears in known breaches. Choose another."
-        : error.code === "over_email_send_rate_limit" ? "Too many emails were sent recently. Try again in an hour."
-        : "Could not create the account right now. Wait a minute and try again.",
+        error.code === "weak_password" ? a.errWeak
+        : error.code === "over_email_send_rate_limit" ? a.errRate
+        : a.errCreate,
       );
     }
     setState("sent");
@@ -45,28 +49,28 @@ export function SignupForm({ next }: { next: string }) {
 
   if (state === "sent") {
     return (
-      <p role="status" className="mt-6 border-l-4 border-success bg-success-soft p-4">
-        Check your inbox: we sent a link to confirm {parsed.success ? parsed.data.email : "your address"}. You can sign in once it is confirmed.
+      <p role="status" className="mt-6 border-s-4 border-success bg-success-soft p-4">
+        {fmt(a.checkInbox, { email: parsed.success ? parsed.data.email : a.yourAddress })}
       </p>
     );
   }
   return (
     <form onSubmit={submit} className="mt-6 grid gap-4" noValidate>
       <div className="grid gap-2">
-        <Label htmlFor="su-email">Email</Label>
+        <Label htmlFor="su-email">{a.email}</Label>
         <Input id="su-email" type="email" autoComplete="email" required maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="su-password">Password</Label>
+        <Label htmlFor="su-password">{a.password}</Label>
         <PasswordInput id="su-password" autoComplete="new-password" value={password} onChange={setPassword} describedBy="su-password-help" invalid={!!pwIssue} />
         <p id="su-password-help" className={`text-sm ${pwIssue ? "text-danger" : "text-muted-foreground"}`} aria-live="polite">
-          {pwIssue ?? "At least 8 characters with letters and numbers, or a 15+ character passphrase."}
+          {pwIssue ?? a.pwHelp}
         </p>
       </div>
       <Turnstile onToken={onToken} />
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       <Button type="submit" disabled={state === "busy" || !parsed.success || (!!publicEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !token)}>
-        <UserPlus aria-hidden />{state === "busy" ? "Creating…" : "Create account"}
+        <UserPlus aria-hidden />{state === "busy" ? a.creating : a.createAccount}
       </Button>
     </form>
   );

@@ -10,10 +10,13 @@ import { Turnstile } from "@/components/forms/turnstile";
 import { PasswordInput } from "@/components/forms/password-input";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { publicEnv } from "@/lib/env";
+import { useI18n } from "@/components/layout/providers";
 
 /** Email + password sign-in. Errors never reveal whether an address has an account. */
 export function PasswordForm({ next }: { next: string }) {
   const router = useRouter();
+  const { t } = useI18n();
+  const a = t.auth;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [token, setToken] = useState<string | null>(null);
@@ -38,28 +41,28 @@ export function PasswordForm({ next }: { next: string }) {
     setState("idle");
     setError(
       error.code === "email_not_confirmed"
-        ? "Confirm your email address first: open the link we sent when you signed up."
-        : "That email and password do not match an account, or sign-in is busy. Try again or reset your password.",
+        ? a.errUnconfirmed
+        : a.errMismatch,
     );
   }
 
   return (
     <form onSubmit={submit} className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="pw-email">Email</Label>
+        <Label htmlFor="pw-email">{a.email}</Label>
         <Input id="pw-email" type="email" autoComplete="email" required maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <div className="grid gap-2">
         <div className="flex items-baseline justify-between">
-          <Label htmlFor="pw-password">Password</Label>
-          <Link href="/forgot-password" className="text-sm text-primary underline underline-offset-2">Forgot password?</Link>
+          <Label htmlFor="pw-password">{a.password}</Label>
+          <Link href="/forgot-password" className="text-sm text-primary underline underline-offset-2">{a.forgot}</Link>
         </div>
         <PasswordInput id="pw-password" autoComplete="current-password" value={password} onChange={setPassword} invalid={!!error} />
       </div>
       <Turnstile onToken={onToken} />
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       <Button type="submit" disabled={state === "busy" || (!!publicEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !token)}>
-        <LogIn aria-hidden />{state === "busy" ? "Signing in…" : "Sign in"}
+        <LogIn aria-hidden />{state === "busy" ? a.signingIn : a.signIn}
       </Button>
     </form>
   );

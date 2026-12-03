@@ -8,8 +8,11 @@ import { Turnstile } from "@/components/forms/turnstile";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { publicEnv } from "@/lib/env";
 import { authCallbackUrl } from "@/lib/auth/roles";
+import { useI18n } from "@/components/layout/providers";
 
 export function ForgotForm() {
+  const { t } = useI18n();
+  const a = t.auth;
   const [email, setEmail] = useState("");
   const [token, setToken] = useState<string | null>(null);
   const [state, setState] = useState<"idle" | "busy" | "sent" | "error">("idle");
@@ -27,18 +30,18 @@ export function ForgotForm() {
   }
 
   if (state === "sent") {
-    return <p role="status" className="mt-6 border-l-4 border-success bg-success-soft p-4">If that address has an account, a reset link is on its way. Open it on this device and browser.</p>;
+    return <p role="status" className="mt-6 border-s-4 border-success bg-success-soft p-4">{a.resetSent}</p>;
   }
   return (
     <form onSubmit={submit} className="mt-6 grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="fp-email">Email</Label>
+        <Label htmlFor="fp-email">{a.email}</Label>
         <Input id="fp-email" type="email" autoComplete="email" required maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <Turnstile onToken={onToken} />
-      {state === "error" && <p role="alert" className="text-sm text-danger">Could not send the link right now. Wait a few minutes and try again.</p>}
+      {state === "error" && <p role="alert" className="text-sm text-danger">{a.resetError}</p>}
       <Button type="submit" disabled={state === "busy" || (!!publicEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !token)}>
-        <Mail aria-hidden />{state === "busy" ? "Sending…" : "Email me a reset link"}
+        <Mail aria-hidden />{state === "busy" ? a.sending : a.sendReset}
       </Button>
     </form>
   );
