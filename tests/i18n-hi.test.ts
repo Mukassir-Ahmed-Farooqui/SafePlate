@@ -60,10 +60,13 @@ describe("profile body rendered under hi", () => {
     expect(r).not.toBeNull();
     const t = DICTIONARIES.hi;
     const html = renderToStaticMarkup(
-      createElement(Providers, { locale: "hi", dict: t },
-        createElement(SignalTimeline, { signals: r!.signals, t, locale: "hi" }),
-        createElement(ScoreBreakdown, { result: r!.breakdown, t }),
-      ),
+      createElement(Providers, {
+        locale: "hi", dict: t,
+        children: [
+          createElement(SignalTimeline, { key: "tl", signals: r!.signals, t, locale: "hi" }),
+          createElement(ScoreBreakdown, { key: "bd", result: r!.breakdown, t }),
+        ],
+      }),
     );
     expect(html).toContain(t.breakdown);
     expect(html).toContain(t.profile.col.deduction);
