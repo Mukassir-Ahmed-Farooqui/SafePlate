@@ -30,7 +30,7 @@ export function Hero({ l, options, latest, outlet, labels, cat, locale }: {
         </div>
 
         {latest && outlet && (
-          <figure className="relative mx-auto w-full max-w-md rounded-lg border-2 border-primary/30 bg-background p-6 [background-image:repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,hsl(var(--border))_31px,hsl(var(--border))_32px)]">
+          <figure className="mx-auto w-full max-w-md rounded-lg border-2 border-primary/30 bg-background p-6 [background-image:repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,hsl(var(--border))_31px,hsl(var(--border))_32px)]">
             <figcaption className="text-sm font-semibold text-muted-foreground">{l.latestEntry}</figcaption>
             <div className="mt-4 flex items-start gap-4">
               <ScoreSeal score={outlet.score} band={outlet.band} size="md" showLabel={false} labels={labels} />
@@ -40,12 +40,15 @@ export function Hero({ l, options, latest, outlet, labels, cat, locale }: {
                 <p className="text-sm">{latest.categories.filter((c) => c !== "licence_suspended").map((c) => cat[c]).join(", ")}</p>
               </div>
             </div>
-            {latest.suspended && (
-              <p className="pointer-events-none absolute -end-2 top-4 -rotate-[8deg] rounded border-[3px] border-danger px-3 py-1 text-lg font-black uppercase tracking-wide text-danger opacity-90 mix-blend-multiply dark:mix-blend-normal">
-                {labels.suspended}
-              </p>
-            )}
-            <Link href={`/r/${latest.slug}`} className="mt-6 inline-block font-semibold text-primary underline underline-offset-4">{l.seeProfile}</Link>
+            {/* The stamp sits in the footer row, beside the link, so it can never cover the caption or the entry. */}
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+              <Link href={`/r/${latest.slug}`} className="font-semibold text-primary underline underline-offset-4">{l.seeProfile}</Link>
+              {latest.suspended && (
+                <p className="pointer-events-none -rotate-[6deg] rounded border-[3px] border-danger px-3 py-1 text-lg font-black uppercase tracking-wide text-danger opacity-90 mix-blend-multiply dark:mix-blend-normal">
+                  {labels.suspended}
+                </p>
+              )}
+            </div>
           </figure>
         )}
       </div>
