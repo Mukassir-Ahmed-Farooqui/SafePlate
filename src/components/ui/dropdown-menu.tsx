@@ -25,10 +25,10 @@ export const DropdownMenuRadioItem = React.forwardRef<React.ElementRef<typeof Dr
   ({ className, children, ...props }, ref) => (
     <DropdownMenuPrimitive.RadioItem
       ref={ref}
-      className={cn("relative flex min-h-10 cursor-default select-none items-center rounded-sm pl-8 pr-2 text-sm outline-none focus:bg-accent data-[state=checked]:font-semibold", className)}
+      className={cn("relative flex min-h-10 cursor-default select-none items-center rounded-sm ps-8 pe-2 text-sm outline-none focus:bg-accent data-[state=checked]:font-semibold", className)}
       {...props}
     >
-      <span className="absolute left-2 flex size-4 items-center justify-center">
+      <span className="absolute start-2 flex size-4 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator><span className="size-2 rounded-full bg-primary" /></DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
