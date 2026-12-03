@@ -76,7 +76,7 @@ sockets blocked.
 
 - `0012` check-ins: RLS on, `revoke all`; inserts only through `POST /api/checkins` (`writeRoute()`: verified session, rate limit, strict zod), geo-checked against the outlet, one per user per outlet per 6 hours. Signed-out requests get 401. Photos go to the private bucket and are never published; reporter identity and location are never public.
 - `0013`/`0014` `cleared`/`reopened` categories: a suspension is cleared only by an authority lift or a verified inspection; a reported reopening never clears it.
-- `0015` revocation orders: owners upload via `POST /api/owner/revocation-order`; only an inspector or admin can approve via `POST /api/staff/revocation-order`, and approval requires an official source URL. Decisions are written to the audit log through a `SECURITY DEFINER` function that re-checks the caller's role.
+- `0015` revocation orders: owners upload via `POST /api/owner/revocation-order`; only an inspector or admin can approve via `POST /api/staff/revocation-order`, and approval requires an `https://` official source URL. The decision runs in `public.decide_revocation_order`, a `SECURITY DEFINER` function (`search_path = ''`) that re-checks the inspector/admin role.
 
 ## Supply-chain audit summary (2026-11-29)
 
