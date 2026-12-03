@@ -9,6 +9,7 @@ import type { RestaurantSummary } from "@/lib/data/models";
 import { areaStats } from "@/lib/geo/areas";
 import { useI18n } from "@/components/layout/providers";
 import { suspensionBadge, suspensionBadgeText } from "@/lib/signals/suspension";
+import { fmt } from "@/lib/i18n/format";
 
 const HYD: [number, number] = [17.405, 78.45];
 
@@ -31,7 +32,7 @@ export default function MapView({ restaurants, height = "100%", initialMode = "p
 
   return (
     <div className="relative h-full w-full" style={{ height }}>
-      <div role="radiogroup" aria-label="Map layer" className="absolute right-3 top-3 z-[500] flex rounded border bg-surface p-1 shadow-sm">
+      <div role="radiogroup" aria-label={t.mapPage.layerAria} className="absolute end-3 top-3 z-[500] flex rounded border bg-surface p-1 shadow-sm">
         {(["pins", "heat"] as const).map((m) => (
           <button
             key={m}
@@ -40,7 +41,7 @@ export default function MapView({ restaurants, height = "100%", initialMode = "p
             onClick={() => setMode(m)}
             className="min-h-9 rounded-sm px-3 text-sm font-medium aria-checked:bg-primary aria-checked:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {m === "pins" ? "Restaurants" : "Area risk"}
+            {m === "pins" ? t.restaurants : t.mapPage.layerHeat}
           </button>
         ))}
       </div>
@@ -56,10 +57,10 @@ export default function MapView({ restaurants, height = "100%", initialMode = "p
               <Popup>
                 <div className="space-y-1">
                   <p className="text-sm font-semibold">{r.name}</p>
-                  <p className="text-xs text-muted-foreground">{r.area}{r.location_precision === "locality" ? " (locality pin)" : ""}</p>
-                  <p className="text-xs">Score {Math.round(r.score)}</p>
+                  <p className="text-xs text-muted-foreground">{r.area}{r.location_precision === "locality" ? ` ${t.mapPage.localityPin}` : ""}</p>
+                  <p className="text-xs">{fmt(t.common.shareScore, { n: Math.round(r.score) })}</p>
                   {r.active_suspension && <SuspendedBadge on={r.last_suspended_on} />}
-                  <a href={`/r/${r.slug}`} className="text-sm font-semibold text-primary underline">Open profile</a>
+                  <a href={`/r/${r.slug}`} className="text-sm font-semibold text-primary underline">{t.mapPage.openProfile}</a>
                 </div>
               </Popup>
             </Marker>
@@ -74,7 +75,7 @@ export default function MapView({ restaurants, height = "100%", initialMode = "p
                 radius={500 + a.count * 120}
                 pathOptions={{ color: `hsl(var(${BAND_VAR[band]}))`, fillColor: `hsl(var(${BAND_VAR[band]}))`, fillOpacity: 0.18 + Math.min(0.4, a.risk / 150), weight: 1.5 }}
               >
-                <Tooltip>{a.name}: {a.count} places, average score {Math.round(a.avg_score)}, {a.high_risk} high risk</Tooltip>
+                <Tooltip>{fmt(t.mapPage.heatTooltip, { name: a.name, count: a.count, avg: Math.round(a.avg_score), high: a.high_risk })}</Tooltip>
               </Circle>
             );
           })}

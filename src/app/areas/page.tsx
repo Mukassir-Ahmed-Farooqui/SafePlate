@@ -7,10 +7,10 @@ import { LazyMap } from "@/components/map/lazy-map";
 import { ScoreSeal } from "@/components/score-seal";
 import { BANDS } from "@/lib/scoring/constants";
 
-export const metadata: Metadata = {
-  title: "Areas",
-  description: "Food-hygiene records aggregated by Hyderabad locality: average SafePlate score, high-risk outlets and live licence suspensions.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getDict();
+  return { title: t.areas, description: t.areasPage.metaDesc };
+}
 
 export default async function AreasPage() {
   const [t, { rows }] = await Promise.all([getDict(), repo.listRestaurants({ limit: 500 })]);
@@ -32,10 +32,10 @@ export default async function AreasPage() {
             <caption className="sr-only">{t.areas}</caption>
             <thead className="border-b text-start text-muted-foreground">
               <tr>
-                <th scope="col" className="py-2 text-start font-medium">Area</th>
-                <th scope="col" className="py-2 text-start font-medium">Average score</th>
-                <th scope="col" className="py-2 text-end font-medium">Places on record</th>
-                <th scope="col" className="py-2 text-end font-medium">High risk</th>
+                <th scope="col" className="py-2 text-start font-medium">{t.areasPage.colArea}</th>
+                <th scope="col" className="py-2 text-start font-medium">{t.areasPage.colAvg}</th>
+                <th scope="col" className="py-2 text-end font-medium">{t.areasPage.colPlaces}</th>
+                <th scope="col" className="py-2 text-end font-medium">{t.highRisk}</th>
                 <th scope="col" className="py-2 text-end font-medium">{t.licenceSuspended}</th>
               </tr>
             </thead>
