@@ -7,20 +7,24 @@ import { createUserClient } from "@/lib/supabase/server";
 import { ScoreSeal } from "@/components/score-seal";
 import { TrustBadge } from "@/components/trust-badge";
 import { EmptyState } from "@/components/ui/states";
-import { CATEGORY_LABEL } from "@/lib/scoring/constants";
 import { formatDate } from "@/lib/utils";
 import type { RestaurantDetail } from "@/lib/data/models";
 import { ClaimForm } from "./claim-form";
 import { OwnerActions } from "./owner-actions";
 import { RevocationOrderForm } from "./revocation-order-form";
-import { getDict } from "@/lib/i18n/server";
+import { getDict, getLocale } from "@/lib/i18n/server";
+import { fmt } from "@/lib/i18n/format";
 
-export const metadata: Metadata = { title: "Business portal", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getDict()).owner.title, robots: { index: false } };
+}
 
 export default async function OwnerPage({ searchParams }: { searchParams: Promise<{ claim?: string }> }) {
   const { claim } = await searchParams;
   const user = await requireRole("any", "/owner");
-  const t = await getDict();
+  const [t, locale] = await Promise.all([getDict(), getLocale()]);
+  const o = t.owner;
+  const cat = t.common.cat;
   const demo = user === "demo";
 
   let owned: RestaurantDetail[] = [];
@@ -42,17 +46,14 @@ export default async function OwnerPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="container py-8">
-      <h1 className="text-3xl font-bold">Business portal</h1>
-      <p className="mt-2 max-w-prose text-muted-foreground">
-        Reply to every signal on your listing, upload proof of what you fixed, and appeal anything inaccurate. Replies and proof are reviewed
-        before they appear; appeals get a decision within 7 days.
-      </p>
-      {demo && <p className="mt-4 border-l-4 border-warn pl-4 text-sm">Demo preview using a fictional business. Actions are disabled until Supabase is connected.</p>}
+      <h1 className="text-3xl font-bold">{o.title}</h1>
+      <p className="mt-2 max-w-prose text-muted-foreground">{o.lead}</p>
+      {demo && <p className="mt-4 border-s-4 border-warn ps-4 text-sm">{o.demo}</p>}
 
       <section aria-labelledby="mine-h" className="mt-8 space-y-6">
-        <h2 id="mine-h" className="text-xl font-semibold">Your listings</h2>
+        <h2 id="mine-h" className="text-xl font-semibold">{o.yourListings}</h2>
         {owned.length === 0 && (
-          <EmptyState icon={Store} title="No verified listings yet">Claim your restaurant below. Once a moderator approves the claim you can respond here.</EmptyState>
+          <EmptyState icon={Store} title={o.noListings}>{o.noListingsBody}</EmptyState>
         )}
         {owned.map((r) => (
           <article key={r.id} className="rounded border bg-surface">
@@ -62,19 +63,19 @@ export default async function OwnerPage({ searchParams }: { searchParams: Promis
                 <Link href={`/r/${r.slug}`} className="text-lg font-semibold hover:underline">{r.name}</Link>
                 <p className="text-sm text-muted-foreground">{r.area}</p>
               </div>
-              <Link href={`/r/${r.slug}/sticker`} className="text-sm font-semibold text-primary underline">Print QR sticker</Link>
+              <Link href={`/r/${r.slug}/sticker`} className="text-sm font-semibold text-primary underline">{o.printQr}</Link>
             </header>
             <ul>
               {r.signals.filter((s) => s.category !== "inspection_pass").map((s) => (
                 <li key={s.id} className="flex flex-wrap items-center gap-3 border-b p-4 last:border-b-0">
                   <TrustBadge tier={s.trust_tier} />
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium">{CATEGORY_LABEL[s.category]} <span className="font-normal text-muted-foreground">{formatDate(s.observed_on)}</span></p>
+                    <p className="font-medium">{cat[s.category]} <span className="font-normal text-muted-foreground">{formatDate(s.observed_on, locale)}</span></p>
                     <p className="text-sm text-muted-foreground">{s.summary}</p>
-                    {s.corrective && <p className="text-sm text-success">Fix proof: {s.corrective.status}</p>}
-                    {s.status === "under_appeal" && <p className="text-sm text-warn">Under appeal</p>}
+                    {s.corrective && <p className="text-sm text-success">{fmt(o.fixProofStatus, { status: o.correctiveStatus[s.corrective.status] })}</p>}
+                    {s.status === "under_appeal" && <p className="text-sm text-warn">{t.common.underAppeal}</p>}
                   </div>
-                  <OwnerActions signalId={s.id} title={`${CATEGORY_LABEL[s.category]}, ${formatDate(s.observed_on)}`} disabled={demo} />
+                  <OwnerActions signalId={s.id} title={`${cat[s.category]}, ${formatDate(s.observed_on, locale)}`} disabled={demo} />
                 </li>
               ))}
             </ul>
@@ -93,13 +94,13 @@ export default async function OwnerPage({ searchParams }: { searchParams: Promis
 
       {claims.length > 0 && (
         <section className="mt-10 space-y-2">
-          <h2 className="text-xl font-semibold">Your claims</h2>
-          <ul className="text-sm">{claims.map((c) => <li key={c.id} className="border-b py-2">{c.restaurants?.name}: <strong>{c.status}</strong>, filed {formatDate(c.created_at)}</li>)}</ul>
+          <h2 className="text-xl font-semibold">{o.yourClaims}</h2>
+          <ul className="text-sm">{claims.map((c) => <li key={c.id} className="border-b py-2">{fmt(o.claimLine, { name: c.restaurants?.name ?? "", status: t.acct.status[c.status as keyof typeof t.acct.status] ?? c.status, date: formatDate(c.created_at, locale) })}</li>)}</ul>
         </section>
       )}
 
       <section aria-labelledby="claim-h" className="mt-10 space-y-4 border-t pt-8">
-        <h2 id="claim-h" className="text-xl font-semibold">Claim a listing</h2>
+        <h2 id="claim-h" className="text-xl font-semibold">{o.claimTitle}</h2>
         <ClaimForm options={options} initialSlug={claim} disabled={demo} />
       </section>
     </div>
