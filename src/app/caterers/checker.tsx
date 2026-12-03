@@ -7,10 +7,14 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { ScoreSeal } from "@/components/score-seal";
 import type { RestaurantSummary } from "@/lib/data/models";
+import { useI18n } from "@/components/layout/providers";
+import { fmt } from "@/lib/i18n/format";
 
 const KEY = "sp-shortlist-v1";
 
 export function CatererChecker({ all }: { all: RestaurantSummary[] }) {
+  const { t } = useI18n();
+  const p = t.catererPage;
   const [includeRestaurants, setIncludeRestaurants] = useState(false);
   const [minScore, setMinScore] = useState(85);
   const [shortlist, setShortlist] = useState<string[]>([]);
@@ -36,19 +40,19 @@ export function CatererChecker({ all }: { all: RestaurantSummary[] }) {
   return (
     <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section aria-labelledby="cand-h" className="no-print space-y-4">
-        <h2 id="cand-h" className="text-xl font-semibold">Candidates</h2>
+        <h2 id="cand-h" className="text-xl font-semibold">{p.candidates}</h2>
         <div className="flex flex-wrap items-end gap-6 rounded border bg-surface p-4">
           <div className="grid gap-2">
-            <Label htmlFor="min">Minimum score: <span className="tabular font-bold">{minScore}</span></Label>
+            <Label htmlFor="min">{p.minScore} <span className="tabular font-bold">{minScore}</span></Label>
             <input id="min" type="range" min={50} max={100} step={5} value={minScore} onChange={(e) => setMinScore(Number(e.target.value))} className="w-56 accent-[hsl(var(--primary))]" />
           </div>
           <div className="flex items-center gap-2">
             <Switch id="inc" checked={includeRestaurants} onCheckedChange={setIncludeRestaurants} />
-            <Label htmlFor="inc">Include restaurants</Label>
+            <Label htmlFor="inc">{p.includeRestaurants}</Label>
           </div>
         </div>
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {candidates.length} match. Places with a live licence suspension are always excluded. Places with no record are listed separately, because no record is not a clean record.
+          {fmt(p.matchNote, { n: candidates.length })}
         </p>
         <ul>
           {candidates.map((r) => (
@@ -56,17 +60,17 @@ export function CatererChecker({ all }: { all: RestaurantSummary[] }) {
               <ScoreSeal score={r.score} band={r.band} size="sm" showLabel={false} />
               <div className="min-w-0 flex-1">
                 <Link href={`/r/${r.slug}`} className="font-semibold hover:underline">{r.name}</Link>
-                <p className="text-sm text-muted-foreground">{r.area}{r.is_caterer ? ", caterer" : ""}</p>
+                <p className="text-sm text-muted-foreground">{r.area}{r.is_caterer ? `, ${t.common.caterer}` : ""}</p>
               </div>
               <Button size="sm" variant={shortlist.includes(r.id) ? "default" : "outline"} onClick={() => toggle(r.id)} aria-pressed={shortlist.includes(r.id)}>
-                <ListPlus aria-hidden />{shortlist.includes(r.id) ? "Shortlisted" : "Shortlist"}
+                <ListPlus aria-hidden />{shortlist.includes(r.id) ? p.shortlisted : p.shortlist}
               </Button>
             </li>
           ))}
         </ul>
         {caterersWithoutRecord.length > 0 && (
           <details className="rounded border p-4">
-            <summary className="cursor-pointer font-medium">Caterers with no record yet ({caterersWithoutRecord.length})</summary>
+            <summary className="cursor-pointer font-medium">{fmt(p.noRecord, { n: caterersWithoutRecord.length })}</summary>
             <ul className="mt-2 text-sm">{caterersWithoutRecord.map((r) => <li key={r.id}><Link className="underline" href={`/r/${r.slug}`}>{r.name}</Link>, {r.area}</li>)}</ul>
           </details>
         )}
@@ -74,21 +78,21 @@ export function CatererChecker({ all }: { all: RestaurantSummary[] }) {
 
       <section aria-labelledby="short-h" className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="short-h" className="text-xl font-semibold">Your shortlist</h2>
-          <Button variant="outline" size="sm" onClick={() => window.print()} disabled={!picked.length} className="no-print"><Printer aria-hidden />Print</Button>
+          <h2 id="short-h" className="text-xl font-semibold">{p.yourShortlist}</h2>
+          <Button variant="outline" size="sm" onClick={() => window.print()} disabled={!picked.length} className="no-print"><Printer aria-hidden />{p.print}</Button>
         </div>
         {picked.length === 0 ? (
-          <p className="border-l-4 pl-4 text-muted-foreground">Add places from the candidates list to compare them here.</p>
+          <p className="border-s-4 ps-4 text-muted-foreground">{p.emptyShortlist}</p>
         ) : (
           <table className="w-full text-sm">
-            <thead className="border-b text-left"><tr><th scope="col" className="py-2">Name</th><th scope="col">Score</th><th scope="col">Last official record</th><th scope="col"><span className="sr-only">Remove</span></th></tr></thead>
+            <thead className="border-b text-start"><tr><th scope="col" className="py-2 text-start">{p.colName}</th><th scope="col" className="text-start">{p.colScore}</th><th scope="col" className="text-start">{p.colLast}</th><th scope="col"><span className="sr-only">{p.remove}</span></th></tr></thead>
             <tbody>
               {picked.map((r) => (
                 <tr key={r.id} className="border-b">
                   <td className="py-2 font-medium">{r.name}<div className="text-xs text-muted-foreground">{r.area}</div></td>
                   <td className="tabular font-bold">{Math.round(r.score)}</td>
-                  <td className="tabular">{r.last_official_on ?? "None"}</td>
-                  <td className="no-print text-right"><Button size="icon" variant="ghost" onClick={() => toggle(r.id)} aria-label={`Remove ${r.name}`}><Trash2 aria-hidden /></Button></td>
+                  <td className="tabular">{r.last_official_on ?? t.common.none}</td>
+                  <td className="no-print text-end"><Button size="icon" variant="ghost" onClick={() => toggle(r.id)} aria-label={fmt(p.removeName, { name: r.name })}><Trash2 aria-hidden /></Button></td>
                 </tr>
               ))}
             </tbody>
