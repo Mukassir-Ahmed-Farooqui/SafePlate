@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Map as MapIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScoreSeal } from "@/components/score-seal";
-import { CATEGORY_LABEL } from "@/lib/scoring/constants";
 import type { RaidGroup } from "@/lib/signals/raids";
+import type { ViolationCategory } from "@/lib/types";
 import type { RestaurantSummary } from "@/lib/data/models";
 import type { LandingDict } from "@/lib/i18n/landing";
 import { formatDate } from "@/lib/utils";
@@ -12,8 +12,9 @@ import { RestaurantJump, type JumpOption } from "./restaurant-jump";
 type Labels = { good: string; caution: string; high_risk: string; no_data: string; suspended: string };
 
 /** Headline, look-up box and the newest real register entry, stamped the way an inspection form would be. */
-export function Hero({ l, options, latest, outlet, labels }: {
+export function Hero({ l, options, latest, outlet, labels, cat, locale }: {
   l: LandingDict; options: JumpOption[]; latest: RaidGroup | null; outlet: RestaurantSummary | null; labels: Labels;
+  cat: Record<ViolationCategory, string>; locale?: string;
 }) {
   return (
     <section className="border-b bg-surface">
@@ -35,8 +36,8 @@ export function Hero({ l, options, latest, outlet, labels }: {
               <ScoreSeal score={outlet.score} band={outlet.band} size="md" showLabel={false} labels={labels} />
               <div className="min-w-0 space-y-1">
                 <p className="text-xl font-bold leading-tight">{latest.name}</p>
-                <p className="text-sm text-muted-foreground">{latest.area}, <time dateTime={latest.observed_on}>{formatDate(latest.observed_on)}</time></p>
-                <p className="text-sm">{latest.categories.filter((c) => c !== "licence_suspended").map((c) => CATEGORY_LABEL[c]).join(", ")}</p>
+                <p className="text-sm text-muted-foreground">{latest.area}, <time dateTime={latest.observed_on}>{formatDate(latest.observed_on, locale)}</time></p>
+                <p className="text-sm">{latest.categories.filter((c) => c !== "licence_suspended").map((c) => cat[c]).join(", ")}</p>
               </div>
             </div>
             {latest.suspended && (

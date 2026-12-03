@@ -32,9 +32,10 @@ export default async function LandingPage() {
       <Hero
         l={l} options={options} latest={latest} outlet={outlet}
         labels={{ good: t.good, caution: t.caution, high_risk: t.highRisk, no_data: t.noData, suspended: t.licenceSuspended }}
+        cat={t.common.cat} locale={locale}
       />
       <Stats l={l} s={stats} />
-      <RaidsStrip raids={raids} labels={{ title: t.raidsThisWeek, lead: t.raidsThisWeekLead, none: t.raidsNone }} />
+      <RaidsStrip raids={raids} labels={{ title: t.raidsThisWeek, lead: t.raidsThisWeekLead, none: t.raidsNone }} cat={t.common.cat} locale={locale} />
       <HowItWorks l={l} tiers={{ verified: t.verified, corroborated: t.corroborated, alleged: t.alleged }} />
       <Features l={l} />
       <Audiences l={l} />

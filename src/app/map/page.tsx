@@ -50,7 +50,7 @@ export default async function MapPage() {
         </dl>
       </section>
 
-      <RaidsStrip raids={groupRaids(week)} labels={{ title: t.raidsThisWeek, lead: t.raidsThisWeekLead, none: t.raidsNone }} />
+      <RaidsStrip raids={groupRaids(week)} labels={{ title: t.raidsThisWeek, lead: t.raidsThisWeekLead, none: t.raidsNone }} cat={cat} locale={locale} />
 
       <section aria-label={t.map} className="border-y bg-surface">
         <div className="grid lg:grid-cols-[minmax(0,1.7fr)_minmax(320px,1fr)]">
