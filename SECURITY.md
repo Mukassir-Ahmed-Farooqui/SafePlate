@@ -72,6 +72,12 @@ sockets blocked.
 | `detect_outbreaks()` runs on each sickness report and scans the 48 h window (quadratic in report count). | Bounded by Turnstile and per-user limits. | Move to the cron if volumes grow. |
 | pgTAP RLS tests (`supabase/tests/001_rls.test.sql`, 32 assertions) are not run in CI and were not executed during this review (no Postgres in the review environment). | They need the Supabase CLI + Docker. | Run `supabase start && supabase test db` before each release; add a CI job with `supabase/setup-cli`. |
 
+## Migrations 0012-0015 (2026-12-03)
+
+- `0012` check-ins: RLS on, `revoke all`; inserts only through `POST /api/checkins` (`writeRoute()`: verified session, rate limit, strict zod), geo-checked against the outlet, one per user per outlet per 6 hours. Signed-out requests get 401. Photos go to the private bucket and are never published; reporter identity and location are never public.
+- `0013`/`0014` `cleared`/`reopened` categories: a suspension is cleared only by an authority lift or a verified inspection; a reported reopening never clears it.
+- `0015` revocation orders: owners upload via `POST /api/owner/revocation-order`; only an inspector or admin can approve via `POST /api/staff/revocation-order`, and approval requires an official source URL. Decisions are written to the audit log through a `SECURITY DEFINER` function that re-checks the caller's role.
+
 ## Supply-chain audit summary (2026-11-29)
 
 The skill's collector scripts are not vendored in this repository, so figures below come from `npm audit`,

@@ -164,11 +164,15 @@ All services below have free tiers that cover a hackathon and a small city launc
    npm i -g supabase            # or: brew install supabase/tap/supabase
    supabase login
    supabase link --project-ref <your-project-ref>
-   supabase db push             # applies supabase/migrations/0001…0011 in order
+   supabase db push             # applies supabase/migrations/0001…0015 in order
    ```
-   or paste each file from `supabase/migrations/` into **SQL Editor** in order (0001 → 0011) and run it.
+   or paste each file from `supabase/migrations/` into **SQL Editor** in order (0001 → 0015) and run it.
    0009 adds account settings to profiles, 0010 the `landing_stats()` function, 0011 the reopen tracker
    (`restaurant_clearance` view; a later clean inspection or a verified fix clears a suspension).
+   0012 adds open/closed check-ins (`POST /api/checkins`, 6-hour per-user limit, open-while-suspended alert),
+   0013 the `cleared`/`reopened` categories, 0014 clearance by an authority lift, and 0015 suspension-revocation
+   orders (`POST /api/owner/revocation-order`, decided via `POST /api/staff/revocation-order` by an inspector or admin).
+   The UI is translated into English, Hindi, Telugu and Urdu (RTL); the language is the `sp_locale` cookie.
 3. **Seed** real Hyderabad data: paste `supabase/seed.sql` into the SQL Editor and run it
    (or `psql "$DATABASE_URL" -f supabase/seed.sql`).
 4. **Auth → URL configuration**: Site URL `https://<your-app>.vercel.app`; add redirect URL
