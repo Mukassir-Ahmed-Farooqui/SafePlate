@@ -26,8 +26,8 @@ export function DecisionButtons({ itemType, itemId, disabled }: { itemType: stri
         <Button size="sm" variant="outline" onClick={() => decide(true)} disabled={busy || disabled}><Check aria-hidden />{t.checkin.markReviewed}</Button>
       ) : (
         <>
-          <Button size="sm" onClick={() => decide(true)} disabled={busy || disabled}><Check aria-hidden />Approve</Button>
-          <Button size="sm" variant="outline" onClick={() => decide(false)} disabled={busy || disabled}><X aria-hidden />Reject</Button>
+          <Button size="sm" onClick={() => decide(true)} disabled={busy || disabled}><Check aria-hidden />{t.admin.approve}</Button>
+          <Button size="sm" variant="outline" onClick={() => decide(false)} disabled={busy || disabled}><X aria-hidden />{t.admin.reject}</Button>
         </>
       )}
       {msg && <span role="alert" className="text-sm text-danger">{msg}</span>}
@@ -47,10 +47,10 @@ export function AppealDecision({ appealId, disabled }: { appealId: string; disab
   }
   return (
     <div className="grid gap-2">
-      <Textarea aria-label="Reason for the decision (sent to the business)" placeholder="Reason for the decision (sent to the business)" value={resolution} onChange={(e) => setResolution(e.target.value)} className="min-h-20" />
+      <Textarea aria-label={t.admin.appealReason} placeholder={t.admin.appealReason} value={resolution} onChange={(e) => setResolution(e.target.value)} className="min-h-20" />
       <div className="flex gap-2">
-        <Button size="sm" onClick={() => decide(true)} disabled={disabled || resolution.length < 10}>Uphold (retract signal)</Button>
-        <Button size="sm" variant="outline" onClick={() => decide(false)} disabled={disabled || resolution.length < 10}>Reject appeal</Button>
+        <Button size="sm" onClick={() => decide(true)} disabled={disabled || resolution.length < 10}>{t.admin.uphold}</Button>
+        <Button size="sm" variant="outline" onClick={() => decide(false)} disabled={disabled || resolution.length < 10}>{t.admin.rejectAppeal}</Button>
       </div>
       {msg && <p role="alert" className="text-sm text-danger">{msg}</p>}
     </div>
