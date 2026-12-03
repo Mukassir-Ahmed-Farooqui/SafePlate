@@ -13,7 +13,6 @@ import { EmptyState } from "@/components/ui/states";
 import { SuspendedBadge } from "@/components/suspended-badge";
 import { suspensionBadge } from "@/lib/signals/suspension";
 import { formatDate } from "@/lib/utils";
-import { CATEGORY_LABEL } from "@/lib/scoring/constants";
 import { attribution } from "@/lib/signals/attribution";
 import { whatsappShareUrl } from "@/lib/share";
 import { isDemoMode, publicEnv } from "@/lib/env";
@@ -25,29 +24,25 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const r = await repo.getRestaurant(slug);
-  if (!r) return { title: "Not found" };
-  return { title: `${r.name}, ${r.area}`, openGraph: { title: `${r.name}, ${r.area} · SafePlate Hyderabad`, type: "website" }, description: `SafePlate hygiene score ${Math.round(r.score)}/100 with ${r.signal_count} recorded signals and sources.` };
+  const [r, t] = await Promise.all([repo.getRestaurant(slug), getDict()]);
+  if (!r) return { title: t.profile.notFound };
+  return { title: `${r.name}, ${r.area}`, openGraph: { title: `${r.name}, ${r.area} · SafePlate Hyderabad`, type: "website" }, description: fmt(t.profile.metaDesc, { n: Math.round(r.score), count: r.signal_count }) };
 }
-
-const CONFIDENCE_TEXT = {
-  high: "Includes an official record from the last 12 months.",
-  medium: "No official record in the last 12 months; based on corroborated evidence.",
-  low: "No recent official or corroborated record. Treat this score as provisional.",
-} as const;
 
 export default async function RestaurantPage({ params }: Props) {
   const { slug } = await params;
   if (!/^[a-z0-9-]{2,120}$/.test(slug)) notFound();
   const [r, t, locale, user] = await Promise.all([repo.getRestaurant(slug), getDict(), getLocale(), isDemoMode ? null : getSessionUser().catch(() => null)]);
   if (!r) notFound();
+  const p = t.profile;
+  const date = (d: string) => formatDate(d, locale);
   const bandLabels = { good: t.good, caution: t.caution, high_risk: t.highRisk, no_data: t.noData };
   const suspension = r.signals.find((s) => s.category === "licence_suspended");
   const by = suspension ? attribution(suspension) : null;
 
   return (
     <div className="container py-8">
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
+      <nav aria-label={p.breadcrumb} className="mb-4 text-sm text-muted-foreground">
         <Link href="/restaurants" className="underline-offset-4 hover:underline">{t.restaurants}</Link> <span aria-hidden>/</span> {r.area}
       </nav>
 
@@ -59,15 +54,15 @@ export default async function RestaurantPage({ params }: Props) {
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
             <span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden />{r.area}</span>
             {r.cuisine && <span>{r.cuisine}</span>}
-            {r.is_caterer && <span className="inline-flex items-center gap-1"><Store className="size-4" aria-hidden />Caterer</span>}
+            {r.is_caterer && <span className="inline-flex items-center gap-1"><Store className="size-4" aria-hidden />{t.common.caterer}</span>}
           </p>
           {r.active_suspension && suspension && (
             <p className="flex max-w-prose items-start gap-2 rounded border border-danger/40 bg-danger-soft px-3 py-2 text-sm">
               <Ban className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden />
-              <span><strong className="text-danger">FSSAI licence suspended</strong> on {formatDate(suspension.observed_on)}
-                {by?.kind === "authority" ? ` by ${by.text}` : by ? `, as reported by ${by.text}` : ""}. Shown as high risk until a later inspection is on record.
-                {suspensionBadge(true, suspension.observed_on)?.kind === "unconfirmed" &&
-                  " No clearance or later inspection has been recorded since, so whether it is still closed is unconfirmed."}</span>
+              <span><strong className="text-danger">{t.common.cat.licence_suspended}</strong>{" "}
+                {fmt(by?.kind === "authority" ? p.susBy : by ? p.susReported : p.susOn, { date: date(suspension.observed_on), by: by?.text ?? "" })}{" "}
+                {p.susHighRisk}
+                {suspensionBadge(true, suspension.observed_on)?.kind === "unconfirmed" && ` ${p.susUnconfirmed}`}</span>
             </p>
           )}
           {r.open_alert && (
@@ -83,23 +78,22 @@ export default async function RestaurantPage({ params }: Props) {
             <p className="flex max-w-prose items-start gap-2 rounded border border-success/40 bg-success-soft px-3 py-2 text-sm">
               <BadgeCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
               <span>
-                <strong className="text-success">{t.clearedAfter} {formatDate(r.cleared_on)}</strong>. The licence suspension of {formatDate(r.last_suspended_on)} is
-                no longer active; it stays in the timeline below.
+                <strong className="text-success">{t.clearedAfter} {date(r.cleared_on)}</strong>. {fmt(p.clearedBody, { date: date(r.last_suspended_on) })}
               </span>
             </p>
           )}
           <p className="max-w-prose text-sm text-muted-foreground">
-            {r.band === "no_data" ? "We hold no records for this place yet. No record is not the same as a clean record." : CONFIDENCE_TEXT[r.breakdown.confidence]}
-            {r.location_precision === "locality" && " The map pin marks the locality named in the source, not the exact address."}
+            {r.band === "no_data" ? p.noRecordNote : p.confidence[r.breakdown.confidence]}
+            {r.location_precision === "locality" && ` ${p.localityNote}`}
           </p>
-          {r.is_demo && <p className="text-sm font-semibold text-warn">This is a fictional demo business used to show how allegations and citizen reports work.</p>}
+          {r.is_demo && <p className="text-sm font-semibold text-warn">{p.demoNote}</p>}
           <div className="flex flex-wrap gap-2 pt-1">
             <Button asChild><Link href={`/report?restaurant=${r.slug}`}><TriangleAlert aria-hidden />{t.report}</Link></Button>
             <FollowButton restaurantId={r.id} label={t.follow} />
             <Button asChild variant="outline"><Link href={`/r/${r.slug}/sticker`}><Printer aria-hidden />{t.printSticker}</Link></Button>
             <Button asChild variant="outline">
               <a href={whatsappShareUrl(r, `${publicEnv.NEXT_PUBLIC_SITE_URL}/r/${r.slug}`, locale)} target="_blank" rel="noopener noreferrer">
-                <Share2 aria-hidden />{t.shareWhatsApp}<span className="sr-only"> (opens in a new tab)</span>
+                <Share2 aria-hidden />{t.shareWhatsApp}<span className="sr-only"> {t.common.opensNewTab}</span>
               </a>
             </Button>
           </div>
@@ -111,22 +105,22 @@ export default async function RestaurantPage({ params }: Props) {
           <h2 id="timeline-h" className="text-xl font-semibold">{t.timeline}</h2>
           <p className="text-sm text-muted-foreground">{t.contentLanguageNote}</p>
           {r.signals.length ? (
-            <SignalTimeline signals={r.signals} labels={{ ownerReply: t.ownerReply, correctiveAction: t.correctiveAction, sources: t.sources, revoked: t.reopen.timelineRevoked }} />
+            <SignalTimeline signals={r.signals} t={t} locale={locale} />
           ) : (
-            <EmptyState icon={FileWarning} title="Nothing recorded yet" action={<Button asChild variant="outline"><Link href={`/report?restaurant=${r.slug}`}>Report what you saw</Link></Button>}>
-              No inspection, news report or verified citizen report mentions this place.
+            <EmptyState icon={FileWarning} title={p.nothingTitle} action={<Button asChild variant="outline"><Link href={`/report?restaurant=${r.slug}`}>{p.reportWhat}</Link></Button>}>
+              {p.nothingBody}
             </EmptyState>
           )}
           {r.reports.length > 0 && (
             <div className="space-y-3 pt-6">
-              <h3 className="text-lg font-semibold">Citizen reports</h3>
+              <h3 className="text-lg font-semibold">{p.citizenReports}</h3>
               <ul className="space-y-3">
                 {r.reports.map((rep) => (
-                  <li key={rep.id} className="border-l-4 border-dashed border-muted-foreground/50 pl-3 text-sm">
-                    <p className="font-medium">{CATEGORY_LABEL[rep.category]} <span className="font-normal text-muted-foreground">by {rep.reporter_display}, {formatDate(rep.created_at)}</span></p>
+                  <li key={rep.id} className="border-s-4 border-dashed border-muted-foreground/50 ps-3 text-sm">
+                    <p className="font-medium">{t.common.cat[rep.category]} <span className="font-normal text-muted-foreground">{fmt(p.reportBy, { name: rep.reporter_display, date: date(rep.created_at) })}</span></p>
                     <p>{rep.description}</p>
                     <p className="text-xs text-muted-foreground">
-                      Photo location check: {rep.geo_check === "pass" ? "taken at the premises" : rep.geo_check === "fail" ? "did not match the premises" : "no location data"}
+                      {fmt(p.photoCheck, { result: rep.geo_check === "pass" ? p.geo.pass : rep.geo_check === "fail" ? p.geo.fail : p.geo.none })}
                     </p>
                   </li>
                 ))}
@@ -135,15 +129,15 @@ export default async function RestaurantPage({ params }: Props) {
           )}
         </section>
         <aside className="space-y-8">
-          <ScoreBreakdown result={r.breakdown} title={t.breakdown} />
+          <ScoreBreakdown result={r.breakdown} t={t} />
           <CheckinPanel
             restaurantId={r.id} slug={r.slug} precision={r.location_precision} summary={r.checkins}
             access={isDemoMode ? "demo" : !user ? "signed_out" : !user.emailVerified ? "unconfirmed" : "ready"}
           />
           <section className="space-y-2 border-t pt-6 text-sm">
-            <h2 className="text-lg font-semibold">Is this your business?</h2>
-            <p className="text-muted-foreground">Claim the listing with your FSSAI licence to reply to each signal, upload proof of fixes and appeal anything inaccurate.</p>
-            <Link href={`/owner?claim=${r.slug}`} className="font-semibold text-primary underline">Claim this listing</Link>
+            <h2 className="text-lg font-semibold">{p.yourBusiness}</h2>
+            <p className="text-muted-foreground">{p.yourBusinessBody}</p>
+            <Link href={`/owner?claim=${r.slug}`} className="font-semibold text-primary underline">{p.claimListing}</Link>
           </section>
         </aside>
       </div>
